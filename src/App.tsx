@@ -112,6 +112,10 @@ export function App(){
  useEffect(()=>{setBarsHidden(false)},[page,menu]);
  const [welcomeClosed,setWelcomeClosed]=useState(false);
  function go(p:Page){setPage(p);setMenu(false);setError('')}
+ // Every page opens at its top. Without this the browser kept the last page's scroll position, so a rider who had scrolled
+ // down on Home landed partway down (or at the bottom of) the next page once its content loaded (Kyle, 2026-11-28).
+ // Chat and Find a part place themselves a moment later, so they still end up where they mean to.
+ useEffect(()=>{window.scrollTo(0,0);},[page]);
  useEffect(()=>{const open=()=>{setPage('Specs');setMenu(false);setTimeout(()=>document.getElementById('find-a-part')?.scrollIntoView({behavior:'smooth',block:'start'}),150);};window.addEventListener('bak:find-part',open);return()=>window.removeEventListener('bak:find-part',open);},[]);
  // Home, the rider's way: blocks on this browser, and race day (saved here too, per rider and bike).
  const account=session?.user.id||'anon';

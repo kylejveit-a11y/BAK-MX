@@ -40,7 +40,7 @@ export function NotificationBell({onOpen}:{onOpen:(link:NotificationLink)=>void}
    {!error&&list===null&&<p className="nb-empty" role="status">Loading…</p>}
    {list&&!list.items.length&&<p className="nb-empty">Nothing yet. New messages, comments on your posts, event reminders and service due show here.</p>}
    {list&&list.items.length>0&&<ul className="nb-list">{list.items.map(n=>{const Icon=ICONS[n.kind]??Bell;return <li key={n.id}>
-    <button type="button" className={'nb-item'+(n.read_at?'':' unread')} onClick={()=>pick(n)}>
+    <button type="button" className={'nb-item'+(n.read_at?'':' nb-unread')} onClick={()=>pick(n)}>
      <span className="nb-icon"><Icon size={16}/></span>
      <span className="nb-text"><b>{n.title}</b>{n.body&&<span>{n.body}</span>}</span>
      <time dateTime={n.created_at}>{ago(n.created_at)}</time>
