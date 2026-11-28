@@ -43,7 +43,7 @@ import type {NotificationLink} from '../shared/notification-links';
 import {aiConsentKey,AI_CONSENT_PREVIOUS,aiConsentUpdatedTitle,aiConsentUpdatedIntro,aiConsentTitle,aiConsentPoints,aiConsentAgree} from '../shared/ai-consent';
 import type {SetupLog} from '../shared/rider-types';
 import {apiStream} from './client';
-import {useMemo,lazy,Suspense,useEffect,useRef,useState,type FormEvent,type ReactNode} from 'react';
+import {useMemo,lazy,Suspense,useEffect,useLayoutEffect,useRef,useState,type FormEvent,type ReactNode} from 'react';
 import {ArrowUp,Trash2,Activity,ArrowRight,ArrowUpRight,Warehouse as BikeIcon,BookOpen,Check,ChevronDown,Clock3,Clock,Cog,Gauge,House,LogOut,MessageSquare,Plus,Send,Settings2,ShieldCheck,Wrench,X,Users,CalendarDays,MessageCircle,GraduationCap,Flag,Zap,SlidersHorizontal,Bell,CircleHelp,MapPin} from 'lucide-react';
 import {WhereToRide} from './WhereToRide';
 import {WHERE_COPY} from '../shared/where-to-ride';
@@ -112,10 +112,30 @@ export function App(){
  useEffect(()=>{setBarsHidden(false)},[page,menu]);
  const [welcomeClosed,setWelcomeClosed]=useState(false);
  function go(p:Page){setPage(p);setMenu(false);setError('')}
- // Every page opens at its top. Without this the browser kept the last page's scroll position, so a rider who had scrolled
- // down on Home landed partway down (or at the bottom of) the next page once its content loaded (Kyle, 2026-11-28).
- // Chat and Find a part place themselves a moment later, so they still end up where they mean to.
- useEffect(()=>{window.scrollTo(0,0);},[page]);
+ // Every page opens at its top, and the browser's Back and Forward buttons move between pages and put the rider back
+ // where they were on that page (Kyle, 2026-11-28). Each page change is one history entry; the scroll position is kept
+ // per entry. Chat and Find a part place themselves a moment later, so they still end up where they mean to.
+ const pageNow=useRef(page);pageNow.current=page;
+ const trail=useRef({idx:0,pos:new Map<number,number>(),fromPop:false,restoring:0,first:true});
+ useEffect(()=>{
+  try{history.scrollRestoration='manual';}catch{/* older browsers */}
+  const t=trail.current;
+  const onScroll=()=>{if(!t.restoring)t.pos.set(t.idx,window.scrollY);};
+  const onPop=(e:PopStateEvent)=>{const st=e.state as {bak?:number;idx?:number;page?:Page}|null;if(!st?.bak||!st.page)return;t.idx=st.idx??0;setMenu(false);if(st.page===pageNow.current)return;t.fromPop=true;setPage(st.page);};
+  window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('popstate',onPop);
+  return()=>{window.removeEventListener('scroll',onScroll);window.removeEventListener('popstate',onPop);};
+ },[]);
+ useLayoutEffect(()=>{
+  const t=trail.current;window.clearInterval(t.restoring);t.restoring=0;
+  if(t.first){t.first=false;try{history.replaceState({bak:1,idx:0,page},'');}catch{/* ignore */}return;}
+  if(!t.fromPop){t.idx++;for(const k of [...t.pos.keys()])if(k>=t.idx)t.pos.delete(k);try{history.pushState({bak:1,idx:t.idx,page},'');}catch{/* ignore */}window.scrollTo(0,0);return;}
+  t.fromPop=false;const y=t.pos.get(t.idx)??0;if(!y){window.scrollTo(0,0);return;}
+  // The page's content loads a moment after it opens, so keep trying until it is tall enough. Stop if the rider scrolls.
+  let tries=0;const stop=()=>{window.clearInterval(t.restoring);t.restoring=0;window.removeEventListener('wheel',stop);window.removeEventListener('touchstart',stop);window.removeEventListener('keydown',stop);};
+  const attempt=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;window.scrollTo(0,Math.min(y,Math.max(0,max)));if(max>=y||++tries>40){stop();t.pos.set(t.idx,window.scrollY);}};
+  window.addEventListener('wheel',stop,{passive:true});window.addEventListener('touchstart',stop,{passive:true});window.addEventListener('keydown',stop);
+  t.restoring=window.setInterval(attempt,100);attempt();
+ },[page]);
  useEffect(()=>{const open=()=>{setPage('Specs');setMenu(false);setTimeout(()=>document.getElementById('find-a-part')?.scrollIntoView({behavior:'smooth',block:'start'}),150);};window.addEventListener('bak:find-part',open);return()=>window.removeEventListener('bak:find-part',open);},[]);
  // Home, the rider's way: blocks on this browser, and race day (saved here too, per rider and bike).
  const account=session?.user.id||'anon';
