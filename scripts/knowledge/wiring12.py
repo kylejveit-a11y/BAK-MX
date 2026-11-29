@@ -59,6 +59,3 @@ for pub,o in sorted(D.items(),key=lambda x:(x[1]['model'],x[1]['year'])):
         F.R('ecu_electronics','Fault codes',[model],[y],f"Fault codes on the {y} {model}, read with the Yamaha diagnostic tool: "+'; '.join(f"{k} {v.rstrip('.')}" for k,v in sorted(codes.items()))+'.',{'codes':sorted(codes)},'OEM',s,'medium','Read automatically from the fault code pages of the fuel injection chapter.')
     n+=1
 F.write();print(n,'manuals',len(F.recs),'records',max(len(r['statement']) for r in F.recs))
-import collections;print(collections.Counter(r['topic'] for r in F.recs))
-pick=lambda m,y,t:[r['statement'] for r in F.recs if r['statement'].find(f'{y} {m}')>=0 and r['topic']==t]
-for a in [('YZ250',2012,'Electrical test values'),('WR450F',2010,'Electrical test values'),('YZ450F',2014,'Fault codes'),('YZ250F',2010,'Spark plug'),('WR450F',2013,'Electrical test values'),('YZ125',2010,'Wiring diagram: components and wire colour code')]:print('\n',a,'\n ',(pick(*a) or ['NONE'])[0][:1300])

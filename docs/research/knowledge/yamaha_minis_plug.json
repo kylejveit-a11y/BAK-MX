@@ -1,0 +1,87 @@
+{
+ "slice": "Yamaha YZ65 and YZ85 spark plug from the owner's manuals (wiring pass 2026-11)",
+ "platform": {
+  "make": "Yamaha",
+  "models": [
+   "YZ65",
+   "YZ85"
+  ],
+  "years": [
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ]
+ },
+ "records": [
+  {
+   "id": "w-y5-001",
+   "domain": "ecu_electronics",
+   "topic": "Spark plug",
+   "applies_to": {
+    "models": [
+     "YZ65"
+    ],
+    "years": [
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "make": "Yamaha"
+   },
+   "statement": "2020-2025 Yamaha YZ65. Spark plug: NGK BR9ECM. Gap 0.7 to 0.8 mm (0.028 to 0.031 in). To stop the engine, hold the engine stop switch in until it stops.",
+   "values": {
+    "spark_plug": "NGK BR9ECM",
+    "plug_gap": "0.7-0.8 mm"
+   },
+   "tier": "OEM",
+   "source": {
+    "type": "manufacturer",
+    "name": "Yamaha YZ65 and YZ85 owner's manuals",
+    "url": "https://library.ymcapps.net/library/om/",
+    "date": "2025"
+   },
+   "confidence": "high",
+   "notes": "From Yamaha's owner's manual. The owner's manual has no wiring diagram or electrical test values; those are in the service manual."
+  },
+  {
+   "id": "w-y5-002",
+   "domain": "ecu_electronics",
+   "topic": "Spark plug",
+   "applies_to": {
+    "models": [
+     "YZ85"
+    ],
+    "years": [
+     2020,
+     2021
+    ],
+    "make": "Yamaha"
+   },
+   "statement": "2020-2021 Yamaha YZ85. Spark plug: NGK BR10EG. Gap 0.5 to 0.6 mm (0.020 to 0.024 in).",
+   "values": {
+    "spark_plug": "NGK BR10EG",
+    "plug_gap": "0.5-0.6 mm"
+   },
+   "tier": "OEM",
+   "source": {
+    "type": "manufacturer",
+    "name": "Yamaha YZ65 and YZ85 owner's manuals",
+    "url": "https://library.ymcapps.net/library/om/",
+    "date": "2025"
+   },
+   "confidence": "high",
+   "notes": "From Yamaha's owner's manual. The owner's manual has no wiring diagram or electrical test values; those are in the service manual."
+  }
+ ],
+ "conflicts": [],
+ "not_found": [],
+ "sources": [
+  "https://library.ymcapps.net/library/om/"
+ ]
+}
