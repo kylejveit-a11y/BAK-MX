@@ -17,7 +17,7 @@ function Chapter({id,title,children,shot,alt,flip}:{id?:string;title:string;chil
 }
 const REST:[string,string,string,string][]=[
  ['garage','Garage','What’s on the bike, what you changed and how it felt, kept per bike.','The Garage build sheet for a 2025 KTM 450 SX-F'],
- ['service','Service log','What’s due next by engine hours, from the maker’s own schedule.','The service log showing air filter and engine oil coming up'],
+ ['service','Service log','What’s due next by engine hours, so nothing gets skipped.','The service log showing air filter and engine oil coming up'],
  ['specs','Parts and specs','Torques, capacities, stock settings and part numbers for your exact bike.','The Specs tab showing engine oil, race sag and tire pressure'],
  ['voice','Talk to BAK','Hands full or gloves on? Ask out loud and it answers out loud.','The Talk to BAK screen'],
  ['workshop','Workshop','Guided jobs, one step at a time, with room for your own measurements.','The Workshop screen with guided jobs and job notes'],
@@ -66,17 +66,17 @@ export function Landing({onSignIn,onSignUp,onBikes}:Props){
   </Chapter>
   </div>
 
-  <section className="lp-rest"><h2>And the rest of the garage.</h2><p>Everything you’d otherwise keep in a notebook, a manual and three group chats.</p>
+  <section className="lp-rest"><h2>And the rest of the garage.</h2><p>Everything you’d otherwise keep in a notebook and three group chats.</p>
    <div className="lp-cards">{REST.map(([shot,name,line,alt])=><article key={shot}><div className="lp-card-shot"><img src={`/landing/${shot}.webp`} alt={alt} width={660} height={1434} loading="lazy" decoding="async"/></div><h3>{name}</h3><p>{line}</p></article>)}</div>
   </section>
 
-  <section id="bikes" className="lp-bikes"><div className="lp-bikes-text"><h2>Check your bike before you sign up.</h2><p>Pick your make, model and year. You’ll see how complete BAK is for that bike today: specs, parts diagrams, service schedule and guided jobs. If it’s thin, we say so.</p><button type="button" className="lp-link" onClick={onBikes}>See every supported bike <ArrowRight size={15} aria-hidden/></button></div><SupportPicker onSeeAll={onBikes}/></section>
+  <section id="bikes" className="lp-bikes"><div className="lp-bikes-text"><h2>Check your bike before you sign up.</h2><p>Pick your make, model and year. You’ll see how much BAK has for that bike today: specs, parts, service schedule and guided jobs. If it’s thin, we say so.</p><button type="button" className="lp-link" onClick={onBikes}>See every supported bike <ArrowRight size={15} aria-hidden/></button></div><SupportPicker onSeeAll={onBikes}/></section>
 
   <section id="answers" className="lp-answers"><h2>Where the answers come from.</h2>
    <div className="lp-cols">
-    <div><h3>The maker’s own figures</h3><p>Clicker settings, torques, capacities and service intervals come from each manufacturer’s published documents for your model year.</p></div>
-    <div><h3>Honest about gaps</h3><p>When a manufacturer doesn’t publish a number, BAK tells you it isn’t confirmed instead of guessing one.</p></div>
-    <div><h3>Written by AI, checked against the file</h3><p>BAK uses AI to put answers in plain words. It works from what’s on file for your bike. Check torque values against your manual before you tighten anything.</p></div>
+    <div><h3>Matched to your bike and year</h3><p>Settings, torques, capacities and service intervals are looked up for your exact model and year. BAK does not hand you a generic number.</p></div>
+    <div><h3>Honest about gaps</h3><p>When BAK doesn’t have a confirmed number for your bike, it says so instead of guessing one.</p></div>
+    <div><h3>Written by AI, from your bike’s file</h3><p>BAK uses AI to put answers in plain words, working from what’s on file for your bike. It is a guide, not a replacement for your owner’s manual. Check torque values there before you tighten anything.</p></div>
     <div><h3>Your data stays yours</h3><p>Your bikes, chats and logs live in your account. You can delete the account and everything in it whenever you want.</p></div>
    </div>
   </section>
@@ -89,12 +89,12 @@ export function Landing({onSignIn,onSignUp,onBikes}:Props){
    <p className="lp-note">Plans are bought in the app and billed by Apple. Cancel any time in your App Store settings.</p>
   </section>
 
-  <section className="lp-who"><h2>Who’s behind it.</h2><p>BAK MX is made by BAK Motorsports LLC, a small Florida company run by riders. Write to <a href="mailto:support@bakmx.com">support@bakmx.com</a> and a person answers.</p></section>
+  <section className="lp-who"><h2>Who’s behind it.</h2><p>BAK MX is made by BAK Motorsports LLC, a small Florida company run by riders. Write to <a href="mailto:support@bakmx.com">support@bakmx.com</a> and a person answers.</p><p className="lp-indep">BAK MX is independent. It is not affiliated with, sponsored by or endorsed by any motorcycle manufacturer. Brand and model names are used only to say which bikes the app supports.</p></section>
 
   <section className="lp-end"><img src="/bak-mx-logo.png" alt="" width={1200} height={186}/><h2>See you at the track.</h2>
    <div className="lp-hero-actions"><a className="lp-btn solid" href={APP_STORE} target="_blank" rel="noopener">Download on the App Store</a><button type="button" className="lp-btn" onClick={onSignUp}>Use it in your browser</button></div>
   </section>
 
-  <footer className="lp-foot"><nav aria-label="Footer"><button type="button" onClick={onBikes}>Supported bikes</button><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><button type="button" onClick={onSignIn}>Sign in</button></nav><small>© 2026 BAK Motorsports LLC</small></footer>
+  <footer className="lp-foot"><nav aria-label="Footer"><button type="button" onClick={onBikes}>Supported bikes</button><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><button type="button" onClick={onSignIn}>Sign in</button></nav><small>© 2026 BAK Motorsports LLC. Not affiliated with any motorcycle manufacturer.</small></footer>
  </div>;
 }

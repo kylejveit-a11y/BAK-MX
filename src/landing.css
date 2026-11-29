@@ -144,3 +144,4 @@
 @media(prefers-reduced-motion:reduce){.lp-cards article{transition:none}.lp-cards article:hover{transform:none}}
 @media(max-width:900px){.lp-facts{padding:44px 20px}.lp-table{padding:6px 10px 2px}.lp .lp-bikes section.support-picker{padding:18px!important}}
 @media(max-width:520px){.lp-hero h1{font-size:8.4vw}}
+.lp .lp-indep{font-size:13.5px;color:#8f96a3;line-height:1.6}
