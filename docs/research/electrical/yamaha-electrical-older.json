@@ -1,0 +1,5102 @@
+{
+"17D-28199-10": {
+"legend_model": null,
+"components": [
+"Engine stop switch",
+"Throttle position sensor",
+"Neutral switch",
+"CDI magneto",
+"Ignition coil",
+"Spark plug",
+"CDI unit"
+],
+"colors": {
+"Sb": "Sky blue",
+"Br": "Brown",
+"R": "Red",
+"B": "Black",
+"G": "Green",
+"L": "Blue",
+"O": "Orange",
+"P": "Pink",
+"W": "White",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spark_plug": "CR8E/NGK (resistance type)",
+"plug_gap": "0.7–0.8 mm (0.028–0.031 in)",
+"spec_rows": [
+[
+"Ignition system",
+"Advancer type",
+"Electrical"
+],
+[
+"CDI",
+"Magneto-model (stator)/manufacturer",
+"17D-50/YAMAHA"
+],
+[
+"CDI",
+"Charging coil 1 resistance (color)",
+"720–1,080 Ωat 20 °C (68 °F) (Green–Brown)"
+],
+[
+"CDI",
+"Charging coil 2 resistance (color)",
+"44–66 Ωat 20 °C (68 °F) (Black– Pink)"
+],
+[
+"CDI",
+"Pickup coil resistance (color)",
+"248–372 Ωat 20 °C (68 °F) (White–Red)"
+],
+[
+"CDI",
+"CDI unit-model/manufacturer",
+"17D-50/YAMAHA (For USA and"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"5UL-20/DENSO"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary coil resistance",
+"0.08–0.10 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary coil resistance",
+"4.6–6.8 kΩat 20 °C (68 °F)"
+]
+],
+"codes": {},
+"model": "YZ250F",
+"year": 2010,
+"printed": "YZ250FZ"
+},
+"17D-28199-11": {
+"legend_model": null,
+"components": [
+"Engine stop switch",
+"Throttle position sensor",
+"Neutral switch",
+"CDI magneto",
+"Ignition coil",
+"Spark plug",
+"CDI unit"
+],
+"colors": {
+"Sb": "Sky blue",
+"Br": "Brown",
+"R": "Red",
+"B": "Black",
+"G": "Green",
+"L": "Blue",
+"O": "Orange",
+"P": "Pink",
+"W": "White",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spark_plug": "CR8E/NGK (resistance type)",
+"plug_gap": "0.7–0.8 mm (0.028–0.031 in)",
+"spec_rows": [
+[
+"Ignition system",
+"Advancer type",
+"Electrical"
+],
+[
+"CDI",
+"Magneto-model (stator)/manufacturer",
+"17D-50/YAMAHA"
+],
+[
+"CDI",
+"Charging coil 1 resistance (color)",
+"720–1,080 Ωat 20 °C (68 °F) (Green–Brown)"
+],
+[
+"CDI",
+"Charging coil 2 resistance (color)",
+"44–66 Ωat 20 °C (68 °F) (Black– Pink)"
+],
+[
+"CDI",
+"Pickup coil resistance (color)",
+"248–372 Ωat 20 °C (68 °F) (White–Red)"
+],
+[
+"CDI",
+"CDI unit-model/manufacturer",
+"17D-50/YAMAHA (For USA and"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"5UL-20/DENSO"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary coil resistance",
+"0.08–0.10 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary coil resistance",
+"4.6–6.8 kΩat 20 °C (68 °F)"
+]
+],
+"codes": {},
+"model": "YZ250F",
+"year": 2011,
+"printed": "YZ250FA"
+},
+"17D-28199-12": {
+"legend_model": null,
+"components": [
+"Engine stop switch",
+"Throttle position sensor",
+"Neutral switch",
+"CDI magneto",
+"Ignition coil",
+"Spark plug",
+"CDI unit"
+],
+"colors": {
+"Sb": "Sky blue",
+"Br": "Brown",
+"R": "Red",
+"B": "Black",
+"G": "Green",
+"L": "Blue",
+"O": "Orange",
+"P": "Pink",
+"W": "White",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spark_plug": "CR8E/NGK (resistance type)",
+"plug_gap": "0.7–0.8 mm (0.028–0.031 in)",
+"spec_rows": [
+[
+"Ignition system",
+"Advancer type",
+"Electrical"
+],
+[
+"CDI",
+"Magneto-model (stator)/manufacturer",
+"17D-51/YAMAHA"
+],
+[
+"CDI",
+"Charging coil 1 resistance (color)",
+"720–1,080 Ωat 20 °C (68 °F) (Green–Brown)"
+],
+[
+"CDI",
+"Charging coil 2 resistance (color)",
+"44–66 Ωat 20 °C (68 °F) (Black–Pink)"
+],
+[
+"CDI",
+"Pickup coil resistance (color)",
+"248–372 Ωat 20 °C (68 °F) (White–Red)"
+],
+[
+"CDI",
+"CDI unit-model/manufacturer",
+"17D-90/YAMAHA"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"5UL-20/DENSO"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary coil resistance",
+"0.08–0.10 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary coil resistance",
+"4.6–6.8 kΩat 20 °C (68 °F)"
+]
+],
+"codes": {},
+"model": "YZ250F",
+"year": 2012,
+"printed": "YZ250FB"
+},
+"17D-28199-13": {
+"legend_model": null,
+"components": [
+"Engine stop switch",
+"Throttle position sensor",
+"Neutral switch",
+"CDI magneto",
+"Ignition coil",
+"Spark plug",
+"CDI unit"
+],
+"colors": {
+"Sb": "Sky blue",
+"Br": "Brown",
+"R": "Red",
+"B": "Black",
+"G": "Green",
+"L": "Blue",
+"O": "Orange",
+"P": "Pink",
+"W": "White",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spark_plug": "CR8E/NGK (resistance type)",
+"plug_gap": "0.7–0.8 mm (0.028–0.031 in)",
+"spec_rows": [
+[
+"Ignition system",
+"Advancer type",
+"Electrical"
+],
+[
+"CDI",
+"Magneto-model (stator)/manufacturer",
+"17D-51/YAMAHA"
+],
+[
+"CDI",
+"Charging coil 1 resistance (color)",
+"720–1,080 Ωat 20 °C (68 °F) (Green–Brown)"
+],
+[
+"CDI",
+"Charging coil 2 resistance (color)",
+"44–66 Ωat 20 °C (68 °F) (Black– Pink)"
+],
+[
+"CDI",
+"Pickup coil resistance (color)",
+"248–372 Ωat 20 °C (68 °F) (White–Red)"
+],
+[
+"CDI",
+"CDI unit-model/manufacturer",
+"17D-90/YAMAHA"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"5UL-20/DENSO"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary coil resistance",
+"0.08–0.10 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary coil resistance",
+"4.56–6.84 kΩat 20 °C (68 °F)"
+]
+],
+"codes": {},
+"model": "YZ250F",
+"year": 2013,
+"printed": "YZ250FD"
+},
+"1SM-28199-10": {
+"legend_model": [
+"YZ250F",
+"2014"
+],
+"components": [
+"Crankshaft position sensor",
+"AC magneto",
+"Rectifier/regulator",
+"Joint connector",
+"Condenser",
+"Coupler for connecting option- al part",
+"Engine stop switch",
+"Neutral switch",
+"ECU",
+"Ignition coil",
+"Spark plug",
+"Injector",
+"Fuel pump",
+"Intake air temperature sensor",
+"Coolant temperature sensor",
+"Throttle position sensor",
+"Intake air pressure sensor"
+],
+"colors": {
+"B": "Black",
+"Gy": "Gray",
+"L": "Blue",
+"Lg": "Light green",
+"O": "Orange",
+"P": "Pink",
+"R": "Red",
+"Sb": "Sky blue",
+"Y": "Yellow",
+"B/L": "Black/Blue",
+"B/R": "Black/Red",
+"B/W": "Black/White",
+"B/Y": "Black/Yellow",
+"Br/W": "Brown/White",
+"G/W": "Green/White",
+"P/B": "Pink/Black",
+"R/B": "Red/Black"
+},
+"values": {
+"Engine idling speed": [
+"1900–2100 r/min"
+],
+"Minimum ignition spark gap": [
+"6.0 mm (0.24 in)"
+],
+"Spark plug cap resistance": [
+"10 k"
+],
+"Primary coil resistance": [
+"2.16–2.64 "
+],
+"Secondary coil resistance": [
+"8.64–12.96 k"
+],
+"Stator coil resistance": [
+"0.624–0.936 "
+],
+"Output voltage": [
+"14 V or more at 5000 r/min"
+],
+"Fuel injector resistance": [
+"12.0 "
+],
+"Throttle position sensor input voltage": [
+"4–6 V"
+]
+},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spec_rows": [],
+"codes": {
+"12": "Crankshaft position sensor: no normal signals are received from the crankshaft position sensor.",
+"13": "Intake air pressure sensor: open or short circuit detected.",
+"14": "Intake air pressure sensor: hose system malfunction (clogged or detached hose)",
+"15": "Throttle position sensor: open or short circuit detected.",
+"16": "Throttle position sensor: stuck throttle position sensor is de- tected.",
+"21": "Coolant temperature sensor: open or short circuit detected.",
+"22": "Intake air temperature sensor: open or short circuit detected.",
+"30": "The vehicle has overturned.",
+"33": "Ignition coil: open or short circuit detected in the primary lead of the ignition coil.",
+"39": "Injector: open or short circuit detected.",
+"41": "ECU: built-in lean angle sensor malfunction",
+"44": "EEPROM fault code No.: an error is detected while reading or writing on EEPROM.",
+"46": "Vehicle system power supply: normal voltage is not supplied to the ECU.",
+"50": "ECU: faulty ECU memory"
+},
+"model": "YZ250F",
+"year": 2014,
+"printed": "YZ250FE"
+},
+"1SM-28199-11": {
+"legend_model": null,
+"components": [
+"Crankshaft position sensor",
+"AC magneto",
+"Rectifier/regulator",
+"Joint connector",
+"Condenser",
+"Coupler for connecting option- al part",
+"Engine stop switch",
+"Neutral switch",
+"ECU",
+"Ignition coil",
+"Spark plug",
+"Injector",
+"Fuel pump",
+"Intake air temperature sensor",
+"Coolant temperature sensor",
+"Throttle position sensor",
+"Intake air pressure sensor"
+],
+"colors": {
+"B": "Black",
+"Gy": "Gray",
+"L": "Blue",
+"Lg": "Light green",
+"O": "Orange",
+"P": "Pink",
+"R": "Red",
+"Sb": "Sky blue",
+"Y": "Yellow",
+"B/L": "Black/Blue",
+"B/R": "Black/Red",
+"B/W": "Black/White",
+"B/Y": "Black/Yellow",
+"Br/W": "Brown/White",
+"G/W": "Green/White",
+"P/B": "Pink/Black",
+"R/B": "Red/Black"
+},
+"values": {
+"Engine idling speed": [
+"1900–2100 r/min"
+],
+"Minimum ignition spark gap": [
+"6.0 mm (0.24 in)"
+],
+"Spark plug cap resistance": [
+"10 k"
+],
+"Primary coil resistance": [
+"2.16–2.64 "
+],
+"Secondary coil resistance": [
+"8.64–12.96 k"
+],
+"Stator coil resistance": [
+"0.624–0.936 "
+],
+"Output voltage": [
+"14 V or more at 5000 r/min"
+],
+"Fuel injector resistance": [
+"12.0 "
+],
+"Throttle position sensor input voltage": [
+"4–6 V"
+]
+},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spec_rows": [],
+"codes": {
+"12": "Crankshaft position sensor: no normal signals are received from the crankshaft position sensor.",
+"13": "Intake air pressure sensor: open or short circuit detected.",
+"14": "Intake air pressure sensor: hose system malfunction (clogged or detached hose)",
+"15": "Throttle position sensor: open or short circuit detected.",
+"16": "Throttle position sensor: stuck throttle position sensor is de- tected.",
+"21": "Coolant temperature sensor: open or short circuit detected.",
+"22": "Intake air temperature sensor: open or short circuit detected.",
+"30": "The vehicle has overturned.",
+"33": "Ignition coil: open or short circuit detected in the primary lead of the ignition coil.",
+"39": "Injector: open or short circuit detected.",
+"41": "ECU: built-in lean angle sensor malfunction",
+"44": "EEPROM fault code No.: an error is detected while reading or writing on EEPROM.",
+"46": "Vehicle system power supply: normal voltage is not supplied to the ECU.",
+"50": "ECU: faulty ECU memory"
+},
+"model": "YZ250F",
+"year": 2015,
+"printed": "YZ250FF"
+},
+"33D-28199-10": {
+"legend_model": null,
+"components": [
+"Crankshaft position sensor",
+"AC magneto",
+"Rectifier/regulator",
+"Condenser",
+"Fuel pump",
+"Engine stop switch",
+"ECU",
+"Ignition coil",
+"Spark plug",
+"Fuel injector",
+"Intake air temperature sensor",
+"Intake air pressure sensor",
+"Throttle position sensor",
+"Atmospheric pressure sensor",
+"Coolant temperature sensor",
+"Coupler for connecting optional part"
+],
+"colors": {
+"B": "Black",
+"Br": "Brown",
+"Gy": "Gray",
+"L": "Blue",
+"Lg": "Light green",
+"O": "Orange",
+"P": "Pink",
+"R": "Red",
+"W": "White",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spark_plug": "CR8E/NGK (resistance type)",
+"plug_gap": "0.7–0.8 mm (0.028–0.031 in)",
+"spec_rows": [
+[
+"Ignition system",
+"Advancer type",
+"Electrical"
+],
+[
+"AC magneto",
+"Magneto-model (stator)/manufacturer",
+"33D00/YAMAHA"
+],
+[
+"AC magneto",
+"Stator coil resistance (color)",
+"0.60–0.90 Ωat 20 °C (68 °F) (White–White)"
+],
+[
+"AC magneto",
+"Crankshaft position sensor resistance (color)",
+"248–372 Ωat 20 °C (68 °F) (Gray–Black)"
+],
+[
+"AC magneto",
+"ECU-model/manufacturer",
+"33D0 (USA, CDN)"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"F6T541/MITSUBISHI"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary coil resistance",
+"3.57–4.83 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary coil resistance",
+"10.71–14.49 kΩat 20 °C (68 °F)"
+],
+[
+"Coolant temperature sensor",
+"Coolant temperature sensor resistance",
+"2.51–2.78 kΩat 20 °C (68 °F)"
+]
+],
+"codes": {},
+"model": "YZ450F",
+"year": 2010,
+"printed": "YZ450FZ"
+},
+"33D-28199-11": {
+"legend_model": null,
+"components": [
+"Crankshaft position sensor",
+"AC magneto",
+"Rectifier/regulator",
+"Condenser",
+"Fuel pump",
+"Engine stop switch",
+"ECU",
+"Ignition coil",
+"Spark plug",
+"Fuel injector",
+"Intake air temperature sensor",
+"Intake air pressure sensor",
+"Throttle position sensor",
+"Atmospheric pressure sensor",
+"Coolant temperature sensor",
+"Coupler for connecting optional part"
+],
+"colors": {
+"B": "Black",
+"Br": "Brown",
+"Gy": "Gray",
+"L": "Blue",
+"Lg": "Light green",
+"O": "Orange",
+"P": "Pink",
+"R": "Red",
+"W": "White",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spark_plug": "CR8E/NGK (resistance type)",
+"plug_gap": "0.7–0.8 mm (0.028–0.031 in)",
+"spec_rows": [
+[
+"Ignition system",
+"Advancer type",
+"Electrical"
+],
+[
+"AC magneto",
+"Magneto-model (stator)/manufacturer",
+"33D00/YAMAHA"
+],
+[
+"AC magneto",
+"Stator coil resistance (color)",
+"0.60–0.90 Ωat 20 °C (68 °F) (White–White)"
+],
+[
+"AC magneto",
+"Crankshaft position sensor resistance (color)",
+"248–372 Ωat 20 °C (68 °F) (Gray–Black)"
+],
+[
+"AC magneto",
+"ECU-model/manufacturer",
+"33D0 (USA, CDN)"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"F6T541/MITSUBISHI"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary coil resistance",
+"3.57–4.83 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary coil resistance",
+"10.71–14.49 kΩat 20 °C (68 °F)"
+],
+[
+"Coolant temperature sensor",
+"Coolant temperature sensor resistance",
+"2.51–2.78 kΩat 20 °C (68 °F)"
+]
+],
+"codes": {},
+"model": "YZ450F",
+"year": 2011,
+"printed": "YZ450FA"
+},
+"33D-28199-13": {
+"legend_model": null,
+"components": [
+"Crankshaft position sensor",
+"AC magneto",
+"Rectifier/regulator",
+"Condenser",
+"Fuel pump",
+"Engine stop switch",
+"ECU",
+"Ignition coil",
+"Spark plug",
+"Fuel injector",
+"Intake air temperature sensor",
+"Intake air pressure sensor",
+"Throttle position sensor",
+"Atmospheric pressure sensor",
+"Coolant temperature sensor",
+"Coupler for connecting optional part"
+],
+"colors": {
+"B": "Black",
+"Br": "Brown",
+"Gy": "Gray",
+"L": "Blue",
+"Lg": "Light green",
+"O": "Orange",
+"P": "Pink",
+"R": "Red",
+"W": "White",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spark_plug": "CR8E/NGK (resistance type)",
+"plug_gap": "0.7–0.8 mm (0.028–0.031 in)",
+"spec_rows": [
+[
+"Ignition system",
+"Advancer type",
+"Electrical"
+],
+[
+"AC magneto",
+"Magneto-model (stator)/manufacturer",
+"33D00/YAMAHA"
+],
+[
+"AC magneto",
+"Stator coil resistance (color)",
+"0.60–0.90 Ωat 20 °C (68 °F) (White–White)"
+],
+[
+"AC magneto",
+"Crankshaft position sensor resistance (color)",
+"248–372 Ωat 20 °C (68 °F) (Gray– Black)"
+],
+[
+"AC magneto",
+"ECU-model/manufacturer",
+"33D7 (USA, CDN)"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"F6T541/MITSUBISHI"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6.0 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary coil resistance",
+"3.57–4.83 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary coil resistance",
+"10.71–14.49 kΩat 20 °C (68 °F)"
+],
+[
+"Coolant temperature sensor",
+"Coolant temperature sensor resistance",
+"2.51–2.78 kΩat 20 °C (68 °F)"
+]
+],
+"codes": {},
+"model": "YZ450F",
+"year": 2013,
+"printed": "YZ450FD"
+},
+"1SL-28199-10": {
+"legend_model": [
+"YZ450FE",
+"2014"
+],
+"components": [
+"Crankshaft position sensor",
+"AC magneto",
+"Rectifier/regulator",
+"Joint connector",
+"Condenser",
+"Coupler for connecting option- al part",
+"Engine stop switch",
+"Neutral switch",
+"ECU",
+"Ignition coil",
+"Spark plug",
+"Injector",
+"Fuel pump",
+"Intake air temperature sensor",
+"Coolant temperature sensor",
+"Throttle position sensor",
+"Intake air puressure sensor"
+],
+"colors": {
+"B": "Black",
+"Gy": "Gray",
+"L": "Blue",
+"Lg": "Light green",
+"O": "Orange",
+"P": "Pink",
+"R": "Red",
+"Sb": "Sky blue",
+"Y": "Yellow",
+"B/L": "Black/Blue",
+"B/R": "Black/Red",
+"B/W": "Black/White",
+"B/Y": "Black/Yellow",
+"Br/W": "Brown/White",
+"G/W": "Green/White",
+"P/B": "Pink/Black",
+"R/B": "Red/Black"
+},
+"values": {
+"Engine idling speed": [
+"1900–2100 r/min"
+],
+"Minimum ignition spark gap": [
+"6.0 mm (0.24 in)"
+],
+"Spark plug cap resistance": [
+"10 k"
+],
+"Primary coil resistance": [
+"2.16–2.64 "
+],
+"Secondary coil resistance": [
+"8.64–12.96 k"
+],
+"Stator coil resistance": [
+"0.624–0.936 "
+],
+"Output voltage": [
+"14 V or more at 5000 r/min"
+],
+"Fuel injector resistance": [
+"12.0 "
+],
+"Throttle position sensor input voltage": [
+"4–6 V"
+]
+},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spec_rows": [],
+"codes": {
+"12": "Crankshaft position sensor: no normal signals are received from the crankshaft position sensor.",
+"13": "Intake air pressure sensor: open or short circuit detected.",
+"14": "Intake air pressure sensor: hose system malfunction (clogged or detached hose)",
+"15": "Throttle position sensor: open or short circuit detected.",
+"16": "Throttle position sensor: stuck throttle position sensor is de- tected.",
+"21": "Coolant temperature sensor: open or short circuit detected.",
+"22": "Intake air temperature sensor: open or short circuit detected.",
+"30": "The vehicle has overturned.",
+"33": "Ignition coil: open or short circuit detected in the primary lead of the ignition coil.",
+"39": "Injector: open or short circuit detected.",
+"41": "ECU: built-in lean angle sensor malfunction",
+"44": "EEPROM fault code No.: an error is detected while reading or writing on EEPROM.",
+"46": "Vehicle system power supply: normal voltage is not supplied to the ECU.",
+"50": "ECU: faulty ECU memory"
+},
+"model": "YZ450F",
+"year": 2014,
+"printed": "YZ450FE"
+},
+"1SL-28199-11": {
+"legend_model": null,
+"components": [
+"Crankshaft position sensor",
+"AC magneto",
+"Rectifier/regulator",
+"Joint connector",
+"Condenser",
+"Coupler for connecting option- al part",
+"Engine stop switch",
+"Neutral switch",
+"ECU",
+"Ignition coil",
+"Spark plug",
+"Injector",
+"Fuel pump",
+"Intake air temperature sensor",
+"Coolant temperature sensor",
+"Throttle position sensor",
+"Intake air pressure sensor"
+],
+"colors": {
+"B": "Black",
+"Gy": "Gray",
+"L": "Blue",
+"Lg": "Light green",
+"O": "Orange",
+"P": "Pink",
+"R": "Red",
+"Sb": "Sky blue",
+"Y": "Yellow",
+"B/L": "Black/Blue",
+"B/R": "Black/Red",
+"B/W": "Black/White",
+"B/Y": "Black/Yellow",
+"Br/W": "Brown/White",
+"G/W": "Green/White",
+"P/B": "Pink/Black",
+"R/B": "Red/Black"
+},
+"values": {
+"Engine idling speed": [
+"1900–2100 r/min"
+],
+"Minimum ignition spark gap": [
+"6.0 mm (0.24 in)"
+],
+"Spark plug cap resistance": [
+"10 k"
+],
+"Primary coil resistance": [
+"2.16–2.64 "
+],
+"Secondary coil resistance": [
+"8.64–12.96 k"
+],
+"Stator coil resistance": [
+"0.624–0.936 "
+],
+"Output voltage": [
+"14 V or more at 5000 r/min"
+],
+"Fuel injector resistance": [
+"12.0 "
+],
+"Throttle position sensor input voltage": [
+"4–6 V"
+]
+},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spec_rows": [],
+"codes": {
+"12": "Crankshaft position sensor: no normal signals are received from the crankshaft position sensor.",
+"13": "Intake air pressure sensor: open or short circuit detected.",
+"14": "Intake air pressure sensor: hose system malfunction (clogged or detached hose)",
+"15": "Throttle position sensor: open or short circuit detected.",
+"16": "Throttle position sensor: stuck throttle position sensor is de- tected.",
+"21": "Coolant temperature sensor: open or short circuit detected.",
+"22": "Intake air temperature sensor: open or short circuit detected.",
+"30": "The vehicle has overturned.",
+"33": "Ignition coil: open or short circuit detected in the primary lead of the ignition coil.",
+"39": "Injector: open or short circuit detected.",
+"41": "ECU: built-in lean angle sensor malfunction",
+"44": "EEPROM fault code No.: an error is detected while reading or writing on EEPROM.",
+"46": "Vehicle system power supply: normal voltage is not supplied to the ECU.",
+"50": "ECU: faulty ECU memory"
+},
+"model": "YZ450F",
+"year": 2015,
+"printed": "YZ450FF"
+},
+"1C3-28199-15": {
+"legend_model": null,
+"components": [
+"Engine stop switch",
+"CDI unit",
+"Ignition coil",
+"CDI magneto",
+"Spark plug"
+],
+"colors": {
+"B": "Black",
+"O": "Orange",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spark_plug": "BR9EVX/NGK (resistance type)",
+"plug_gap": "0.6–0.7 mm (0.024–0.028 in)",
+"spec_rows": [
+[
+"Ignition system",
+"Ignition timing (B.T.D.C.)",
+"0.48 mm (0.019 in)"
+],
+[
+"Ignition system",
+"Advancer type",
+"Electrical"
+],
+[
+"CDI",
+"Magneto-model (stator)/Manufacturer",
+"1C3-10/YAMAHA"
+],
+[
+"CDI",
+"Charging coil 1 resistance (color)",
+"720–1,080 Ωat 20 °C (68 °F) (Green/White-Black/Red)"
+],
+[
+"CDI",
+"Charging coil 2 resistance (color)",
+"44–66 Ωat 20 °C (68 °F) (Black- Green/Blue)"
+],
+[
+"CDI",
+"Pickup coil resistance (color)",
+"248–372 Ωat 20 °C (68 °F) (White/ Blue-White/Red)"
+],
+[
+"CDI",
+"CDI unit-model/manufacturer",
+"1C3-10/YAMAHA"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"1C3-00/YAMAHA"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary winding resistance",
+"0.24–0.36 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary winding resistance",
+"5.7–8.5 kΩat 20 °C (68 °F)"
+],
+[
+"Spark plug cap",
+"Resistance",
+"4–6 kΩat 20 °C (68 °F)"
+]
+],
+"codes": {},
+"model": "YZ125",
+"year": 2010,
+"printed": "YZ125Z"
+},
+"1C3-28199-16": {
+"legend_model": null,
+"components": [
+"Engine stop switch",
+"CDI unit",
+"Ignition coil",
+"CDI magneto",
+"Spark plug"
+],
+"colors": {
+"B": "Black",
+"O": "Orange",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spark_plug": "BR9EVX/NGK (resistance type)",
+"plug_gap": "0.6–0.7 mm (0.024–0.028 in)",
+"spec_rows": [
+[
+"Ignition system",
+"Ignition timing (B.T.D.C.)",
+"0.48 mm (0.019 in)"
+],
+[
+"Ignition system",
+"Advancer type",
+"Electrical"
+],
+[
+"CDI",
+"Magneto-model (stator)/Manufacturer",
+"1C3-10/YAMAHA"
+],
+[
+"CDI",
+"Charging coil 1 resistance (color)",
+"720–1,080 Ωat 20 °C (68 °F) (Green/White-Black/Red)"
+],
+[
+"CDI",
+"Charging coil 2 resistance (color)",
+"44–66 Ωat 20 °C (68 °F) (Black- Green/Blue)"
+],
+[
+"CDI",
+"Pickup coil resistance (color)",
+"248–372 Ωat 20 °C (68 °F) (White/ Blue-White/Red)"
+],
+[
+"CDI",
+"CDI unit-model/manufacturer",
+"1C3-10/YAMAHA"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"1C3-00/YAMAHA"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary winding resistance",
+"0.24–0.36 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary winding resistance",
+"5.7–8.5 kΩat 20 °C (68 °F)"
+],
+[
+"Spark plug cap",
+"Resistance",
+"4–6 kΩat 20 °C (68 °F)"
+]
+],
+"codes": {},
+"model": "YZ125",
+"year": 2011,
+"printed": "YZ125A1"
+},
+"1SR-28199-10": {
+"legend_model": null,
+"components": [
+"Engine stop switch",
+"CDI unit",
+"Ignition coil",
+"CDI magneto",
+"Spark plug"
+],
+"colors": {
+"B": "Black",
+"O": "Orange",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spark_plug": "BR9EVX/NGK (resistance type)",
+"plug_gap": "0.6–0.7 mm (0.024–0.028 in)",
+"spec_rows": [
+[
+"Ignition system",
+"Ignition timing (B.T.D.C.)",
+"0.48 mm (0.019 in)"
+],
+[
+"Ignition system",
+"Advancer type",
+"Electrical"
+],
+[
+"CDI",
+"Magneto-model (stator)/Manufacturer",
+"1C3-10/YAMAHA"
+],
+[
+"CDI",
+"Charging coil 1 resistance (color)",
+"720–1,080 Ωat 20 °C (68 °F) (Green/White-Black/Red)"
+],
+[
+"CDI",
+"Charging coil 2 resistance (color)",
+"44–66 Ωat 20 °C (68 °F) (Black- Green/Blue)"
+],
+[
+"CDI",
+"Pickup coil resistance (color)",
+"248–372 Ωat 20 °C (68 °F) (White/ Blue-White/Red)"
+],
+[
+"CDI",
+"CDI unit-model/manufacturer",
+"1C3-10/YAMAHA"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"1C3-00/YAMAHA"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary winding resistance",
+"0.24–0.36 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary winding resistance",
+"5.7–8.5 kΩat 20 °C (68 °F)"
+],
+[
+"Spark plug cap",
+"Resistance",
+"4–6 kΩat 20 °C (68 °F)"
+]
+],
+"codes": {},
+"model": "YZ125",
+"year": 2012,
+"printed": "YZ125B"
+},
+"1SR-28199-11": {
+"legend_model": null,
+"components": [
+"Engine stop switch",
+"CDI unit",
+"Ignition coil",
+"CDI magneto",
+"Spark plug"
+],
+"colors": {
+"B": "Black",
+"O": "Orange",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spark_plug": "BR9EVX/NGK (resistance type)",
+"plug_gap": "0.6–0.7 mm (0.024–0.028 in)",
+"spec_rows": [
+[
+"Ignition system",
+"Ignition timing (B.T.D.C.)",
+"0.48 mm (0.019 in)"
+],
+[
+"Ignition system",
+"Advancer type",
+"Electrical"
+],
+[
+"CDI",
+"Magneto-model (stator)/Manufacturer",
+"1C3-10/YAMAHA"
+],
+[
+"CDI",
+"Charging coil 1 resistance (color)",
+"720–1,080 Ωat 20 °C (68 °F) (Green/White-Black/Red)"
+],
+[
+"CDI",
+"Charging coil 2 resistance (color)",
+"44–66 Ωat 20 °C (68 °F) (Black- Green/Blue)"
+],
+[
+"CDI",
+"Pickup coil resistance (color)",
+"248–372 Ωat 20 °C (68 °F) (White/ Blue-White/Red)"
+],
+[
+"CDI",
+"CDI unit-model/manufacturer",
+"1C3-10/YAMAHA (USA, CDN)"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"1C3-00/YAMAHA"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary winding resistance",
+"0.24–0.36 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary winding resistance",
+"5.7–8.5 kΩat 20 °C (68 °F)"
+],
+[
+"Spark plug cap",
+"Resistance",
+"4–6 kΩat 20 °C (68 °F)"
+]
+],
+"codes": {},
+"model": "YZ125",
+"year": 2013,
+"printed": "YZ125D"
+},
+"1SR-28199-12": {
+"legend_model": null,
+"components": [
+"Engine stop switch",
+"CDI unit",
+"Ignition coil",
+"CDI magneto",
+"Spark plug"
+],
+"colors": {
+"B": "Black",
+"O": "Orange",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spark_plug": "BR9EVX/NGK (resistance type)",
+"plug_gap": "0.6–0.7 mm (0.024–0.028 in)",
+"spec_rows": [
+[
+"Ignition system",
+"Ignition timing (B.T.D.C.)",
+"0.48 mm (0.019 in)"
+],
+[
+"Ignition system",
+"Advancer type",
+"Electrical"
+],
+[
+"CDI",
+"Magneto-model (stator)/Manufacturer",
+"1C3-10/YAMAHA"
+],
+[
+"CDI",
+"Charging coil 1 resistance (color)",
+"720.0–1,080.0 Ωat 20 °C (68 °F) (Green/White-Black/Red)"
+],
+[
+"CDI",
+"Charging coil 2 resistance (color)",
+"44.00–66.00 Ωat 20 °C (68 °F) (Black-Green/Blue)"
+],
+[
+"CDI",
+"Pickup coil resistance (color)",
+"248.0–372.0 Ωat 20 °C (68 °F) (White/Blue-White/Red)"
+],
+[
+"CDI",
+"CDI unit-model/manufacturer",
+"1C3-10/YAMAHA (USA, CDN)"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"1C3-00/YAMAHA"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6.0 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary winding resistance",
+"0.24–0.36 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary winding resistance",
+"5.68–8.52 kΩat 20 °C (68 °F)"
+],
+[
+"Spark plug cap",
+"Resistance",
+"4–6 kΩat 20 °C (68 °F)"
+]
+],
+"codes": {},
+"model": "YZ125",
+"year": 2014,
+"printed": "YZ125E2"
+},
+"1SR-28199-13": {
+"legend_model": null,
+"components": [
+"Engine stop switch",
+"CDI unit",
+"Ignition coil",
+"CDI magneto",
+"Spark plug"
+],
+"colors": {
+"B": "Black",
+"O": "Orange",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spark_plug": "BR9EVX/NGK (resistance type)",
+"plug_gap": "0.6–0.7 mm (0.024–0.028 in)",
+"spec_rows": [
+[
+"Ignition system",
+"Ignition timing (B.T.D.C.)",
+"0.48 mm (0.019 in)"
+],
+[
+"Ignition system",
+"Advancer type",
+"Electrical"
+],
+[
+"CDI",
+"Magneto-model (stator)/Manufacturer",
+"1C3-10/YAMAHA"
+],
+[
+"CDI",
+"Charging coil 1 resistance (color)",
+"720.0–1,080.0 Ωat 20 °C (68 °F) (Green/White-Black/Red)"
+],
+[
+"CDI",
+"Charging coil 2 resistance (color)",
+"44.0–66.0 Ωat 20 °C (68 °F) (Black-Green/Blue)"
+],
+[
+"CDI",
+"Pickup coil resistance (color)",
+"248.0–372.0 Ωat 20 °C (68 °F) (White/Blue-White/Red)"
+],
+[
+"CDI",
+"CDI unit-model/manufacturer",
+"1C3-10/YAMAHA (USA, CDN)"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"1C3-00/YAMAHA"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6.0 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary winding resistance",
+"0.24–0.36 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary winding resistance",
+"5.68–8.52 kΩat 20 °C (68 °F)"
+],
+[
+"Spark plug cap",
+"Resistance",
+"5.00 kΩat 20 °C (68 °F)"
+]
+],
+"codes": {},
+"model": "YZ125",
+"year": 2015,
+"printed": "YZ125F2"
+},
+"1P8-28199-15": {
+"legend_model": null,
+"components": [
+"CDI unit",
+"Engine stop switch",
+"Ignition coil",
+"Throttle position sensor",
+"Solenoid valve",
+"Neutral switch (Except for USA and CDN)",
+"CDI magneto",
+"Spark plug"
+],
+"colors": {
+"B": "Black",
+"L": "Blue",
+"O": "Orange",
+"R": "Red",
+"Sb": "Sky blue",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spec_rows": [
+[
+"Ignition system",
+"Ignition timing (B.T.D.C.)",
+"0.18 mm (0.007 in)"
+],
+[
+"Ignition system",
+"Advancer type",
+"Electrical"
+],
+[
+"CDI",
+"Magneto-model (stator)/Manufacturer",
+"5CU-20/YAMAHA"
+],
+[
+"CDI",
+"Charging coil 1 resistance (color)",
+"720–1,080 Ωat 20 °C (68 °F) (Black-Black/Red)"
+],
+[
+"CDI",
+"Charging coil 2 resistance (color)",
+"44–66 Ωat 20 °C (68 °F) (Green/ Blue-Green/White)"
+],
+[
+"CDI",
+"Pickup coil resistance (color)",
+"248–372 Ωat 20 °C (68 °F) (White/ Blue-White/Red)"
+],
+[
+"CDI",
+"CDI unit-model/manufacturer",
+"1P8-00/YAMAHA"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"1P8-00/YAMAHA"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary winding resistance",
+"0.20–0.30 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary winding resistance",
+"9.5–14.3 kΩat 20 °C (68 °F)"
+],
+[
+"Spark plug cap",
+"Resistance",
+"4–6 kΩat 20 °C (68 °F)"
+]
+],
+"codes": {},
+"model": "YZ250",
+"year": 2010,
+"printed": "YZ250Z"
+},
+"1P8-28199-16": {
+"legend_model": null,
+"components": [
+"CDI unit",
+"Engine stop switch",
+"Ignition coil",
+"Throttle position sensor",
+"Solenoid valve",
+"Neutral switch",
+"CDI magneto",
+"Spark plug"
+],
+"colors": {
+"B": "Black",
+"L": "Blue",
+"O": "Orange",
+"R": "Red",
+"Sb": "Sky blue",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spec_rows": [
+[
+"Ignition system",
+"Ignition timing (B.T.D.C.)",
+"0.18 mm (0.007 in)"
+],
+[
+"Ignition system",
+"Advancer type",
+"Electrical"
+],
+[
+"CDI",
+"Magneto-model (stator)/Manufacturer",
+"5CU-20/YAMAHA"
+],
+[
+"CDI",
+"Charging coil 1 resistance (color)",
+"720–1,080 Ωat 20 °C (68 °F) (Black-Black/Red)"
+],
+[
+"CDI",
+"Charging coil 2 resistance (color)",
+"44–66 Ωat 20 °C (68 °F) (Green/ Blue-Green/White)"
+],
+[
+"CDI",
+"Pickup coil resistance (color)",
+"248–372 Ωat 20 °C (68 °F) (White/ Blue-White/Red)"
+],
+[
+"CDI",
+"CDI unit-model/manufacturer",
+"1P8-00/YAMAHA"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"1P8-00/YAMAHA"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary winding resistance",
+"0.20–0.30 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary winding resistance",
+"9.5–14.3 kΩat 20 °C (68 °F)"
+],
+[
+"Spark plug cap",
+"Resistance",
+"4–6 kΩat 20 °C (68 °F)"
+]
+],
+"codes": {},
+"model": "YZ250",
+"year": 2011,
+"printed": "YZ250A1"
+},
+"1SS-28199-10": {
+"legend_model": null,
+"components": [
+"CDI unit",
+"Engine stop switch",
+"Ignition coil",
+"Throttle position sensor",
+"Solenoid valve",
+"Neutral switch",
+"CDI magneto",
+"Spark plug"
+],
+"colors": {
+"B": "Black",
+"L": "Blue",
+"O": "Orange",
+"R": "Red",
+"Sb": "Sky blue",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spark_plug": "BR8EG/NGK (resistance type)",
+"plug_gap": "0.5–0.6 mm (0.020–0.024 in)",
+"spec_rows": [
+[
+"Ignition system",
+"Ignition timing (B.T.D.C.)",
+"0.18 mm (0.007 in)"
+],
+[
+"Ignition system",
+"Advancer type",
+"Electrical"
+],
+[
+"CDI",
+"Magneto-model (stator)/Manufacturer",
+"5CU-20/YAMAHA"
+],
+[
+"CDI",
+"Charging coil 1 resistance (color)",
+"720–1,080 Ωat 20 °C (68 °F) (Black-Black/Red)"
+],
+[
+"CDI",
+"Charging coil 2 resistance (color)",
+"44–66 Ωat 20 °C (68 °F) (Green/ Blue-Green/White)"
+],
+[
+"CDI",
+"Pickup coil resistance (color)",
+"248–372 Ωat 20 °C (68 °F) (White/ Blue-White/Red)"
+],
+[
+"CDI",
+"CDI unit-model/manufacturer",
+"1P8-00/YAMAHA"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"1P8-00/YAMAHA"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary winding resistance",
+"0.20–0.30 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary winding resistance",
+"9.5–14.3 kΩat 20 °C (68 °F)"
+],
+[
+"Spark plug cap",
+"Resistance",
+"4–6 kΩat 20 °C (68 °F)"
+]
+],
+"codes": {},
+"model": "YZ250",
+"year": 2012,
+"printed": "YZ250B"
+},
+"1SS-28199-11": {
+"legend_model": null,
+"components": [
+"CDI unit",
+"Engine stop switch",
+"Ignition coil",
+"Throttle position sensor",
+"Solenoid valve",
+"Neutral switch",
+"CDI magneto",
+"Spark plug"
+],
+"colors": {
+"B": "Black",
+"L": "Blue",
+"O": "Orange",
+"R": "Red",
+"Sb": "Sky blue",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spark_plug": "BR8EG/NGK (resistance type)",
+"plug_gap": "0.5–0.6 mm (0.020–0.024 in)",
+"spec_rows": [
+[
+"Ignition system",
+"Ignition timing (B.T.D.C.)",
+"0.18 mm (0.007 in)"
+],
+[
+"Ignition system",
+"Advancer type",
+"Electrical"
+],
+[
+"CDI",
+"Magneto-model (stator)/Manufacturer",
+"5CU-20/YAMAHA"
+],
+[
+"CDI",
+"Charging coil 1 resistance (color)",
+"720–1,080 Ωat 20 °C (68 °F) (Black-Black/Red)"
+],
+[
+"CDI",
+"Charging coil 2 resistance (color)",
+"44–66 Ωat 20 °C (68 °F) (Green/ Blue-Green/White)"
+],
+[
+"CDI",
+"Pickup coil resistance (color)",
+"248–372 Ωat 20 °C (68 °F) (White/ Blue-White/Red)"
+],
+[
+"CDI",
+"CDI unit-model/manufacturer",
+"1P8-00/YAMAHA"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"1P8-00/YAMAHA"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary winding resistance",
+"0.20–0.30 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary winding resistance",
+"9.5–14.3 kΩat 20 °C (68 °F)"
+],
+[
+"Spark plug cap",
+"Resistance",
+"4–6 kΩat 20 °C (68 °F)"
+]
+],
+"codes": {},
+"model": "YZ250",
+"year": 2013,
+"printed": "YZ250D"
+},
+"1SS-28199-12": {
+"legend_model": null,
+"components": [
+"CDI unit",
+"Engine stop switch",
+"Ignition coil",
+"Throttle position sensor",
+"Solenoid valve",
+"Neutral switch",
+"CDI magneto",
+"Spark plug"
+],
+"colors": {
+"B": "Black",
+"L": "Blue",
+"O": "Orange",
+"R": "Red",
+"Sb": "Sky blue",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spark_plug": "BR8EG/NGK (resistance type)",
+"plug_gap": "0.5–0.6 mm (0.020–0.024 in)",
+"spec_rows": [
+[
+"Ignition system",
+"Ignition timing (B.T.D.C.)",
+"0.18 mm (0.007 in)"
+],
+[
+"Ignition system",
+"Advancer type",
+"Electrical"
+],
+[
+"CDI",
+"Magneto-model (stator)/Manufacturer",
+"5CU-20/YAMAHA"
+],
+[
+"CDI",
+"Charging coil 1 resistance (color)",
+"720.0–1,080.0 Ωat 20 °C (68 °F) (Black-Black/Red)"
+],
+[
+"CDI",
+"Charging coil 2 resistance (color)",
+"44.00–66.00 Ωat 20 °C (68 °F) (Green/Blue-Green/White)"
+],
+[
+"CDI",
+"Pickup coil resistance (color)",
+"248.0–372.0 Ωat 20 °C (68 °F) (White/Blue-White/Red)"
+],
+[
+"CDI",
+"CDI unit-model/manufacturer",
+"1P8-00/YAMAHA"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"1P8-00/YAMAHA"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6.0 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary winding resistance",
+"0.20–0.30 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary winding resistance",
+"9.52–14.28 kΩat 20 °C (68 °F)"
+],
+[
+"Spark plug cap",
+"Resistance",
+"4–6 kΩat 20 °C (68 °F)"
+]
+],
+"codes": {},
+"model": "YZ250",
+"year": 2014,
+"printed": "YZ250E2"
+},
+"1SS-28199-13": {
+"legend_model": null,
+"components": [
+"CDI unit",
+"Engine stop switch",
+"Ignition coil",
+"Throttle position sensor",
+"Solenoid valve",
+"Neutral switch",
+"CDI magneto",
+"Spark plug"
+],
+"colors": {
+"B": "Black",
+"L": "Blue",
+"O": "Orange",
+"R": "Red",
+"Sb": "Sky blue",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spark_plug": "BR8EG/NGK (resistance type)",
+"plug_gap": "0.5–0.6 mm (0.020–0.024 in)",
+"spec_rows": [
+[
+"Ignition system",
+"Ignition timing (B.T.D.C.)",
+"0.18 mm (0.007 in)"
+],
+[
+"Ignition system",
+"Advancer type",
+"Electrical"
+],
+[
+"CDI",
+"Magneto-model (stator)/Manufacturer",
+"5CU-20/YAMAHA"
+],
+[
+"CDI",
+"Charging coil 1 resistance (color)",
+"720.0–1,080.0 Ωat 20 °C (68 °F) (Black-Black/Red)"
+],
+[
+"CDI",
+"Charging coil 2 resistance (color)",
+"44.0–66.0 Ωat 20 °C (68 °F) (Green/Blue-Green/White)"
+],
+[
+"CDI",
+"Pickup coil resistance (color)",
+"248.0–372.0 Ωat 20 °C (68 °F) (White/Blue-White/Red)"
+],
+[
+"CDI",
+"CDI unit-model/manufacturer",
+"1P8-00/YAMAHA"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"1P8-00/YAMAHA"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6.0 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary winding resistance",
+"0.20–0.30 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary winding resistance",
+"9.52–14.28 kΩat 20 °C (68 °F)"
+],
+[
+"Spark plug cap",
+"Resistance",
+"5.00 kΩat 20 °C (68 °F)"
+]
+],
+"codes": {},
+"model": "YZ250",
+"year": 2015,
+"printed": "YZ250F2"
+},
+"1SS-28199-15": {
+"legend_model": null,
+"components": [
+"CDI unit",
+"Engine stop switch",
+"Ignition coil",
+"Throttle position sensor",
+"Solenoid valve",
+"Neutral switch",
+"CDI magneto",
+"Spark plug"
+],
+"colors": {
+"B": "Black",
+"L": "Blue",
+"O": "Orange",
+"R": "Red",
+"Sb": "Sky blue",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spark_plug": "BR8EG/NGK (resistance type)",
+"plug_gap": "0.5–0.6 mm (0.020–0.024 in)",
+"spec_rows": [
+[
+"Ignition system",
+"Ignition timing (B.T.D.C.)",
+"0.18 mm (0.01 in)"
+],
+[
+"Ignition system",
+"Advancer type",
+"Digital"
+],
+[
+"CDI",
+"Magneto-model (stator)/Manufacturer",
+"5CU-20/YAMAHA"
+],
+[
+"CDI",
+"Charging coil 1 resistance (color)",
+"720.0–1,080.0 Ωat 20 °C (68 °F) (Black-Black/Red)"
+],
+[
+"CDI",
+"Charging coil 2 resistance (color)",
+"44.0–66.0 Ωat 20 °C (68 °F) (Green/Blue-Green/White)"
+],
+[
+"CDI",
+"Pickup coil resistance (color)",
+"248.0–372.0 Ωat 20 °C (68 °F) (White/Blue-White/Red)"
+],
+[
+"CDI",
+"YZ250",
+"1P8-00/YAMAHA"
+],
+[
+"CDI",
+"YZ250X",
+"BF1-00/YAMAHA"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"1P8-00/YAMAHA"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6.0 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary winding resistance",
+"0.20–0.30 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary winding resistance",
+"9.52–14.28 kΩat 20 °C (68 °F)"
+],
+[
+"Spark plug cap",
+"Resistance",
+"4.00–6.00 kΩat 20 °C (68 °F)"
+]
+],
+"codes": {},
+"model": "YZ250",
+"year": 2017,
+"printed": "YZ250H2"
+},
+"1SS-28199-16": {
+"legend_model": null,
+"components": [
+"CDI unit",
+"Engine stop switch",
+"Ignition coil",
+"Throttle position sensor",
+"Solenoid valve",
+"Neutral switch",
+"CDI magneto",
+"Spark plug"
+],
+"colors": {
+"B": "Black",
+"L": "Blue",
+"O": "Orange",
+"R": "Red",
+"Sb": "Sky blue",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spark_plug": "BR8EG/NGK (resistance type)",
+"plug_gap": "0.5–0.6 mm (0.020–0.024 in)",
+"spec_rows": [
+[
+"Ignition system",
+"Ignition timing (B.T.D.C.)",
+"0.18 mm (0.01 in)"
+],
+[
+"Ignition system",
+"Advancer type",
+"Digital"
+],
+[
+"CDI",
+"Magneto-model (stator)/Manufacturer",
+"5CU-20/YAMAHA"
+],
+[
+"CDI",
+"Charging coil 1 resistance (color)",
+"720.0–1,080.0 Ωat 20 °C (68 °F) (Black-Black/Red)"
+],
+[
+"CDI",
+"Charging coil 2 resistance (color)",
+"44.0–66.0 Ωat 20 °C (68 °F) (Green/Blue-Green/White)"
+],
+[
+"CDI",
+"Pickup coil resistance (color)",
+"248.0–372.0 Ωat 20 °C (68 °F) (White/Blue-White/Red)"
+],
+[
+"CDI",
+"YZ250",
+"1P8-00/YAMAHA"
+],
+[
+"CDI",
+"YZ250X",
+"BF1-00/YAMAHA"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"1P8-00/YAMAHA"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6.0 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary winding resistance",
+"0.20–0.30 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary winding resistance",
+"9.52–14.28 kΩat 20 °C (68 °F)"
+],
+[
+"Spark plug cap",
+"Resistance",
+"4.00–6.00 kΩat 20 °C (68 °F)"
+]
+],
+"codes": {},
+"model": "YZ250",
+"year": 2018,
+"printed": "YZ250J2"
+},
+"B9U-28199-10": {
+"legend_model": null,
+"components": [
+"CDI unit",
+"Engine stop switch",
+"Ignition coil",
+"Throttle position sensor",
+"Solenoid valve",
+"Neutral switch",
+"CDI magneto",
+"Spark plug"
+],
+"colors": {
+"B": "Black",
+"L": "Blue",
+"O": "Orange",
+"R": "Red",
+"Sb": "Sky blue",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spark_plug": "BR8EG/NGK (resistance type)",
+"plug_gap": "0.5–0.6 mm (0.020–0.024 in)",
+"spec_rows": [
+[
+"Ignition system",
+"Ignition timing (B.T.D.C.)",
+"0.18 mm (0.01 in)"
+],
+[
+"Ignition system",
+"Advancer type",
+"Digital"
+],
+[
+"CDI",
+"Magneto-model (stator)/Manufacturer",
+"5CU-20/YAMAHA"
+],
+[
+"CDI",
+"Charging coil 1 resistance (color)",
+"720.0–1,080.0 Ωat 20 °C (68 °F) (Black-Black/Red)"
+],
+[
+"CDI",
+"Charging coil 2 resistance (color)",
+"44.0–66.0 Ωat 20 °C (68 °F) (Green/Blue-Green/White)"
+],
+[
+"CDI",
+"Pickup coil resistance (color)",
+"248.0–372.0 Ωat 20 °C (68 °F) (White/Blue-White/Red)"
+],
+[
+"CDI",
+"YZ250",
+"1P8-00/YAMAHA"
+],
+[
+"CDI",
+"YZ250X",
+"BF1-00/YAMAHA"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"1P8-00/YAMAHA"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6.0 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary winding resistance",
+"0.20–0.30 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary winding resistance",
+"9.52–14.28 kΩat 20 °C (68 °F)"
+],
+[
+"Spark plug cap",
+"Resistance",
+"4.00–6.00 kΩat 20 °C (68 °F)"
+]
+],
+"codes": {},
+"model": "YZ250",
+"year": 2019,
+"printed": "YZ250K2"
+},
+"B9U-28199-11": {
+"legend_model": null,
+"components": [
+"CDI unit",
+"Engine stop switch",
+"Ignition coil",
+"Throttle position sensor",
+"Solenoid valve",
+"Neutral switch",
+"CDI magneto",
+"Spark plug"
+],
+"colors": {
+"B": "Black",
+"L": "Blue",
+"O": "Orange",
+"R": "Red",
+"Sb": "Sky blue",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spark_plug": "BR8EG/NGK (resistance type)",
+"plug_gap": "0.5–0.6 mm (0.020–0.024 in)",
+"spec_rows": [
+[
+"Ignition system",
+"Ignition timing (B.T.D.C.)",
+"0.18 mm (0.01 in)"
+],
+[
+"Ignition system",
+"Advancer type",
+"Digital"
+],
+[
+"CDI",
+"Magneto-model (stator)/Manufacturer",
+"5CU-20/YAMAHA"
+],
+[
+"CDI",
+"Charging coil 1 resistance (color)",
+"720.0–1,080.0 Ωat 20 °C (68 °F) (Black-Black/Red)"
+],
+[
+"CDI",
+"Charging coil 2 resistance (color)",
+"44.0–66.0 Ωat 20 °C (68 °F) (Green/Blue-Green/White)"
+],
+[
+"CDI",
+"Pickup coil resistance (color)",
+"248.0–372.0 Ωat 20 °C (68 °F) (White/Blue-White/Red)"
+],
+[
+"CDI",
+"YZ250",
+"1P8-00/YAMAHA"
+],
+[
+"CDI",
+"YZ250X",
+"BF1-00/YAMAHA"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"1P8-00/YAMAHA"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6.0 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary winding resistance",
+"0.20–0.30 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary winding resistance",
+"9.52–14.28 kΩat 20 °C (68 °F)"
+],
+[
+"Spark plug cap",
+"Resistance",
+"4.00–6.00 kΩat 20 °C (68 °F)"
+]
+],
+"codes": {},
+"model": "YZ250",
+"year": 2020,
+"printed": "YZ250L2"
+},
+"1HC-28199-10": {
+"legend_model": null,
+"components": [
+"Headlight",
+"Multi-function display",
+"Engine stop switch",
+"Clutch switch",
+"Diode",
+"Starter relay diode",
+"Throttle position sensor",
+"Starter relay",
+"Fuse",
+"Starting circuit cut-off relay",
+"CDI unit",
+"Taillight",
+"Neutral switch",
+"Starter motor",
+"AC magneto",
+"Rectifier/regulator",
+"Ignition coil",
+"Spark plug",
+"Start switch",
+"Main switch",
+"Speed sensor",
+"Battery"
+],
+"colors": {
+"B": "Black",
+"Br": "Brown",
+"Ch": "Chocolate",
+"Dg": "Dark green",
+"G": "Green",
+"Gy": "Gray",
+"L": "Blue",
+"O": "Orange",
+"R": "Red",
+"Sb": "Sky blue",
+"W": "White",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spark_plug": "CR9E/NGK (resistance type)",
+"plug_gap": "0.7–0.8 mm (0.028–0.031 in)",
+"spec_rows": [
+[
+"Ignition system",
+"Advancer type",
+"Electrical"
+],
+[
+"Ignition system",
+"CDI:",
+"USA, CDN AUS, NZ, ZA"
+],
+[
+"Ignition system",
+"Pickup coil resistance (color)",
+"248–372 (White–Red)"
+],
+[
+"Ignition system",
+"CDI unit-model/manufacturer",
+"5UM-E0/YA- 5UM-F1/YA- 5UM-L1/YA-"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"5UL-10/DENSO"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary coil resistance",
+"0.08–0.10 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary coil resistance",
+"4.6–6.8 kΩat 20 °C (68 °F)"
+],
+[
+"Charging system",
+"System type",
+"AC magneto"
+],
+[
+"Charging system",
+"Model (stator)/manufacturer",
+"5UM 30/YAMAHA"
+],
+[
+"Charging system",
+"Normal output",
+"14 V/120 W at 5,000 r/min"
+],
+[
+"Charging system",
+"Charging coil resistance (color)",
+"0.288–0.432 Ω at 20 °C (68 °F) (White– Ground)"
+],
+[
+"Charging system",
+"Lighting coil resistance (color)",
+"0.224–0.336 Ω at 20 °C (68 °F) (Yellow– Ground)"
+],
+[
+"Rectifier/regulator",
+"Regulator type",
+"Semiconductor short circuit"
+],
+[
+"Rectifier/regulator",
+"Model/manufacture",
+"SH770AA/SHINDENGEN"
+],
+[
+"Rectifier/regulator",
+"Regulated voltage (AC)",
+"12.5–13.5 V"
+],
+[
+"Rectifier/regulator",
+"Regulated voltage (DC)",
+"14.0–15.0 V"
+],
+[
+"Rectifier/regulator",
+"Rectifier capacity (AC)",
+"12 A"
+],
+[
+"Rectifier/regulator",
+"Rectifier capacity (DC)",
+"8A"
+],
+[
+"Electric starting system",
+"Type",
+"Constant mesh"
+],
+[
+"Electric starting system",
+"Model/manufacturer",
+"5UM01/YAMAHA"
+],
+[
+"Electric starting system",
+"Operation voltage",
+"12 V"
+],
+[
+"Electric starting system",
+"Output",
+"0.35 kW"
+],
+[
+"Electric starting system",
+"Armature coil resistance",
+"0.0189–0.0231 Ω at 20 °C (68 °F)"
+],
+[
+"Electric starting system",
+"Brush overall length",
+"7 mm (0.28 in)"
+],
+[
+"Electric starting system",
+"Brush quantity",
+"2 pcs."
+],
+[
+"Electric starting system",
+"Spring force",
+"3.92–5.88 N (400–600 g, 14.1–21.2 oz)"
+],
+[
+"Electric starting system",
+"Commutator diameter",
+"17.6 mm (0.69 in)"
+],
+[
+"Electric starting system",
+"Mica undercut (depth)",
+"1.5 mm (0.06 in)"
+],
+[
+"Starter relay",
+"Model/manufacturer",
+"RC19-042/MITSUBA"
+],
+[
+"Starter relay",
+"Amperage rating",
+"180 A"
+],
+[
+"Starter relay",
+"Coil winding resistance",
+"4.2–4.6 Ω at 20 °C (68 °F)"
+],
+[
+"Starting circuit cut-off relay",
+"Model/manufacturer",
+"ACM33221 M38/MATSUSHITA"
+],
+[
+"Starting circuit cut-off relay",
+"Coil winding resistance",
+"75.69–92.51 Ω at 20 °C (68 °F)"
+],
+[
+"Fuse (amperage×quantity)",
+"Main fuse",
+"10 A × 1"
+],
+[
+"Fuse (amperage×quantity)",
+"Reserve fuse",
+"10 A × 1"
+]
+],
+"codes": {},
+"model": "WR250F",
+"year": 2011,
+"printed": "WR250FA"
+},
+"1HC-28199-11": {
+"legend_model": null,
+"components": [
+"Headlight",
+"Multi-function display",
+"Engine stop switch",
+"Clutch switch",
+"Diode",
+"Starter relay diode",
+"Throttle position sensor",
+"Starter relay",
+"Fuse",
+"Starting circuit cut-off relay",
+"CDI unit",
+"Taillight",
+"Neutral switch",
+"Starter motor",
+"AC magneto",
+"Rectifier/regulator",
+"Ignition coil",
+"Spark plug",
+"Start switch",
+"Main switch",
+"Speed sensor",
+"Battery"
+],
+"colors": {
+"B": "Black",
+"Br": "Brown",
+"Ch": "Chocolate",
+"Dg": "Dark green",
+"G": "Green",
+"Gy": "Gray",
+"L": "Blue",
+"O": "Orange",
+"R": "Red",
+"Sb": "Sky blue",
+"W": "White",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spark_plug": "CR9E/NGK (resistance type)",
+"plug_gap": "0.7–0.8 mm (0.028–0.031 in)",
+"spec_rows": [
+[
+"Ignition system",
+"Advancer type",
+"Electrical"
+],
+[
+"Ignition system",
+"CDI:",
+"USA, CDN AUS, NZ, ZA"
+],
+[
+"Ignition system",
+"Pickup coil resistance (color)",
+"248–372 (White–Red)"
+],
+[
+"Ignition system",
+"CDI unit-model/manufacturer",
+"5UM-E0/YA- 5UM-F1/YA- 5UM-L1/YA-"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"5UL-10/DENSO"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary coil resistance",
+"0.08–0.10 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary coil resistance",
+"4.6–6.8 kΩat 20 °C (68 °F)"
+],
+[
+"Charging system",
+"System type",
+"AC magneto"
+],
+[
+"Charging system",
+"Model (stator)/manufacturer",
+"5UM 30/YAMAHA"
+],
+[
+"Charging system",
+"Normal output",
+"14 V/120 W at 5,000 r/min"
+],
+[
+"Charging system",
+"Charging coil resistance (color)",
+"0.288–0.432 Ω at 20 °C (68 °F) (White–Ground)"
+],
+[
+"Charging system",
+"Lighting coil resistance (color)",
+"0.224–0.336 Ω at 20 °C (68 °F) (Yel-"
+],
+[
+"Rectifier/regulator",
+"Regulator type",
+"Semiconductor short circuit"
+],
+[
+"Rectifier/regulator",
+"Model/manufacture",
+"SH770AA/SHINDENGEN"
+],
+[
+"Rectifier/regulator",
+"Regulated voltage (AC)",
+"12.5–13.5 V"
+],
+[
+"Rectifier/regulator",
+"Regulated voltage (DC)",
+"14.0–15.0 V"
+],
+[
+"Rectifier/regulator",
+"Rectifier capacity (AC)",
+"12 A"
+],
+[
+"Rectifier/regulator",
+"Rectifier capacity (DC)",
+"8A"
+],
+[
+"Electric starting system",
+"Type",
+"Constant mesh"
+],
+[
+"Electric starting system",
+"Model/manufacturer",
+"5UM01/YAMAHA"
+],
+[
+"Electric starting system",
+"Operation voltage",
+"12 V"
+],
+[
+"Electric starting system",
+"Output",
+"0.35 kW"
+],
+[
+"Electric starting system",
+"Armature coil resistance",
+"0.0189–0.0231 Ω at 20 °C (68 °F)"
+],
+[
+"Electric starting system",
+"Brush overall length",
+"7 mm (0.28 in)"
+],
+[
+"Electric starting system",
+"Brush quantity",
+"2 pcs."
+],
+[
+"Electric starting system",
+"Spring force",
+"3.92–5.88 N (400–600 g, 14.1–21.2 oz)"
+],
+[
+"Electric starting system",
+"Commutator diameter",
+"17.6 mm (0.69 in)"
+],
+[
+"Electric starting system",
+"Mica undercut (depth)",
+"1.5 mm (0.06 in)"
+],
+[
+"Starter relay",
+"Model/manufacturer",
+"RC19-042/MITSUBA"
+],
+[
+"Starter relay",
+"Amperage rating",
+"180 A"
+],
+[
+"Starter relay",
+"Coil winding resistance",
+"4.2–4.6 Ω at 20 °C (68 °F)"
+],
+[
+"Starting circuit cut-off relay",
+"Model/manufacturer",
+"ACM33221 M38/MATSUSHITA"
+],
+[
+"Starting circuit cut-off relay",
+"Coil winding resistance",
+"75.69–92.51 Ω at 20 °C (68 °F)"
+],
+[
+"Fuse (amperage×quantity)",
+"Main fuse",
+"10 A × 1"
+],
+[
+"Fuse (amperage×quantity)",
+"Reserve fuse",
+"10 A × 1"
+]
+],
+"codes": {},
+"model": "WR250F",
+"year": 2012,
+"printed": "WR250FB"
+},
+"1HC-28199-12": {
+"legend_model": null,
+"components": [
+"Headlight",
+"Multi-function display",
+"Engine stop switch",
+"Clutch switch",
+"Diode",
+"Starter relay diode",
+"Throttle position sensor",
+"Starter relay",
+"Fuse",
+"Starting circuit cut-off relay",
+"CDI unit",
+"Taillight",
+"Neutral switch",
+"Starter motor",
+"AC magneto",
+"Rectifier/regulator",
+"Ignition coil",
+"Spark plug",
+"Start switch",
+"Main switch",
+"Speed sensor",
+"Battery"
+],
+"colors": {
+"B": "Black",
+"Br": "Brown",
+"Ch": "Chocolate",
+"Dg": "Dark green",
+"G": "Green",
+"Gy": "Gray",
+"L": "Blue",
+"O": "Orange",
+"R": "Red",
+"Sb": "Sky blue",
+"W": "White",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spark_plug": "CR9E/NGK (resistance type)",
+"plug_gap": "0.7–0.8 mm (0.028–0.031 in)",
+"spec_rows": [
+[
+"Ignition system",
+"Advancer type",
+"Electrical"
+],
+[
+"Ignition system",
+"CDI:",
+"USA, CDN AUS, NZ, ZA"
+],
+[
+"Ignition system",
+"Pickup coil resistance (color)",
+"248–372 (White–Red)"
+],
+[
+"Ignition system",
+"CDI unit-model/manufacturer",
+"5UM-E0/YA- 5UM-F1/YA- 5UM-L1/YA-"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"5UL-10/DENSO"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary coil resistance",
+"0.08–0.10 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary coil resistance",
+"4.6–6.8 kΩat 20 °C (68 °F)"
+],
+[
+"Charging system",
+"System type",
+"AC magneto"
+],
+[
+"Charging system",
+"Model (stator)/manufacturer",
+"5UM 30/YAMAHA"
+],
+[
+"Charging system",
+"Normal output",
+"14 V/120 W at 5,000 r/min"
+],
+[
+"Charging system",
+"Charging coil resistance (color)",
+"0.288–0.432 Ω at 20 °C (68 °F) (White– Ground)"
+],
+[
+"Charging system",
+"Lighting coil resistance (color)",
+"0.224–0.336 Ω at 20 °C (68 °F) (Yellow– Ground)"
+],
+[
+"Rectifier/regulator",
+"Regulator type",
+"Semiconductor short circuit"
+],
+[
+"Rectifier/regulator",
+"Model/manufacture",
+"SH770AA/SHINDENGEN"
+],
+[
+"Rectifier/regulator",
+"Regulated voltage (AC)",
+"12.5–13.5 V"
+],
+[
+"Rectifier/regulator",
+"Regulated voltage (DC)",
+"14.0–15.0 V"
+],
+[
+"Rectifier/regulator",
+"Rectifier capacity (AC)",
+"12 A"
+],
+[
+"Rectifier/regulator",
+"Rectifier capacity (DC)",
+"8A"
+],
+[
+"Electric starting system",
+"Type",
+"Constant mesh"
+],
+[
+"Electric starting system",
+"Model/manufacturer",
+"5UM01/YAMAHA"
+],
+[
+"Electric starting system",
+"Operation voltage",
+"12 V"
+],
+[
+"Electric starting system",
+"Output",
+"0.35 kW"
+],
+[
+"Electric starting system",
+"Armature coil resistance",
+"0.0189–0.0231 Ω at 20 °C (68 °F)"
+],
+[
+"Electric starting system",
+"Brush overall length",
+"7 mm (0.28 in)"
+],
+[
+"Electric starting system",
+"Brush quantity",
+"2 pcs."
+],
+[
+"Electric starting system",
+"Spring force",
+"3.92–5.88 N (400–600 g, 14.1–21.2 oz)"
+],
+[
+"Electric starting system",
+"Commutator diameter",
+"17.6 mm (0.69 in)"
+],
+[
+"Electric starting system",
+"Mica undercut (depth)",
+"1.5 mm (0.06 in)"
+],
+[
+"Starter relay",
+"Model/manufacturer",
+"RC19-042/MITSUBA"
+],
+[
+"Starter relay",
+"Amperage rating",
+"180 A"
+],
+[
+"Starter relay",
+"Coil winding resistance",
+"4.2–4.6 Ω at 20 °C (68 °F)"
+],
+[
+"Starting circuit cut-off relay",
+"Model/manufacturer",
+"ACM33221 M38/MATSUSHITA"
+],
+[
+"Starting circuit cut-off relay",
+"Coil winding resistance",
+"75.69–92.51 Ω at 20 °C (68 °F)"
+],
+[
+"Fuse (amperage×quantity)",
+"Main fuse",
+"10 A × 1"
+],
+[
+"Fuse (amperage×quantity)",
+"Reserve fuse",
+"10 A × 1"
+]
+],
+"codes": {},
+"model": "WR250F",
+"year": 2013,
+"printed": "WR250FD"
+},
+"2GB-28199-10": {
+"legend_model": null,
+"components": [
+"Joint connector",
+"Joint connector",
+"Joint connector",
+"AC magneto",
+"Rectifier/regulator",
+"Headlight relay",
+"Main relay",
+"Engine ground",
+"Battery",
+"Frame ground",
+"Starter relay",
+"Main fuse",
+"Starter motor",
+"Starter relay diode",
+"Indicator light",
+"Engine trouble warning light",
+"Fuel level warning light",
+"Resistor",
+"Fuel sender",
+"Diode",
+"Coupler for connecting option- al part",
+"ECU (engine control unit)",
+"Ignition coil",
+"Spark plug",
+"Injector",
+"Fuel pump",
+"Radiator fan motor relay",
+"Radiator fan motor fuse",
+"Radiator fan motor",
+"Joint connector",
+"Intake air temperature sensor",
+"Coolant temperature sensor",
+"Throttle position sensor",
+"Intake air pressure sensor",
+"Lean angle sensor",
+"Engine stop switch",
+"Neutral switch",
+"Diode",
+"Starting circuit cut-off relay",
+"Clutch switch",
+"Start switch",
+"Joint connector",
+"Taillight",
+"Headlight",
+"Coupler for connecting option- al switch",
+"Speed sensor",
+"Multi-function display",
+"Frame ground"
+],
+"colors": {
+"B": "Black",
+"Br": "Brown",
+"Ch": "Chocolate",
+"Dg": "Dark green",
+"G": "Green",
+"Gy": "Gray",
+"L": "Blue",
+"Lg": "Light green",
+"O": "Orange",
+"P": "Pink",
+"R": "Red",
+"Sb": "Sky blue",
+"W": "White",
+"Y": "Yellow",
+"B/L": "Black/Blue",
+"B/O": "Black/Orange",
+"B/W": "Black/White",
+"B/Y": "Black/Yellow",
+"Br/W": "Brown/White",
+"G/B": "Green/Black",
+"G/W": "Green/White",
+"G/Y": "Green/Yellow",
+"L/B": "Blue/Black",
+"L/G": "Blue/Green",
+"L/R": "Blue/Red",
+"L/W": "Blue/White",
+"L/Y": "Blue/Yellow",
+"P/L": "Pink/Blue",
+"R/B": "Red/Black",
+"R/L": "Red/Blue",
+"R/W": "Red/White",
+"R/Y": "Red/Yellow",
+"W/B": "White/Black",
+"Y/B": "Yellow/Black",
+"Y/G": "Yellow/Green",
+"Y/R": "Yellow/Red"
+},
+"values": {
+"Engine idling speed": [
+"1900–2100 r/min"
+],
+"Diagnostic tool display Lean angle sensor output voltage": [
+"• 0.4–1.4 (upright)"
+],
+"Diagnostic tool display Fuel system voltage": [
+"Approximately 12.0 (V)"
+],
+"Minimum ignition spark gap": [
+"6.0 mm (0.24 in)"
+],
+"Spark plug cap resistance": [
+"10 k"
+],
+"Primary coil resistance": [
+"2.16–2.64 "
+],
+"Secondary coil resistance": [
+"8.64–12.96 k"
+],
+"Lean angle sensor out put voltage": [
+"Less than 45° “a”"
+],
+"Stator coil resistance": [
+"0.528–0.792  (W–W)"
+],
+"Charging voltage": [
+"14 V at 5000 r/min"
+],
+"Fuel sender resistance": [
+"1.35–1.90 k at 25°C (77°F)"
+],
+"Resister resistance": [
+"64.6–71.4 "
+],
+"Fuel injector resistance": [
+"12.0 "
+],
+"Throttle position sensor input voltage": [
+"4–6 V"
+]
+},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spec_rows": [],
+"codes": {},
+"model": "WR250F",
+"year": 2015,
+"printed": "WR250FF"
+},
+"2GB-28199-11": {
+"legend_model": null,
+"components": [
+"Joint connector",
+"Joint connector",
+"Joint connector",
+"AC magneto",
+"Rectifier/regulator",
+"Headlight relay",
+"Main relay",
+"Engine ground",
+"Battery",
+"Frame ground",
+"Starter relay",
+"Main fuse",
+"Starter motor",
+"Starter relay diode",
+"Indicator light",
+"Engine trouble warning light",
+"Fuel level warning light",
+"Resistor",
+"Fuel sender",
+"Diode",
+"Coupler for connecting option- al part",
+"ECU (engine control unit)",
+"Ignition coil",
+"Spark plug",
+"Injector",
+"Fuel pump",
+"Radiator fan motor relay",
+"Radiator fan motor fuse",
+"Radiator fan motor",
+"Joint connector",
+"Intake air temperature sensor",
+"Coolant temperature sensor",
+"Throttle position sensor",
+"Intake air pressure sensor",
+"Lean angle sensor",
+"Engine stop switch",
+"Neutral switch",
+"Diode",
+"Starting circuit cut-off relay",
+"Clutch switch",
+"Start switch",
+"Joint connector",
+"Taillight",
+"Headlight",
+"Coupler for connecting option- al switch",
+"Speed sensor",
+"Multi-function display",
+"Frame ground",
+"Ignition coil sub-lead",
+"Negative battery lead"
+],
+"colors": {
+"B": "Black",
+"Br": "Brown",
+"Ch": "Chocolate",
+"Dg": "Dark green",
+"G": "Green",
+"Gy": "Gray",
+"L": "Blue",
+"Lg": "Light green",
+"O": "Orange",
+"P": "Pink",
+"R": "Red",
+"Sb": "Sky blue",
+"W": "White",
+"Y": "Yellow",
+"B/L": "Black/Blue",
+"B/O": "Black/Orange",
+"B/W": "Black/White",
+"B/Y": "Black/Yellow",
+"Br/W": "Brown/White",
+"G/B": "Green/Black",
+"G/W": "Green/White",
+"G/Y": "Green/Yellow",
+"L/B": "Blue/Black",
+"L/G": "Blue/Green",
+"L/R": "Blue/Red",
+"L/W": "Blue/White",
+"L/Y": "Blue/Yellow",
+"P/L": "Pink/Blue",
+"R/B": "Red/Black",
+"R/L": "Red/Blue",
+"R/W": "Red/White",
+"R/Y": "Red/Yellow",
+"W/B": "White/Black",
+"Y/B": "Yellow/Black",
+"Y/G": "Yellow/Green",
+"Y/R": "Yellow/Red"
+},
+"values": {
+"Engine idling speed": [
+"1900–2100 r/min"
+],
+"Diagnostic tool display Lean angle sensor output voltage": [
+"• 0.4–1.4 (upright)"
+],
+"Diagnostic tool display Fuel system voltage": [
+"Approximately 12.0 (V)"
+],
+"Minimum ignition spark gap": [
+"6.0 mm (0.24 in)"
+],
+"Primary coil resistance": [
+"2.16–2.64 "
+],
+"Secondary coil resistance": [
+"8.64–12.96 k"
+],
+"Lean angle sensor output voltage": [
+"Less than 45° “a”"
+],
+"Stator coil resistance": [
+"0.528–0.792  (W–W)"
+],
+"No load regulated voltage": [
+"14.1–14.9 V"
+],
+"Fuel sender resistance": [
+"1.35–1.90 k at 25°C (77°F)"
+],
+"Resister resistance": [
+"64.6–71.4 "
+],
+"Fuel injector resistance": [
+"12.0 "
+],
+"Throttle position sensor input voltage": [
+"4–6 V"
+]
+},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spec_rows": [],
+"codes": {},
+"model": "WR250F",
+"year": 2016,
+"printed": "WR250FG"
+},
+"2GB-28199-12": {
+"legend_model": null,
+"components": [
+"Joint connector",
+"Joint connector",
+"Joint connector",
+"AC magneto",
+"Rectifier/regulator",
+"Headlight relay",
+"Main relay",
+"Engine ground",
+"Battery",
+"Frame ground",
+"Starter relay",
+"Main fuse",
+"Starter motor",
+"Starter relay diode",
+"Indicator light",
+"Engine trouble warning light",
+"Fuel level warning light",
+"Resistor",
+"Fuel sender",
+"Diode",
+"Coupler for connecting option- al part",
+"ECU (engine control unit)",
+"Ignition coil",
+"Spark plug",
+"Injector",
+"Fuel pump",
+"Radiator fan motor relay",
+"Radiator fan motor fuse",
+"Radiator fan motor",
+"Joint connector",
+"Intake air temperature sensor",
+"Coolant temperature sensor",
+"Throttle position sensor",
+"Intake air pressure sensor",
+"Lean angle sensor",
+"Engine stop switch",
+"Neutral switch",
+"Diode",
+"Starting circuit cut-off relay",
+"Clutch switch",
+"Start switch",
+"Joint connector",
+"Taillight",
+"Headlight",
+"Coupler for connecting option- al switch",
+"Speed sensor",
+"Multi-function display",
+"Frame ground",
+"Ignition coil sub-lead",
+"Negative battery lead"
+],
+"colors": {
+"B": "Black",
+"Br": "Brown",
+"Ch": "Chocolate",
+"Dg": "Dark green",
+"G": "Green",
+"Gy": "Gray",
+"L": "Blue",
+"Lg": "Light green",
+"O": "Orange",
+"P": "Pink",
+"R": "Red",
+"Sb": "Sky blue",
+"W": "White",
+"Y": "Yellow",
+"B/L": "Black/Blue",
+"B/O": "Black/Orange",
+"B/W": "Black/White",
+"B/Y": "Black/Yellow",
+"Br/W": "Brown/White",
+"G/B": "Green/Black",
+"G/W": "Green/White",
+"G/Y": "Green/Yellow",
+"L/B": "Blue/Black",
+"L/G": "Blue/Green",
+"L/R": "Blue/Red",
+"L/W": "Blue/White",
+"L/Y": "Blue/Yellow",
+"P/L": "Pink/Blue",
+"R/B": "Red/Black",
+"R/L": "Red/Blue",
+"R/W": "Red/White",
+"R/Y": "Red/Yellow",
+"W/B": "White/Black",
+"Y/B": "Yellow/Black",
+"Y/G": "Yellow/Green",
+"Y/R": "Yellow/Red"
+},
+"values": {
+"Engine idling speed": [
+"1900–2100 r/min"
+],
+"Diagnostic tool display Lean angle sensor output voltage": [
+"• 0.4–1.4 (upright)"
+],
+"Diagnostic tool display Fuel system voltage": [
+"Approximately 12.0 (V)"
+],
+"Minimum ignition spark gap": [
+"6.0 mm (0.24 in)"
+],
+"Primary coil resistance": [
+"2.16–2.64 "
+],
+"Secondary coil resistance": [
+"8.64–12.96 k"
+],
+"Stator coil resistance": [
+"0.528–0.792  (W–W)"
+],
+"Regulated voltage (DC)": [
+"14.1–14.9 V"
+],
+"Resister resistance": [
+"64.6–71.4 "
+],
+"Throttle position sensor input voltage": [
+"4–6 V"
+]
+},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spec_rows": [],
+"codes": {},
+"model": "WR250F",
+"year": 2017,
+"printed": "WR250FH"
+},
+"5TJ-28199-17": {
+"legend_model": null,
+"components": [
+"Headlight",
+"Multi-function display",
+"Engine stop switch",
+"Clutch switch",
+"Diode",
+"Starter relay diode",
+"Throttle position sensor",
+"Starter relay",
+"Fuse",
+"Starting circuit cut-off relay",
+"CDI unit",
+"Taillight",
+"Neutral switch",
+"Starter motor",
+"AC magneto",
+"Rectifier/regulator",
+"Ignition coil",
+"Spark plug",
+"Start switch",
+"Main switch",
+"Speed sensor",
+"Battery"
+],
+"colors": {
+"B": "Black",
+"Br": "Brown",
+"Ch": "Chocolate",
+"Dg": "Dark green",
+"G": "Green",
+"Gy": "Gray",
+"L": "Blue",
+"O": "Orange",
+"R": "Red",
+"Sb": "Sky blue",
+"W": "White",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spark_plug": "CR8E/NGK (resistance type)",
+"plug_gap": "0.7–0.8 mm (0.028–0.031 in)",
+"spec_rows": [
+[
+"Ignition system",
+"Advancer type",
+"Electrical"
+],
+[
+"Ignition system",
+"CDI:",
+"AUS, NZ,"
+],
+[
+"Ignition system",
+"Pickup coil resistance (color)",
+"248–372 (White–Red)"
+],
+[
+"Ignition system",
+"CDI unit-model/manufacturer",
+"5TJ-E0/YA-"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"5TA-10/DENSO"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary coil resistance",
+"0.08–0.10 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary coil resistance",
+"4.6–6.8 kΩat 20 °C (68 °F)"
+],
+[
+"Charging system",
+"System type",
+"AC magneto"
+],
+[
+"Charging system",
+"Model (stator)/manufacturer",
+"5TJ 50/YAMAHA"
+],
+[
+"Charging system",
+"Normal output",
+"14 V/120 W at 5,000 r/min"
+],
+[
+"Charging system",
+"Charging coil resistance (color)",
+"0.288–0.432 Ω at 20 °C (68 °F) (White– Ground)"
+],
+[
+"Charging system",
+"Lighting coil resistance (color)",
+"0.224–0.336 Ω at 20 °C (68 °F) (Yellow– Ground)"
+],
+[
+"Rectifier/regulator",
+"Regulator type",
+"Semiconductor short circuit"
+],
+[
+"Rectifier/regulator",
+"Model/manufacturer",
+"SH770AA/SHINDENGEN"
+],
+[
+"Rectifier/regulator",
+"Regulated voltage (AC)",
+"12.5–13.5 V"
+],
+[
+"Rectifier/regulator",
+"Regulated voltage (DC)",
+"14.0–15.0 V"
+],
+[
+"Rectifier/regulator",
+"Rectifier capacity (AC)",
+"12 A"
+],
+[
+"Rectifier/regulator",
+"Rectifier capacity (DC)",
+"8A"
+],
+[
+"Electric starting system",
+"Type",
+"Constant mesh"
+],
+[
+"Electric starting system",
+"Model/manufacturer",
+"5UM20/YAMAHA"
+],
+[
+"Electric starting system",
+"Operation voltage",
+"12 V"
+],
+[
+"Electric starting system",
+"Output",
+"0.48 kW"
+],
+[
+"Electric starting system",
+"Armature coil resistance",
+"0.0117–0.0143 Ω at 20 °C (68 °F)"
+],
+[
+"Electric starting system",
+"Brush overall length",
+"7 mm (0.28 in)"
+],
+[
+"Electric starting system",
+"Brush quantity",
+"2 pcs."
+],
+[
+"Electric starting system",
+"Spring force",
+"3.92–5.88 N (400–600 g, 14.1–21.2 oz)"
+],
+[
+"Electric starting system",
+"Commutator diameter",
+"17.6 mm (0.69 in)"
+],
+[
+"Electric starting system",
+"Mica undercut (depth)",
+"1.5 mm (0.06 in)"
+],
+[
+"Starter relay",
+"Model/manufacturer",
+"RC19-042/MITSUBA"
+],
+[
+"Starter relay",
+"Amperage rating",
+"180 A"
+],
+[
+"Starter relay",
+"Coil winding resistance",
+"4.2–4.6 Ω at 20 °C (68 °F)"
+],
+[
+"Starting circuit cut-off relay",
+"Model/manufacturer",
+"ACM33221 M38/MATSUSHITA"
+],
+[
+"Starting circuit cut-off relay",
+"Coil winding resistance",
+"75.69–92.51 Ω at 20 °C (68 °F)"
+],
+[
+"Fuse (amperage×quantity)",
+"Main fuse",
+"10 A × 1"
+],
+[
+"Fuse (amperage×quantity)",
+"Reserve fuse",
+"10 A × 1"
+]
+],
+"codes": {},
+"model": "WR450F",
+"year": 2010,
+"printed": "WR450FZ"
+},
+"1HB-28199-10": {
+"legend_model": null,
+"components": [
+"Headlight",
+"Multi-function display",
+"Engine stop switch",
+"Clutch switch",
+"Diode",
+"Starter relay diode",
+"Throttle position sensor",
+"Starter relay",
+"Fuse",
+"Starting circuit cut-off relay",
+"CDI unit",
+"Taillight",
+"Neutral switch",
+"Starter motor",
+"AC magneto",
+"Rectifier/regulator",
+"Ignition coil",
+"Spark plug",
+"Start switch",
+"Main switch",
+"Speed sensor",
+"Battery"
+],
+"colors": {
+"B": "Black",
+"Br": "Brown",
+"Ch": "Chocolate",
+"Dg": "Dark green",
+"G": "Green",
+"Gy": "Gray",
+"L": "Blue",
+"O": "Orange",
+"R": "Red",
+"Sb": "Sky blue",
+"W": "White",
+"Y": "Yellow"
+},
+"values": {},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spark_plug": "CR8E/NGK (resistance type)",
+"plug_gap": "0.7–0.8 mm (0.028–0.031 in)",
+"spec_rows": [
+[
+"Ignition system",
+"Advancer type",
+"Electrical"
+],
+[
+"Ignition system",
+"CDI:",
+"AUS, NZ,"
+],
+[
+"Ignition system",
+"Pickup coil resistance (color)",
+"248–372 (White–Red)"
+],
+[
+"Ignition system",
+"CDI unit-model/manufacturer",
+"5TJ-E0/YA-"
+],
+[
+"Ignition coil",
+"Model/manufacturer",
+"5TA-10/DENSO"
+],
+[
+"Ignition coil",
+"Minimum spark gap",
+"6 mm (0.24 in)"
+],
+[
+"Ignition coil",
+"Primary coil resistance",
+"0.08–0.10 Ωat 20 °C (68 °F)"
+],
+[
+"Ignition coil",
+"Secondary coil resistance",
+"4.6–6.8 kΩat 20 °C (68 °F)"
+],
+[
+"Charging system",
+"System type",
+"AC magneto"
+],
+[
+"Charging system",
+"Model (stator)/manufacturer",
+"5TJ 50/YAMAHA"
+],
+[
+"Charging system",
+"Normal output",
+"14 V/120 W at 5,000 r/min"
+],
+[
+"Charging system",
+"Charging coil resistance (color)",
+"0.288–0.432 Ω at 20 °C (68 °F) (White– Ground)"
+],
+[
+"Charging system",
+"Lighting coil resistance (color)",
+"0.224–0.336 Ω at 20 °C (68 °F) (Yellow– Ground)"
+],
+[
+"Rectifier/regulator",
+"Regulator type",
+"Semiconductor short circuit"
+],
+[
+"Rectifier/regulator",
+"Model/manufacturer",
+"SH770AA/SHINDENGEN"
+],
+[
+"Rectifier/regulator",
+"Regulated voltage (AC)",
+"12.5–13.5 V"
+],
+[
+"Rectifier/regulator",
+"Regulated voltage (DC)",
+"14.0–15.0 V"
+],
+[
+"Rectifier/regulator",
+"Rectifier capacity (AC)",
+"12 A"
+],
+[
+"Rectifier/regulator",
+"Rectifier capacity (DC)",
+"8A"
+],
+[
+"Electric starting system",
+"Type",
+"Constant mesh"
+],
+[
+"Electric starting system",
+"Model/manufacturer",
+"5UM20/YAMAHA"
+],
+[
+"Electric starting system",
+"Operation voltage",
+"12 V"
+],
+[
+"Electric starting system",
+"Output",
+"0.48 kW"
+],
+[
+"Electric starting system",
+"Armature coil resistance",
+"0.0117–0.0143 Ω at 20 °C (68 °F)"
+],
+[
+"Electric starting system",
+"Brush overall length",
+"7 mm (0.28 in)"
+],
+[
+"Electric starting system",
+"Brush quantity",
+"2 pcs."
+],
+[
+"Electric starting system",
+"Spring force",
+"3.92–5.88 N (400–600 g, 14.1–21.2 oz)"
+],
+[
+"Electric starting system",
+"Commutator diameter",
+"17.6 mm (0.69 in)"
+],
+[
+"Electric starting system",
+"Mica undercut (depth)",
+"1.5 mm (0.06 in)"
+],
+[
+"Starter relay",
+"Model/manufacturer",
+"RC19-042/MITSUBA"
+],
+[
+"Starter relay",
+"Amperage rating",
+"180 A"
+],
+[
+"Starter relay",
+"Coil winding resistance",
+"4.2–4.6 Ω at 20 °C (68 °F)"
+],
+[
+"Starting circuit cut-off relay",
+"Model/manufacturer",
+"ACM33221 M38/MATSUSHITA"
+],
+[
+"Starting circuit cut-off relay",
+"Coil winding resistance",
+"75.69–92.51 Ω at 20 °C (68 °F)"
+],
+[
+"Fuse (amperage×quantity)",
+"Main fuse",
+"10 A × 1"
+],
+[
+"Fuse (amperage×quantity)",
+"Reserve fuse",
+"10 A × 1"
+]
+],
+"codes": {},
+"model": "WR450F",
+"year": 2011,
+"printed": "WR450FA"
+},
+"1DX-28199-10": {
+"legend_model": null,
+"components": [
+"AC magneto",
+"Rectifier/regulator",
+"Connector",
+"Battery",
+"Main fuse",
+"Starter relay",
+"Starter motor",
+"Starter relay diode",
+"Headlight relay",
+"Connector",
+"Connector",
+"Connector",
+"Condenser",
+"Starting circuit cut-off relay",
+"Start switch",
+"Main switch",
+"Joint connector",
+"Clutch switch",
+"Diode",
+"Fuel pump",
+"Engine trouble warning light",
+"ECU (electronic control unit)",
+"Ignition coil",
+"Spark plug",
+"Injector",
+"Neutral switch",
+"Throttle position sensor",
+"Intake air pressure sensor",
+"Lean angle sensor",
+"Coolant temperature sensor",
+"Intake air temperature sensor",
+"Joint connector",
+"Engine stop switch",
+"Speed sensor",
+"Multi-function display",
+"Fuel sender",
+"Resistor",
+"Coupler for connecting option- al part",
+"Diode",
+"Joint connector",
+"Joint connector",
+"Connector",
+"Headlight",
+"Taillight"
+],
+"colors": {
+"Y": "Yellow",
+"B/G": "Black/Green",
+"B/L": "Black/Blue",
+"B/W": "Black/White",
+"B/Y": "Black/Yellow",
+"Br/L": "Brown/Blue",
+"Br/W": "Brown/White",
+"G/B": "Green/Black",
+"G/W": "Green/White",
+"G/Y": "Green/Yellow",
+"Gy/B": "Gray/Black",
+"L/B": "Blue/Black",
+"L/G": "Blue/Green",
+"L/R": "Blue/Red",
+"L/W": "Blue/White",
+"L/Y": "Blue/Yellow",
+"R/B": "Red/Black",
+"R/L": "Red/Blue",
+"R/W": "Red/White",
+"Y/B": "Yellow/Black",
+"Y/G": "Yellow/Green",
+"Y/W": "Yellow/White",
+"B": "Black",
+"Br": "Brown",
+"Ch": "Chocolate",
+"Dg": "Dark green",
+"G": "Green",
+"L": "Blue",
+"Lg": "Light green",
+"O": "Orange",
+"P": "Pink",
+"R": "Red",
+"Sb": "Sky blue",
+"W": "White"
+},
+"values": {
+"Engine idling speed": [
+"1900–2100 r/min"
+],
+"Diagnostic tool display Lean angle sensor output voltage": [
+"• 0.4–1.4 (upright)"
+],
+"Minimum ignition spark gap": [
+"6.0 mm (0.24 in)"
+],
+"Spark plug cap resistance": [
+"10 kW"
+],
+"Primary coil resistance": [
+"3.57-4.83 "
+],
+"Secondary coil resistance": [
+"10.71–14.49 k"
+],
+"Lean angle sensor out put voltage": [
+"Less than 65° “a”"
+],
+"Stator coil resistance": [
+"0.528–0.792 "
+],
+"Charging voltage": [
+"14 V at 5000 r/min"
+],
+"Fuel sender resistance": [
+"1.35-1.90 k at 25°C (77°F)"
+],
+"Throttle position sensor input voltage": [
+"4-6 V"
+]
+},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spec_rows": [],
+"codes": {},
+"model": "WR450F",
+"year": 2012,
+"printed": "WR450FB"
+},
+"1DX-28199-11": {
+"legend_model": null,
+"components": [
+"AC magneto",
+"Rectifier/regulator",
+"Connector",
+"Battery",
+"Main fuse",
+"Starter relay",
+"Starter motor",
+"Starter relay diode",
+"Headlight relay",
+"Connector",
+"Connector",
+"Connector",
+"Condenser",
+"Starting circuit cut-off re- lay",
+"Start switch",
+"Main switch",
+"Joint connector",
+"Clutch switch",
+"Diode",
+"Fuel pump",
+"Engine trouble warning light",
+"ECU (electronic control unit)",
+"Ignition coil",
+"Spark plug",
+"Injector",
+"Neutral switch",
+"Throttle position sensor",
+"Intake air pressure sensor",
+"Lean angle sensor",
+"Coolant temperature sen- sor",
+"Intake air temperature sensor",
+"Joint connector",
+"Engine stop switch",
+"Speed sensor",
+"Multi-function display",
+"Fuel sender",
+"Resistor",
+"Coupler for connecting op- tional part",
+"Diode",
+"Joint connector",
+"Joint connector",
+"Connector",
+"Headlight",
+"Taillight"
+],
+"colors": {
+"O": "Orange",
+"P": "Pink",
+"R": "Red",
+"Sb": "Sky blue",
+"W": "White",
+"Y": "Yellow",
+"B/G": "Black/Green",
+"B/L": "Black/Blue",
+"B/W": "Black/White",
+"B/Y": "Black/Yellow",
+"Br/L": "Brown/Blue",
+"Br/W": "Brown/White",
+"G/B": "Green/Black",
+"G/W": "Green/White",
+"G/Y": "Green/Yellow",
+"Gy/B": "Gray/Black",
+"L/B": "Blue/Black",
+"L/G": "Blue/Green",
+"L/R": "Blue/Red",
+"L/W": "Blue/White",
+"L/Y": "Blue/Yellow",
+"R/B": "Red/Black",
+"R/L": "Red/Blue",
+"R/W": "Red/White",
+"Y/B": "Yellow/Black",
+"Y/G": "Yellow/Green",
+"Y/W": "Yellow/White",
+"B": "Black",
+"Br": "Brown",
+"Ch": "Chocolate",
+"Dg": "Dark green",
+"G": "Green",
+"L": "Blue",
+"Lg": "Light green"
+},
+"values": {
+"Engine idling speed": [
+"1900–2100 r/min"
+],
+"Diagnostic tool display Lean angle sensor output voltage": [
+"• 0.4–1.4 (upright)"
+],
+"Minimum ignition spark gap": [
+"6.0 mm (0.24 in)"
+],
+"Spark plug cap resistance": [
+"10 k"
+],
+"Primary coil resistance": [
+"3.57–4.83 "
+],
+"Secondary coil resistance": [
+"10.71–14.49 k"
+],
+"Lean angle sensor out put voltage": [
+"Less than 65° “a”"
+],
+"Stator coil resistance": [
+"0.528–0.792 "
+],
+"Charging voltage": [
+"14 V at 5000 r/min"
+],
+"Fuel sender resistance": [
+"1.35–1.90 k at 25°C (77°F)"
+],
+"Throttle position sensor input voltage": [
+"4–6 V"
+]
+},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spec_rows": [],
+"codes": {},
+"model": "WR450F",
+"year": 2013,
+"printed": "WR450FD"
+},
+"1DX-28199-12": {
+"legend_model": null,
+"components": [
+"AC magneto",
+"Rectifier/regulator",
+"Connector",
+"Battery",
+"Main fuse",
+"Starter relay",
+"Starter motor",
+"Starter relay diode",
+"Headlight relay",
+"Connector",
+"Connector",
+"Connector",
+"Condenser",
+"Starting circuit cut-off relay",
+"Start switch",
+"Main switch",
+"Joint connector",
+"Clutch switch",
+"Diode",
+"Fuel pump",
+"Engine trouble warning light",
+"ECU (electronic control unit)",
+"Ignition coil",
+"Spark plug",
+"Injector",
+"Neutral switch",
+"Throttle position sensor",
+"Intake air pressure sensor",
+"Lean angle sensor",
+"Coolant temperature sensor",
+"Intake air temperature sensor",
+"Joint connector",
+"Engine stop switch",
+"Speed sensor",
+"Multi-function display",
+"Fuel sender",
+"Resistor",
+"Coupler for connecting option- al part",
+"Diode",
+"Joint connector",
+"Joint connector",
+"Connector",
+"Headlight",
+"Taillight"
+],
+"colors": {
+"Y": "Yellow",
+"B/G": "Black/Green",
+"B/L": "Black/Blue",
+"B/W": "Black/White",
+"B/Y": "Black/Yellow",
+"Br/L": "Brown/Blue",
+"Br/W": "Brown/White",
+"G/B": "Green/Black",
+"G/W": "Green/White",
+"G/Y": "Green/Yellow",
+"Gy/B": "Gray/Black",
+"L/B": "Blue/Black",
+"L/G": "Blue/Green",
+"L/R": "Blue/Red",
+"L/W": "Blue/White",
+"L/Y": "Blue/Yellow",
+"R/B": "Red/Black",
+"R/L": "Red/Blue",
+"R/W": "Red/White",
+"Y/B": "Yellow/Black",
+"Y/G": "Yellow/Green",
+"Y/W": "Yellow/White",
+"B": "Black",
+"Br": "Brown",
+"Ch": "Chocolate",
+"Dg": "Dark green",
+"G": "Green",
+"L": "Blue",
+"Lg": "Light green",
+"O": "Orange",
+"P": "Pink",
+"R": "Red",
+"Sb": "Sky blue",
+"W": "White"
+},
+"values": {
+"Engine idling speed": [
+"1900–2100 r/min"
+],
+"Diagnostic tool display Lean angle sensor output voltage": [
+"• 0.4–1.4 (upright)"
+],
+"Minimum ignition spark gap": [
+"6.0 mm (0.24 in)"
+],
+"Spark plug cap resistance": [
+"10 k"
+],
+"Primary coil resistance": [
+"3.57–4.83 "
+],
+"Secondary coil resistance": [
+"10.71–14.49 k"
+],
+"Lean angle sensor out put voltage": [
+"Less than 65° “a”"
+],
+"Stator coil resistance": [
+"0.528–0.792 "
+],
+"Charging voltage": [
+"14 V at 5000 r/min"
+],
+"Fuel sender resistance": [
+"1.35–1.90 k at 25°C (77°F)"
+],
+"Throttle position sensor input voltage": [
+"4–6 V"
+]
+},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spec_rows": [],
+"codes": {},
+"model": "WR450F",
+"year": 2014,
+"printed": "WR450FE"
+},
+"1DX-28199-13": {
+"legend_model": null,
+"components": [
+"AC magneto",
+"Rectifier/regulator",
+"Connector",
+"Battery",
+"Main fuse",
+"Starter relay",
+"Starter motor",
+"Starter relay diode",
+"Headlight relay",
+"Connector",
+"Connector",
+"Connector",
+"Condenser",
+"Starting circuit cut-off relay",
+"Start switch",
+"Main switch",
+"Joint connector",
+"Clutch switch",
+"Diode",
+"Fuel pump",
+"Engine trouble warning light",
+"ECU (electronic control unit)",
+"Ignition coil",
+"Spark plug",
+"Injector",
+"Neutral switch",
+"Throttle position sensor",
+"Intake air pressure sensor",
+"Lean angle sensor",
+"Coolant temperature sensor",
+"Intake air temperature sensor",
+"Joint connector",
+"Engine stop switch",
+"Speed sensor",
+"Multi-function display",
+"Fuel sender",
+"Resistor",
+"Coupler for connecting option- al part",
+"Diode",
+"Joint connector",
+"Joint connector",
+"Connector",
+"Headlight",
+"Taillight"
+],
+"colors": {
+"Y": "Yellow",
+"B/G": "Black/Green",
+"B/L": "Black/Blue",
+"B/W": "Black/White",
+"B/Y": "Black/Yellow",
+"Br/L": "Brown/Blue",
+"Br/W": "Brown/White",
+"G/B": "Green/Black",
+"G/W": "Green/White",
+"G/Y": "Green/Yellow",
+"Gy/B": "Gray/Black",
+"L/B": "Blue/Black",
+"L/G": "Blue/Green",
+"L/R": "Blue/Red",
+"L/W": "Blue/White",
+"L/Y": "Blue/Yellow",
+"R/B": "Red/Black",
+"R/L": "Red/Blue",
+"R/W": "Red/White",
+"Y/B": "Yellow/Black",
+"Y/G": "Yellow/Green",
+"Y/W": "Yellow/White",
+"B": "Black",
+"Br": "Brown",
+"Ch": "Chocolate",
+"Dg": "Dark green",
+"G": "Green",
+"L": "Blue",
+"Lg": "Light green",
+"O": "Orange",
+"P": "Pink",
+"R": "Red",
+"Sb": "Sky blue",
+"W": "White"
+},
+"values": {
+"Engine idling speed": [
+"1900–2100 r/min"
+],
+"Diagnostic tool display Lean angle sensor output voltage": [
+"• 0.4–1.4 (upright)"
+],
+"Minimum ignition spark gap": [
+"6.0 mm (0.24 in)"
+],
+"Spark plug cap resistance": [
+"10 k"
+],
+"Primary coil resistance": [
+"3.57–4.83 "
+],
+"Secondary coil resistance": [
+"10.71–14.49 k"
+],
+"Lean angle sensor out put voltage": [
+"Less than 65° “a”"
+],
+"Stator coil resistance": [
+"0.528–0.792 "
+],
+"Charging voltage": [
+"14 V at 5000 r/min"
+],
+"Fuel sender resistance": [
+"1.35–1.90 k at 25°C (77°F)"
+],
+"Throttle position sensor input voltage": [
+"4–6 V"
+]
+},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spec_rows": [],
+"codes": {},
+"model": "WR450F",
+"year": 2015,
+"printed": "WR450FF"
+},
+"2GC-28199-10": {
+"legend_model": null,
+"components": [
+"Joint connector",
+"Joint connector",
+"Joint connector",
+"AC magneto",
+"Rectifier/regulator",
+"Headlight relay",
+"Main relay",
+"Engine ground",
+"Battery",
+"Frame ground",
+"Starter relay",
+"Main fuse",
+"Starter motor",
+"Starter relay diode",
+"Indicator light",
+"Engine trouble warning light",
+"Fuel level warning light",
+"Resistor",
+"Fuel sender",
+"Diode",
+"Coupler for connecting option- al part",
+"ECU (engine control unit)",
+"Ignition coil",
+"Spark plug",
+"Injector",
+"Fuel pump",
+"Radiator fan motor relay",
+"Radiator fan motor fuse",
+"Radiator fan motor",
+"Joint connector",
+"Intake air temperature sensor",
+"Coolant temperature sensor",
+"Throttle position sensor",
+"Intake air pressure sensor",
+"Lean angle sensor",
+"Engine stop switch",
+"Neutral switch",
+"Diode",
+"Starting circuit cut-off relay",
+"Clutch switch",
+"Start switch",
+"Joint connector",
+"Taillight",
+"Headlight",
+"Coupler for connecting option- al switch",
+"Speed sensor",
+"Multi-function display",
+"Frame ground",
+"Ignition coil sub-lead",
+"Negative battery lead",
+"Engine ground sub-lead"
+],
+"colors": {
+"B": "Black",
+"Br": "Brown",
+"Ch": "Chocolate",
+"Dg": "Dark green",
+"G": "Green",
+"Gy": "Gray",
+"L": "Blue",
+"Lg": "Light green",
+"O": "Orange",
+"P": "Pink",
+"R": "Red",
+"Sb": "Sky blue",
+"W": "White",
+"Y": "Yellow",
+"B/L": "Black/Blue",
+"B/O": "Black/Orange",
+"B/W": "Black/White",
+"B/Y": "Black/Yellow",
+"Br/W": "Brown/White",
+"G/B": "Green/Black",
+"G/W": "Green/White",
+"G/Y": "Green/Yellow",
+"L/B": "Blue/Black",
+"L/G": "Blue/Green",
+"L/R": "Blue/Red",
+"L/W": "Blue/White",
+"L/Y": "Blue/Yellow",
+"P/L": "Pink/Blue",
+"R/B": "Red/Black",
+"R/L": "Red/Blue",
+"R/W": "Red/White",
+"R/Y": "Red/Yellow",
+"W/B": "White/Black",
+"Y/B": "Yellow/Black",
+"Y/G": "Yellow/Green",
+"Y/R": "Yellow/Red"
+},
+"values": {
+"Engine idling speed": [
+"1900–2100 r/min"
+],
+"Diagnostic tool display Lean angle sensor output voltage": [
+"• 0.4–1.4 (upright)"
+],
+"Diagnostic tool display Fuel system voltage": [
+"Approximately 12.0 (V)"
+],
+"Minimum ignition spark gap": [
+"6.0 mm (0.24 in)"
+],
+"Primary coil resistance": [
+"2.16–2.64 "
+],
+"Secondary coil resistance": [
+"8.64–12.96 k"
+],
+"Stator coil resistance": [
+"0.528–0.792  (W–W)"
+],
+"No load regulated voltage": [
+"14.1–14.9 V"
+],
+"Fuel sender resistance": [
+"1.35–1.90 k at 25°C (77°F)"
+],
+"Resister resistance": [
+"64.6–71.4 "
+],
+"Throttle position sensor input voltage": [
+"4–6 V"
+]
+},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spec_rows": [],
+"codes": {},
+"model": "WR450F",
+"year": 2016,
+"printed": "WR450FG"
+},
+"2GC-28199-11": {
+"legend_model": null,
+"components": [
+"Joint connector",
+"Joint connector",
+"Joint connector",
+"AC magneto",
+"Rectifier/regulator",
+"Headlight relay",
+"Main relay",
+"Engine ground",
+"Battery",
+"Frame ground",
+"Starter relay",
+"Main fuse",
+"Starter motor",
+"Starter relay diode",
+"Indicator light",
+"Engine trouble warning light",
+"Fuel level warning light",
+"Resistor",
+"Fuel sender",
+"Diode",
+"Coupler for connecting option- al part",
+"ECU (engine control unit)",
+"Ignition coil",
+"Spark plug",
+"Injector",
+"Fuel pump",
+"Radiator fan motor relay",
+"Radiator fan motor fuse",
+"Radiator fan motor",
+"Joint connector",
+"Intake air temperature sensor",
+"Coolant temperature sensor",
+"Throttle position sensor",
+"Intake air pressure sensor",
+"Lean angle sensor",
+"Engine stop switch",
+"Neutral switch",
+"Diode",
+"Starting circuit cut-off relay",
+"Clutch switch",
+"Start switch",
+"Joint connector",
+"Taillight",
+"Headlight",
+"Coupler for connecting option- al switch",
+"Speed sensor",
+"Multi-function display",
+"Frame ground",
+"Ignition coil sub-lead",
+"Negative battery lead",
+"Engine ground sub-lead"
+],
+"colors": {
+"B": "Black",
+"Br": "Brown",
+"Ch": "Chocolate",
+"Dg": "Dark green",
+"G": "Green",
+"Gy": "Gray",
+"L": "Blue",
+"Lg": "Light green",
+"O": "Orange",
+"P": "Pink",
+"R": "Red",
+"Sb": "Sky blue",
+"W": "White",
+"Y": "Yellow",
+"B/L": "Black/Blue",
+"B/O": "Black/Orange",
+"B/W": "Black/White",
+"B/Y": "Black/Yellow",
+"Br/W": "Brown/White",
+"G/B": "Green/Black",
+"G/W": "Green/White",
+"G/Y": "Green/Yellow",
+"L/B": "Blue/Black",
+"L/G": "Blue/Green",
+"L/R": "Blue/Red",
+"L/W": "Blue/White",
+"L/Y": "Blue/Yellow",
+"P/L": "Pink/Blue",
+"R/B": "Red/Black",
+"R/L": "Red/Blue",
+"R/W": "Red/White",
+"R/Y": "Red/Yellow",
+"W/B": "White/Black",
+"Y/B": "Yellow/Black",
+"Y/G": "Yellow/Green",
+"Y/R": "Yellow/Red"
+},
+"values": {
+"Engine idling speed": [
+"1900–2100 r/min"
+],
+"Diagnostic tool display Lean angle sensor output voltage": [
+"• 0.4–1.4 (upright)"
+],
+"Diagnostic tool display Fuel system voltage": [
+"Approximately 12.0 (V)"
+],
+"Minimum ignition spark gap": [
+"6.0 mm (0.24 in)"
+],
+"Primary coil resistance": [
+"2.16–2.64 "
+],
+"Secondary coil resistance": [
+"8.64–12.96 k"
+],
+"Stator coil resistance": [
+"0.528–0.792  (W–W)"
+],
+"Resister resistance": [
+"64.6–71.4 "
+],
+"Throttle position sensor input voltage": [
+"4–6 V"
+]
+},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spec_rows": [],
+"codes": {},
+"model": "WR450F",
+"year": 2017,
+"printed": "WR450FH"
+},
+"2GC-28199-12": {
+"legend_model": null,
+"components": [
+"Joint connector",
+"Joint connector",
+"Joint connector",
+"AC magneto",
+"Rectifier/regulator",
+"Headlight relay",
+"Main relay",
+"Engine ground",
+"Battery",
+"Frame ground",
+"Starter relay",
+"Main fuse",
+"Starter motor",
+"Starter relay diode",
+"Indicator light",
+"Engine trouble warning light",
+"Fuel level warning light",
+"Resistor",
+"Fuel sender",
+"Diode",
+"Coupler for connecting optional part",
+"ECU (Engine Control Unit)",
+"Ignition coil",
+"Spark plug",
+"Injector",
+"Fuel pump",
+"Radiator fan motor relay",
+"Radiator fan motor fuse",
+"Radiator fan motor",
+"Joint connector",
+"Intake air temperature sensor",
+"Coolant temperature sensor",
+"Throttle position sensor",
+"Intake air pressure sensor",
+"Lean angle sensor",
+"Engine stop switch",
+"Neutral switch",
+"Diode",
+"Starting circuit cut-off relay",
+"Clutch switch",
+"Start switch",
+"Joint connector",
+"Taillight",
+"Headlight",
+"Coupler for connecting optional switch",
+"Speed sensor",
+"Multi-function display",
+"Frame ground",
+"Ignition coil sub-lead",
+"Negative battery lead",
+"Engine ground sub-lead"
+],
+"colors": {
+"B": "Black",
+"Br": "Brown",
+"Ch": "Chocolate",
+"Dg": "Dark green",
+"G": "Green",
+"Gy": "Gray",
+"L": "Blue",
+"Lg": "Light green",
+"O": "Orange",
+"P": "Pink",
+"R": "Red",
+"Sb": "Sky blue",
+"W": "White",
+"Y": "Yellow",
+"B/L": "Black/Blue",
+"B/O": "Black/Orange",
+"B/W": "Black/White",
+"B/Y": "Black/Yellow",
+"Br/W": "Brown/White",
+"G/B": "Green/Black",
+"G/W": "Green/White",
+"G/Y": "Green/Yellow",
+"L/B": "Blue/Black",
+"L/G": "Blue/Green",
+"L/R": "Blue/Red",
+"L/W": "Blue/White",
+"L/Y": "Blue/Yellow",
+"P/L": "Pink/Blue",
+"R/B": "Red/Black",
+"R/L": "Red/Blue",
+"R/W": "Red/White",
+"R/Y": "Red/Yellow",
+"W/B": "White/Black",
+"Y/B": "Yellow/Black",
+"Y/G": "Yellow/Green",
+"Y/R": "Yellow/Red",
+"Y/W": "Yellow/White"
+},
+"values": {
+"Engine idling speed": [
+"1900–2100 r/min"
+],
+"Armature coil resistance": [
+"0.012–0.014 "
+],
+"Lean angle sensor output voltage": [
+"• 0.4–1.4 (upright)"
+],
+"Fuel system voltage": [
+"Approximately 12.0 (V)"
+],
+"Minimum ignition spark gap": [
+"6.0 mm (0.24 in)"
+],
+"Primary coil resistance": [
+"2.16–2.64 "
+],
+"Secondary coil resistance": [
+"8.64–12.96 k"
+],
+"Stator coil resistance": [
+"0.528–0.792 "
+],
+"Regulated voltage (DC)": [
+"14.1–14.9 V"
+],
+"Resister resistance": [
+"64.6–71.4 "
+],
+"Throttle position sensor input voltage": [
+"4–6 V"
+]
+},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spec_rows": [],
+"codes": {},
+"model": "WR450F",
+"year": 2018,
+"printed": "WR450FJ"
+},
+"B29-28199-10": {
+"legend_model": null,
+"components": [
+"Joint connector",
+"Joint connector",
+"Joint connector",
+"AC magneto",
+"Rectifier/regulator",
+"Main relay",
+"Engine ground",
+"Battery",
+"Frame ground",
+"Starter relay",
+"Main fuse",
+"Starter motor",
+"Starter relay diode",
+"Diode",
+"Coupler for connecting option- al part",
+"ECU (engine control unit)",
+"Ignition coil",
+"Spark plug",
+"Injector",
+"Fuel pump",
+"Radiator fan motor relay",
+"Radiator fan motor fuse",
+"Radiator fan motor (For JPN)",
+"Joint connector",
+"Intake air temperature sensor",
+"Coolant temperature sensor",
+"Throttle position sensor",
+"Intake air pressure sensor",
+"Lean angle sensor",
+"Engine stop switch",
+"Neutral switch",
+"Diode",
+"Starting circuit cut-off relay",
+"Clutch switch",
+"Start switch",
+"Frame ground"
+],
+"colors": {
+"B": "Black",
+"Br": "Brown",
+"Ch": "Chocolate",
+"Dg": "Dark green",
+"G": "Green",
+"Gy": "Gray",
+"L": "Blue",
+"Lg": "Light green",
+"O": "Orange",
+"P": "Pink",
+"R": "Red",
+"Sb": "Sky blue",
+"W": "White",
+"Y": "Yellow",
+"B/L": "Black/Blue",
+"B/O": "Black/Orange",
+"B/W": "Black/White",
+"B/Y": "Black/Yellow",
+"Br/W": "Brown/White",
+"G/B": "Green/Black",
+"G/W": "Green/White",
+"G/Y": "Green/Yellow",
+"L/B": "Blue/Black",
+"L/G": "Blue/Green",
+"L/R": "Blue/Red",
+"L/W": "Blue/White",
+"L/Y": "Blue/Yellow",
+"P/L": "Pink/Blue",
+"R/B": "Red/Black",
+"R/L": "Red/Blue",
+"R/W": "Red/White",
+"W/B": "White/Black",
+"Y/B": "Yellow/Black",
+"Y/G": "Yellow/Green",
+"Y/R": "Yellow/Red"
+},
+"values": {
+"Engine idling speed": [
+"1900–2100 r/min"
+],
+"Diagnostic tool display Lean angle sensor output voltage": [
+"• 0.4–1.4 (upright)"
+],
+"Diagnostic tool display Fuel system voltage": [
+"Approximately 12.0 (V)"
+],
+"Minimum ignition spark gap": [
+"6.0 mm (0.24 in)"
+],
+"Spark plug cap resistance": [
+"10 k"
+],
+"Primary coil resistance": [
+"2.16–2.64 "
+],
+"Secondary coil resistance": [
+"8.64–12.96 k"
+],
+"Lean angle sensor out put voltage": [
+"Less than 45° “a”"
+],
+"ON Stator coil resistance": [
+"0.528–0.792  (W–W)"
+],
+"Charging voltage": [
+"14 V at 5000 r/min"
+],
+"Fuel injector resistance": [
+"12.0 "
+],
+"Throttle position sensor input voltage": [
+"4–6 V"
+]
+},
+"fuses": [],
+"battery_ok_v": null,
+"fault_codes": {},
+"spec_rows": [],
+"codes": {},
+"model": "YZ250FX",
+"year": 2015,
+"printed": "YZ250FXF"
+}
+}
