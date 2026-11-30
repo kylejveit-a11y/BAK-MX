@@ -24,3 +24,19 @@ export async function saveRiderNotes(admin:SupabaseClient,owner:string,notes:Rid
  }
  return out;
 }
+
+/** The last thing BAK told this rider to change on this bike, when they have not been back since: asked about once, at
+ *  the start of their next conversation, so BAK learns how its advice worked out. Only when that answer is between
+ *  12 hours and 30 days old, was the latest one for the bike, and carried setup changes. Best effort. */
+export async function pendingFollowUp(db:SupabaseClient,owner:string,bikeId:string|null|undefined,now=Date.now()){
+ if(!bikeId)return null;
+ try{
+  const {data}=await db.from('ai_requests').select('response,completed_at').eq('user_id',owner).eq('state','complete').eq('bike_snapshot->>id',bikeId).order('completed_at',{ascending:false}).limit(1);
+  const last=(data??[])[0] as {response?:{setup_changes?:{component?:string;setting?:string;change?:string}[];next_step?:{action?:string}|null};completed_at?:string}|undefined;
+  const age=last?.completed_at?now-new Date(last.completed_at).getTime():0;
+  if(!last||age<12*3600e3||age>30*86400e3)return null;
+  const changes=(last.response?.setup_changes??[]).slice(0,4).map(c=>[c.component,c.setting,c.change].filter(Boolean).join(' ')).filter(Boolean);
+  if(!changes.length)return null;
+  return {advised:changes,days_ago:Math.max(1,Math.round(age/86400e3))};
+ }catch{return null;}
+}

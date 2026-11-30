@@ -56,3 +56,13 @@ can get.
 - Still to do: a port-timing calculator in code (crank and rod geometry -> opening angle and duration per mm of roof
   height, from the rider's own measurements); stock port maps per bike as they are measured or supplied; the measured
   examples in the packet loaded as bike-specific knowledge rows for the bikes they were measured on.
+
+## Later on 2026-11-30
+- Port-timing calculator built (`shared/port-timing.ts`): from the rider's stroke, rod length and port height it gives
+  opening angle, duration and what 0.5 and 1.0 mm of roof height add. Only from numbers the rider named (published
+  stroke as a fallback); BAK asks for the three measurements otherwise.
+- Follow-up built: at the start of a rider's next conversation on a bike, BAK asks once how the setup change it last
+  gave went (advice 12 hours to 30 days old), and records the answer as a like or dislike.
+- Step 3 started as reasoning rules (PART DECISIONS in the prompt): problem first, is the part the right fix, which
+  option suits this rider, what it needs with it, one pick with the reason, shown beside what they asked for.
+- Lubrication guide and catalog staged in `docs/research/lubrication/` (not wired in).
