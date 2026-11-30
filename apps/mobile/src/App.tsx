@@ -857,7 +857,7 @@ function Account(){const{session,bike,colorMode}=useContext(Ctx),plan=usePlanSum
  const go=(to:string)=>{if(navRef.isReady())navRef.navigate(to as never);};
  const pro=plan.usage?.tier==='pro';
 
- const titles:Record<Exclude<AccPage,''>,string>={plan:'Ask BAK plan',invite:'Invite a friend',prefs:'Preferences',learned:'What BAK has learned about you',notify:'Notifications',safety:'Ride safety contacts',feedback:'Send feedback',legal:'Your data and legal',signin:'Email and password',delete:'Delete account'};
+ const titles:Record<Exclude<AccPage,''>,string>={plan:'Ask BAK plan',invite:'Invite a friend',prefs:'Preferences',learned:'What BAK knows about you',notify:'Notifications',safety:'Ride safety contacts',feedback:'Send feedback',legal:'Your data and legal',signin:'Email and password',delete:'Delete account'};
  return <Page title="Account"><Notice text={notice}/><ProfileCard/>
  {/* Grouped like a phone's own settings: a few short groups, one row per topic, each opening its own page. */}
  {plan.usage&&!pro&&<AccountGroup><AccountRow title="Go Pro" value="Unlimited questions" onPress={()=>go('Pro')}/></AccountGroup>}
@@ -867,7 +867,7 @@ function Account(){const{session,bike,colorMode}=useContext(Ctx),plan=usePlanSum
  </AccountGroup>
  <AccountGroup title="Settings">
   <AccountRow title="Preferences" value={colorMode==='bak'?'Units, BAK blue':'Units, bike color'} onPress={()=>setPage('prefs')}/>
-  <AccountRow title="What BAK has learned about you" value="See, add or remove" onPress={()=>setPage('learned')}/>
+  <AccountRow title="What BAK knows about you" onPress={()=>setPage('learned')}/>
   <AccountRow title="Notifications" onPress={()=>setPage('notify')}/>
   <AccountRow title="Ride safety contacts" onPress={()=>setPage('safety')}/>
   {Platform.OS==='android'&&<AndroidWidgetRow/>}

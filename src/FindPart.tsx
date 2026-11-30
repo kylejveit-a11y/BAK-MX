@@ -109,7 +109,7 @@ export function FindPart({bike}:{bike?:Bike}){
 
   {system&&found&&<>
    {!!found.types?.length&&<div className="ps-types" role="group" aria-label="Kind of part"><button type="button" className={!type?'on':''} aria-pressed={!type} onClick={()=>refine({type:''})}>All <small>{found.types.reduce((n,t)=>n+t.count,0)}</small></button>{found.types.map(t=><button type="button" key={t.label} className={type===t.label?'on':''} aria-pressed={type===t.label} onClick={()=>refine({type:t.label})}>{t.label} <small>{t.count}</small></button>)}</div>}
-   {found.guide&&<aside className="ps-guide" aria-label={`${type} in plain words`}><h3>{type}, in plain words</h3><p>{found.guide.what}</p>{!!found.guide.kinds.length&&<dl>{found.guide.kinds.map(k=><div key={k.name}><dt>{k.name}</dt><dd>{k.plain}</dd></div>)}</dl>}</aside>}
+   {found.guide&&<details className="ps-guide"><summary>{type||'These parts'}, in plain words</summary><p>{found.guide.what}</p>{!!found.guide.kinds.length&&<dl>{found.guide.kinds.map(k=><div key={k.name}><dt>{k.name}</dt><dd>{k.plain}</dd></div>)}</dl>}</details>}
    <div className="ps-filters">
     <label><span>Brand</span><select value={brand} onChange={e=>refine({brand:e.target.value})}><option value="">All brands</option>{found.brands?.map(b=><option key={b.name} value={b.name}>{b.name} ({b.count})</option>)}</select></label>
     <label><span>Front or rear</span><select value={position} onChange={e=>refine({position:e.target.value})}><option value="">Either</option><option value="front">Front</option><option value="rear">Rear</option></select></label>

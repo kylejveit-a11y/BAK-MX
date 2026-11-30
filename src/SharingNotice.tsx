@@ -14,9 +14,8 @@ export function SharingNotice({onChanged}:{onChanged:()=>void}){
  if(done==='public')return <section className="panel fs-card" role="status"><span className="eyebrow">Your profile</span><p>Done. Your {many?'bikes show':'bike shows'} on your profile. Turn any bike off in the Garage under Photos.</p></section>;
  return <section className="panel fs-card" aria-label="Show your bike on your profile">
   <div><span className="eyebrow">Your profile</span><h2 className="fs-title">Show your {many?'bikes':'bike'} on your profile?</h2></div>
-  <p>New bikes on BAK MX now show on the rider’s profile, so other riders can see what you ride. {many?'Yours were':'Yours was'} added before that, so {many?'they are':'it is'} still private:</p>
   <ul className="fs-bikes">{data.bikes.map((b,i)=><li key={i}>{b}</li>)}</ul>
-  <p className="subtle">Riders would see the bike, its nickname and its parts list. Never your settings, notes, engine hours or weight, and no photos unless you pick them. You can change this for any bike in the Garage.</p>
+  <p className="subtle">Bikes now show on rider profiles; {many?'yours are':'yours is'} still private. Riders would see the bike and its parts list, never your settings, notes, hours or weight. Change it any time in the Garage.</p>
   {error&&<div className="error" role="alert">{error}</div>}
   <div className="fs-actions"><button className="button" disabled={busy} onClick={()=>void answer('public')}>{busy?'Saving…':many?'Show my bikes':'Show my bike'}</button><button className="button secondary" disabled={busy} onClick={()=>void answer('private')}>{many?'Keep them private':'Keep it private'}</button></div>
  </section>;

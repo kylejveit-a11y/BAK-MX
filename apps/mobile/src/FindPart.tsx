@@ -86,7 +86,7 @@ const savedUrl=(id:string)=>'/api/saved-parts?bike_id='+id;
 /** Parts › Find, laid out like a parts store (2026-11-28 overhaul): shop by area of the bike, real names, prices and the
  *  store buttons on every card, filters and sorting. Riders had called the old list useless. */
 export function FindPartCard({bike,offerOn,setOfferOn}:{bike?:Bike;offerOn:boolean;setOfferOn:(on:boolean)=>void}){
- const [q,setQ]=useState(pending),[found,setFound]=useState<Shop|null>(null),[overview,setOverview]=useState<Overview|null>(null),[system,setSystem]=useState(''),[saved,setSaved]=useState<Saved[]>([]),[busy,setBusy]=useState(false),[notice,setNotice]=useState('');
+ const [q,setQ]=useState(pending),[found,setFound]=useState<Shop|null>(null),[overview,setOverview]=useState<Overview|null>(null),[guideOpen,setGuideOpen]=useState(false),[system,setSystem]=useState(''),[saved,setSaved]=useState<Saved[]>([]),[busy,setBusy]=useState(false),[notice,setNotice]=useState('');
  const [type,setType]=useState(''),[brand,setBrand]=useState(''),[position,setPosition]=useState(''),[sort,setSort]=useState('type'),[factoryOpen,setFactoryOpen]=useState(false);
  const id=bike?.id;
  const search=useCallback(async(text:string)=>{
@@ -139,8 +139,9 @@ export function FindPartCard({bike,offerOn,setOfferOn}:{bike?:Bike;offerOn:boole
 
   {!!system&&!!found&&<View style={{gap:14}}>
    {(found.types?.length??0)>1&&<Row label="Kind of part"><Chip title="All" count={found.types!.reduce((n,t)=>n+t.count,0)} on={!type} onPress={()=>refine({type:''})}/>{found.types!.map(t=><Chip key={t.label} title={t.label} count={t.count} on={type===t.label} onPress={()=>refine({type:t.label})}/>)}</Row>}
-   {!!found.guide&&<View accessible accessibilityLabel={`${type} in plain words. ${found.guide.what}`} style={{borderRadius:16,borderWidth:1,borderColor:'#263250',backgroundColor:'#0f1626',padding:15,gap:10}}>
-    <Text style={{color:colors.text,fontSize:15.5,fontWeight:'800'}}>{type}, in plain words</Text>
+   {!!found.guide&&!guideOpen&&<Pressable accessibilityRole="button" accessibilityLabel={`${type||'These parts'} in plain words. Opens a short explanation.`} onPress={()=>setGuideOpen(true)} style={({pressed})=>({flexDirection:'row',alignItems:'center',justifyContent:'space-between',borderRadius:14,borderWidth:1,borderColor:'#263250',backgroundColor:'#0f1626',paddingVertical:12,paddingHorizontal:15,opacity:pressed?0.75:1})}><Text style={{color:colors.text,fontSize:15,fontWeight:'700'}}>{type||'These parts'}, in plain words</Text><Text style={{color:'#9db8ff',fontSize:14,fontWeight:'700'}}>Show</Text></Pressable>}
+   {!!found.guide&&guideOpen&&<View accessible accessibilityLabel={`${type||'These parts'} in plain words. ${found.guide.what}`} style={{borderRadius:16,borderWidth:1,borderColor:'#263250',backgroundColor:'#0f1626',padding:15,gap:10}}>
+    <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}><Text style={{color:colors.text,fontSize:15.5,fontWeight:'800',flex:1}}>{type||'These parts'}, in plain words</Text><Pressable accessibilityRole="button" hitSlop={10} onPress={()=>setGuideOpen(false)}><Text style={{color:'#9db8ff',fontSize:14,fontWeight:'700'}}>Hide</Text></Pressable></View>
     <Text style={{color:'#cfd6e3',fontSize:14.5,lineHeight:21}}>{found.guide.what}</Text>
     {found.guide.kinds.map(k=><View key={k.name} style={{gap:2}}><Text style={{color:'#a9c6f7',fontSize:14,fontWeight:'800'}}>{k.name}</Text><Text style={{color:'#b9c1cf',fontSize:13.5,lineHeight:19}}>{k.plain}</Text></View>)}
    </View>}

@@ -16,7 +16,7 @@ export function LearnedCard(){
  async function add(){if(busy||note.trim().length<8)return;setBusy(true);setNotice('');try{await api('/api/rider-insights','POST',{kind,area:'other',note:note.trim()});setNote('');load();}catch(e){setNotice(e instanceof Error?e.message:'That did not save. Try again.');}finally{setBusy(false);}}
  async function remove(id:string){if(busy)return;setBusy(true);setNotice('');try{await api('/api/rider-insights?id='+id,'DELETE');setList(l=>(l??[]).filter(x=>x.id!==id));}catch(e){setNotice(e instanceof Error?e.message:'That did not remove. Try again.');}finally{setBusy(false);}}
  return <View style={{gap:16}}>
-  <Copy>BAK keeps short notes on what you like, what you don’t and how you ride, so its advice fits you. They come from what you tell it in Ask BAK, or you can add your own. Remove anything that’s wrong. BAK never keeps notes on health, age, family or where you live.</Copy>
+  <Copy>Short notes BAK keeps so its advice fits you. Remove any that are wrong, or add your own. Nothing on health, age, family or where you live is kept.</Copy>
   {list===null?<Copy>Loading…</Copy>:list.length===0?<Copy strong>Nothing yet. Ask BAK a few questions, or add a note below.</Copy>:
    <View>{list.map((i,n)=><View key={i.id} style={{flexDirection:'row',alignItems:'flex-start',gap:12,paddingVertical:12,borderTopWidth:n?1:0,borderTopColor:'#20242c'}}>
     <View style={{flex:1,gap:3}}><Text style={{color:colors.text,fontSize:15.5,lineHeight:21}}>{i.note}</Text><Text style={{color:colors.muted,fontSize:12.5}}>{KIND_LABEL[i.kind]}{i.area!=='other'?' · '+AREA_LABEL[i.area]:''}{i.source==='rider'?' · You wrote this':''}</Text></View>

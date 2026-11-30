@@ -73,3 +73,6 @@
 .ps-guide dt{font-weight:700;font-size:14px;color:#a9c6f7;margin-bottom:3px}
 .ps-guide dd{margin:0;color:#b9c1cf;font-size:13.5px;line-height:1.5}
 .ps-kind{margin:0;color:#c3cad6;font-size:13.5px;line-height:1.5}.ps-kind b{color:#eef1f6}
+
+.ps-guide>summary{cursor:pointer;font-weight:800;list-style-position:inside}
+.ps-guide[open]>summary{margin-bottom:8px}
