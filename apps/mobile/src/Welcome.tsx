@@ -5,7 +5,7 @@
 // setting: each answer is saved through the same place the Garage and Account screens use, so it can be changed there.
 import React,{useState} from 'react';
 import {inviteCodeFromText} from '../../../shared/invites';
-import {Keyboard,KeyboardAvoidingView,Modal,Platform,ScrollView,StyleSheet,Text,TextInput,View} from 'react-native';
+import {Image,Keyboard,KeyboardAvoidingView,Modal,Platform,ScrollView,StyleSheet,Text,TextInput,View} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import type {Bike} from '../../../shared/types';
 import type {ThemeMode} from '../../../shared/brand-theme';
@@ -45,7 +45,7 @@ export function FirstLoginSetup({visible,name,onName,colorMode,setColorMode,onBi
  const [alerts,setAlerts]=useState<NotificationSettings>({messages:false,replies:false,events:false,service_due:false}),[pushOff,setPushOff]=useState(false);
  const [busy,setBusy]=useState(false),[notice,setNotice]=useState('');
  const [handle,setHandle]=useState(''),[handleTouched,setHandleTouched]=useState(false),[place,setPlace]=useState(''),[ridingClass,setRidingClass]=useState(''),[raceNo,setRaceNo]=useState('');
- const [avatar,setAvatar]=useState<Photo|null>(null),[showBike,setShowBike]=useState(true),[agreed,setAgreed]=useState(false),[profiled,setProfiled]=useState(false);
+ const [avatar,setAvatar]=useState<Photo|null>(null),[showBike,setShowBike]=useState(true),[agreed,setAgreed]=useState(false),[profiled,setProfiled]=useState(false),[bikePhoto,setBikePhoto]=useState<Photo|null>(null);
  const steps=welcomeSteps({hasBike:!!bike}),at=steps.indexOf(step),go=(s:WelcomeStep)=>{setNotice('');Keyboard.dismiss();setStep(s);},next=()=>go(steps[Math.min(at+1,steps.length-1)]),back=()=>go(steps[Math.max(at-1,0)]);
  async function run(work:()=>Promise<void>){if(busy)return;setBusy(true);setNotice('');try{await work();}catch(e){setNotice(errorText(e));}finally{setBusy(false);}}
  const saveBike=()=>run(async()=>{
@@ -62,13 +62,15 @@ export function FirstLoginSetup({visible,name,onName,colorMode,setColorMode,onBi
  // The handle starts from the name they gave on the first screen, until they type their own.
  const shownHandle=handleTouched?handle:suggestHandle(draftName),profileReady=validHandle(shownHandle)&&agreed;
  const pickAvatar=()=>run(async()=>{const got=await addPhotos('avatar',{square:true,title:'Profile photo'});if(got.length)setAvatar(got[0]);});
+ // One photo of the bike, kept in the Garage. It goes on the profile only while the switch above it is on.
+ const pickBikePhoto=()=>run(async()=>{if(!bike)return;const got=await addPhotos('bike',{bikeId:bike.id,title:'Photo of your bike'});if(got.length)setBikePhoto(got[0]);});
  // Creates the rider profile (their own tap, with the rules ticked), then sets whether this bike shows on it. A new bike
  // shows by default; the switch here and the one in the Garage turn it off.
  const saveProfile=()=>run(async()=>{
   if(!profileReady)return;
   await api('/api/profile','PUT',{handle:shownHandle.trim().toLowerCase(),display_name:draftName.trim(),location:place.trim(),riding_class:ridingClass.trim(),race_number:raceNo.trim(),...(avatar?{avatar_photo_id:avatar.id}:{}),accept_rules:true});
   setProfiled(true);
-  if(bike)await api('/api/garage-sharing','PUT',{bike_id:bike.id,show_on_profile:showBike,build_sheet_public:showBike,photo_ids:[]});
+  if(bike)await api('/api/garage-sharing','PUT',{bike_id:bike.id,show_on_profile:showBike,build_sheet_public:showBike,photo_ids:showBike&&bikePhoto?[bikePhoto.id]:[]});
   next();
  });
  const field=(value:string,set:(v:string)=>void,placeholder:string,a11y:string,extra:Record<string,unknown>={})=><TextInput value={value} onChangeText={set} placeholder={placeholder} placeholderTextColor="#7d8593" autoCorrect={false} returnKeyType="done" onSubmitEditing={()=>Keyboard.dismiss()} accessibilityLabel={a11y} style={{color:colors.text,fontSize:17,fontWeight:'600',borderBottomWidth:1,borderBottomColor:'#2a2f39',paddingVertical:8}} {...extra}/>;
@@ -120,6 +122,9 @@ export function FirstLoginSetup({visible,name,onName,colorMode,setColorMode,onBi
     <View style={{flex:2,gap:8}}>{label('Class','Optional.')}{field(ridingClass,v=>setRidingClass(v.slice(0,60)),'250 B, Vet 30+…','Riding class')}</View>
     <View style={{flex:1,gap:8}}>{label('Number','Optional.')}{field(raceNo,v=>setRaceNo(v.replace(/[^0-9]/g,'').slice(0,3)),'22','Race number',{keyboardType:'number-pad'})}</View></View>
    {!!bike&&<View style={{flexDirection:'row',alignItems:'center',gap:12}}><View style={{flex:1,gap:2}}><Text style={{color:colors.text,fontSize:15.5,fontWeight:'600'}}>Show my {bike.model_year} {bike.manufacturer} {bike.model} on my profile</Text><Text style={{color:colors.muted,fontSize:13,lineHeight:18}}>{showBike?'On: riders can see the bike and its parts list. Never your settings, notes, hours or weight. Turn it off here or any time in the Garage.':'Off: only you see this bike. Turn it on any time in the Garage.'}</Text></View><Switch value={showBike} disabled={busy} onValueChange={setShowBike} accessibilityLabel="Show this bike on my profile"/></View>}
+   {!!bike&&<Pressable accessibilityRole="button" accessibilityLabel={bikePhoto?'Change the photo of your bike':'Add a photo of your bike'} disabled={busy} onPress={()=>void pickBikePhoto()} style={({pressed})=>({flexDirection:'row',alignItems:'center',gap:14,borderWidth:1,borderColor:bikePhoto?colors.accent:'#2a2f39',backgroundColor:'#0e1015',borderRadius:14,padding:12,opacity:pressed||busy?0.7:1})}>
+    {bikePhoto?<Image source={{uri:bikePhoto.url}} accessibilityIgnoresInvertColors style={{width:64,height:48,borderRadius:8,backgroundColor:'#14171d'}}/>:<View style={{width:64,height:48,borderRadius:8,backgroundColor:'#14171d',borderWidth:1,borderColor:'#2a2f39'}}/>}
+    <View style={{flex:1,gap:2}}><Text style={{color:colors.text,fontSize:15.5,fontWeight:'700'}}>{bikePhoto?'Bike photo added':'Add a photo of your bike'}</Text><Text style={{color:colors.muted,fontSize:13,lineHeight:18}}>{showBike?'Shows on Home, in your Garage and on your profile. Optional.':'Shows on Home and in your Garage. Only you see it. Optional.'}</Text></View></Pressable>}
    <View style={{gap:8}}>{label('Community rules')}{COMMUNITY_RULES.map((r,i)=><Text key={i} style={{color:colors.muted,fontSize:13.5,lineHeight:19}}>• {r}</Text>)}<CheckRow label="I agree to the community rules" checked={agreed} onPress={()=>setAgreed(!agreed)}/></View></>,
   answers:<>{title('How should BAK talk to you?','You can change these any time in Account.')}
    <View style={{gap:10}}>{label('Measurements')}{choice('units',[['us','US','Pounds, inches, psi. Torque and springs keep the unit the maker prints.'],['metric','Metric','Kilograms, millimetres, bar.']])}</View>

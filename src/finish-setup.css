@@ -1,0 +1,15 @@
+.fs-card{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+.fs-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.fs-head h2{margin:4px 0 0;font-size:1.15rem}
+.fs-bar{height:6px;border-radius:3px;background:#20242c;overflow:hidden}
+.fs-bar span{display:block;height:100%;border-radius:3px;background:var(--accent,#2f7df6)}
+.fs-list{list-style:none;margin:0;padding:0}
+.fs-list li+li{border-top:1px solid #20242c}
+.fs-list button{width:100%;display:flex;align-items:center;gap:12px;padding:12px 0;background:none;border:0;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.fs-list button:hover b{text-decoration:underline}
+.fs-list button:focus-visible{outline:2px solid var(--accent,#2f7df6);outline-offset:2px;border-radius:8px}
+.fs-dot{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid #3a414d}
+.fs-text{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.fs-text b{font-weight:700}
+.fs-text span{color:#8f97a4;font-size:.86rem;line-height:1.35}
+.fs-list svg{flex:none;color:var(--accent,#2f7df6)}

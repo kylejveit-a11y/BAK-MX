@@ -309,6 +309,18 @@ export async function handleRiderSurfaces(req:Request,url:URL,path:string,method
  }
 
 
+ // ---- Finish setting up: what this rider has filled in, for the Home card (shared/setup-progress.ts)
+ if(path==='/api/setup-progress'&&method==='GET'){
+  const bikeId=id('bike_id');
+  const bike=checked(await db.from('bikes').select('id,configuration,show_on_profile').eq('id',bikeId).eq('user_id',owner).maybeSingle()) as Row|null;
+  if(!bike)throw new HttpError(404,'Bike not found');
+  const profile=checked(await db.from('profiles').select('avatar_photo_id').eq('user_id',owner).maybeSingle()) as Row|null;
+  const photo=(checked(await db.from('rider_photos').select('id').eq('user_id',owner).eq('kind','bike').eq('bike_id',bikeId).limit(1))??[]) as Row[];
+  const post=(checked(await db.from('posts').select('id').eq('user_id',owner).is('removed_at',null).limit(1))??[]) as Row[];
+  const c=(bike.configuration??{}) as Record<string,unknown>;
+  return json({profile:!!profile,avatar:!!profile?.avatar_photo_id,rider_details:!!(String(c.geared_weight_lb??'').trim()||String(c.geared_weight_kg??'').trim())&&!!String(c.skill_level??'').trim(),bike_photo:photo.length>0,bike_shown:!!bike.show_on_profile,posted:post.length>0});
+ }
+
  // ---- Garage sharing: a bike on the profile with chosen photos, and its build sheet public or private
  if(path==='/api/garage-sharing'){
   if(method==='GET'){

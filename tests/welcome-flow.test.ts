@@ -26,3 +26,13 @@ test('first-login setup: the profile step starts the handle from the name given,
  assert.ok(validHandle(suggestHandle('A very long rider name that runs well past the limit')));
  assert.equal(validHandle('ab'),false);assert.equal(validHandle('Moto_22'),true);assert.equal(validHandle('no spaces'),false);
 });
+import {setupProgress} from '../shared/setup-progress.ts';
+test('finish setting up: lists what is left, and only offers showing the bike once there is a profile',()=>{
+ const none={profile:false,avatar:false,rider_details:false,bike_photo:false,bike_shown:false,posted:false};
+ const a=setupProgress(none);
+ assert.equal(a.total,5);assert.equal(a.done,0);assert.equal(a.complete,false);
+ assert.ok(!a.items.some(i=>i.id==='bike_shown'),'no profile: nothing to show the bike on');
+ const b=setupProgress({...none,profile:true,rider_details:true});
+ assert.equal(b.total,6);assert.equal(b.done,2);assert.deepEqual(b.left.map(i=>i.id),['avatar','bike_photo','bike_shown','post']);
+ assert.equal(setupProgress({profile:true,avatar:true,rider_details:true,bike_photo:true,bike_shown:true,posted:true}).complete,true);
+});
