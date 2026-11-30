@@ -78,6 +78,10 @@ NEW_MAKES={('Beta','RX 300'):([2021,2022,2023,2024,2025],'2-stroke'),('Beta','RX
  ('Cobra','CX50 JR'):(list(range(2010,2027)),'2-stroke'),('Cobra','CX50 SR'):(list(range(2010,2027)),'2-stroke'),
  ('Cobra','CX50 FWE'):(list(range(2016,2027)),'2-stroke'),('Cobra','CX50 P3'):([2016,2017,2018,2019,2020,2021,2022],'2-stroke'),
  ('Cobra','CX65'):(list(range(2010,2027)),'2-stroke')}
+# Sibling models printed in a combined owner's manual with the standard bike, added at the owner's request 2026-11-30
+# (docs/research/expansion/gaps/SIBLING_MODELS_2026-11-30.md). Only the model-years whose manual on file prints the
+# sibling's own values: YZ85LW 2022-2027, KTM 50 SX Mini 2020-2023 (its US years), CRF150RB 2020.
+NEW_MAKES.update({('Yamaha','YZ85LW'):([2022,2023,2024,2025,2026,2027],'2-stroke'),('KTM','50 SX Mini'):([2020,2021,2022,2023],'2-stroke'),('Honda','CRF150RB'):([2020],'4-stroke')})
 for key,(ys,cyc) in NEW_MAKES.items():
     years[key].update(ys);discipline.setdefault(key,'motocross');cycle.setdefault(key,cyc)
 order={'motocross':0,'cross-country':1,'enduro':2,'enduro-offroad':2}
