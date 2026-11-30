@@ -5,7 +5,9 @@ import {photoLinks,pick,photoIds,requireOwnPhotos} from './rider-photos.ts';
 import {videoLinks,requireOwnVideo} from './rider-videos.ts';
 import {editedPhotos} from './photo-edits.ts';
 import {z} from 'zod';
-import {checked} from './database.ts';
+import {cleanNotes,INSIGHT_AREAS,INSIGHT_KINDS,MAX_KEPT,MAX_NOTE} from '../shared/rider-learning.ts';
+import {saveRiderNotes} from './rider-learning.ts';
+import {adminDb,checked} from './database.ts';
 import {readInstalled,systemLabel,partLabel} from '../shared/installed-parts.ts';
 import {canonBrand,cleanName} from '../shared/parts-picker.ts';
 import {collectPages} from './pagination.ts';
@@ -319,11 +321,29 @@ export async function handleRiderSurfaces(req:Request,url:URL,path:string,method
   if(method==='POST'){
    const {choice}=z.object({choice:z.enum(['public','private'])}).strict().parse(await readJson(req));
    if(decided)return json({choice:decided.choice,changed:0});
-   const saved=await db.from('bike_sharing_notice').insert({user_id:owner,choice});
+   /* server-written table: riders can read their own row but not write it */const saved=await adminDb().from('bike_sharing_notice').insert({user_id:owner,choice});
    if(saved.error)saveFailed(saved.error,'');
    let changed=0;
    if(choice==='public'&&hidden.length){const rows=checked(await db.from('bikes').update({show_on_profile:true,build_sheet_public:true}).eq('user_id',owner).in('id',hidden.map(b=>b.id)).select('id'))??[];changed=rows.length;}
    return json({choice,changed});
+  }
+ }
+
+ // ---- What BAK has learned about this rider: the rider reads every note, removes any, and can add their own.
+ if(path==='/api/rider-insights'){
+  if(method==='GET')return json((checked(await db.from('rider_insights').select('id,kind,area,note,source,times,updated_at').eq('user_id',owner).order('updated_at',{ascending:false}).limit(MAX_KEPT))??[]));
+  if(method==='POST'){
+   const body=z.object({kind:z.enum(INSIGHT_KINDS),area:z.enum(INSIGHT_AREAS).default('other'),note:z.string().trim().min(8,'Write a few more words').max(MAX_NOTE)}).strict().parse(await readJson(req));
+   screen(body.note);
+   const kept=cleanNotes([body],1);
+   if(!kept.length)throw new HttpError(422,'Keep it to how you ride and what you like on the bike. BAK does not store health, age, family or contact details.');
+   const saved=await saveRiderNotes(adminDb(),owner,kept,'rider');
+   return json(saved[0]??null,201);
+  }
+  if(method==='DELETE'){
+   const rows=checked(await adminDb().from('rider_insights').delete().eq('id',id('id')).eq('user_id',owner).select('id'));
+   if(!rows?.length)throw new HttpError(404,'Note not found');
+   return json({deleted:true});
   }
  }
 

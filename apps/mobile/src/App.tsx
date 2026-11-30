@@ -82,6 +82,7 @@ import {RacePrepSheet,RacePrepBlock} from './RacePrep';
 import {FirstSetupSheet,needsFirstSetup} from './FirstSetup';
 import {FirstLoginSetup} from './Welcome';
 import {FinishSetupCard} from './FinishSetup';
+import {LearnedCard} from './LearnedCard';
 import {SharingNoticeCard} from './SharingNotice';
 import {shouldShowWelcome,homeLayoutFromAnswers} from '../../../shared/welcome-flow';
 import {saveHomeLayout,readHomeLayout} from './HomeBlocks';
@@ -856,7 +857,7 @@ function Account(){const{session,bike,colorMode}=useContext(Ctx),plan=usePlanSum
  const go=(to:string)=>{if(navRef.isReady())navRef.navigate(to as never);};
  const pro=plan.usage?.tier==='pro';
 
- const titles:Record<Exclude<AccPage,''>,string>={plan:'Ask BAK plan',invite:'Invite a friend',prefs:'Preferences',notify:'Notifications',safety:'Ride safety contacts',feedback:'Send feedback',legal:'Your data and legal',signin:'Email and password',delete:'Delete account'};
+ const titles:Record<Exclude<AccPage,''>,string>={plan:'Ask BAK plan',invite:'Invite a friend',prefs:'Preferences',learned:'What BAK has learned about you',notify:'Notifications',safety:'Ride safety contacts',feedback:'Send feedback',legal:'Your data and legal',signin:'Email and password',delete:'Delete account'};
  return <Page title="Account"><Notice text={notice}/><ProfileCard/>
  {/* Grouped like a phone's own settings: a few short groups, one row per topic, each opening its own page. */}
  {plan.usage&&!pro&&<AccountGroup><AccountRow title="Go Pro" value="Unlimited questions" onPress={()=>go('Pro')}/></AccountGroup>}
@@ -866,6 +867,7 @@ function Account(){const{session,bike,colorMode}=useContext(Ctx),plan=usePlanSum
  </AccountGroup>
  <AccountGroup title="Settings">
   <AccountRow title="Preferences" value={colorMode==='bak'?'Units, BAK blue':'Units, bike color'} onPress={()=>setPage('prefs')}/>
+  <AccountRow title="What BAK has learned about you" value="See, add or remove" onPress={()=>setPage('learned')}/>
   <AccountRow title="Notifications" onPress={()=>setPage('notify')}/>
   <AccountRow title="Ride safety contacts" onPress={()=>setPage('safety')}/>
   {Platform.OS==='android'&&<AndroidWidgetRow/>}
@@ -896,6 +898,7 @@ function Account(){const{session,bike,colorMode}=useContext(Ctx),plan=usePlanSum
     {page==='prefs'&&<><Text accessibilityRole="header" style={{color:'#8b93a0',fontSize:12.5,...LABEL,letterSpacing:0.6}}>App color</Text><AppColorCard bare/><View style={{height:StyleSheet.hairlineWidth,backgroundColor:'#2a2f39',marginVertical:4}}/><PreferencesCard bare/></>}
     {page==='notify'&&<NotificationsCard/>}
     {page==='safety'&&<SafetyContactsCard/>}
+    {page==='learned'&&<LearnedCard/>}
     {page==='feedback'&&<FeedbackCard bike={bike} bare/>}
     {page==='legal'&&<TileGrid><Tile icon="export" title="Export my data" detail="A copy of your Garage, chats and logs" onPress={()=>{if(!busy)void task(exportData);}}/>{([['Privacy policy',mxPage(process.env.EXPO_PUBLIC_PRIVACY_URL,'privacy'),'verified'],['Terms of service',mxPage(process.env.EXPO_PUBLIC_TERMS_URL,'terms'),'document'],['Contact support',mxPage(process.env.EXPO_PUBLIC_SUPPORT_URL,'support'),'mail']] as [string,string|undefined,IconName][]).map(([label,url,icon])=><Tile key={label} icon={icon} title={label} detail={label==='Contact support'?'Questions, bugs, billing':'Opens in your browser'} onPress={()=>url?void Linking.openURL(url).catch(e=>setNotice(errorText(e))):setNotice(`${label} is not configured in this build.`)}/>)}</TileGrid>}
     {page==='signin'&&<SignInCard email={session.user.email??''}/>}
@@ -918,7 +921,7 @@ function TalkSheet({visible,onClose,bike,ownerId,host,onSaved,job}:{visible:bool
   </View>
  </PageSheet>;
 }
-type AccPage=''|'plan'|'invite'|'prefs'|'notify'|'safety'|'feedback'|'legal'|'signin'|'delete';
+type AccPage=''|'plan'|'invite'|'prefs'|'learned'|'notify'|'safety'|'feedback'|'legal'|'signin'|'delete';
 /** One short group of Account rows on a raised panel, with a quiet label over it. */
 function AccountGroup({title,children}:{title?:string;children:React.ReactNode}){
  const rows=React.Children.toArray(children).filter(Boolean);

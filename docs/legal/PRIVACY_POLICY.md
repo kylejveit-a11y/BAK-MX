@@ -43,6 +43,11 @@ If you create a rider profile, a bike you add shows on it by default: its make, 
 settings, notes, engine hours and rider weight are never shown, and bike photos appear only if you pick them. You can turn
 this off for any bike in the Garage under "Show this bike on my profile".
 
+**What BAK learns about you.** Short notes on what you like, what you don't and how you ride, taken from what you tell
+Ask BAK or typed in by you, so advice fits you. You can see, add to and remove them in Account under "What BAK has
+learned about you". We do not keep notes on health, age, family or where you live. They are private to you and are
+deleted with your account.
+
 **Feedback** you send us.
 
 **Purchases.** Plan, subscription status, product, store and renewal dates; credit packs bought, free question sets started,

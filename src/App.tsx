@@ -1,4 +1,5 @@
 import {FinishSetup} from './FinishSetup';
+import {Learned} from './Learned';
 import {SharingNotice} from './SharingNotice';
 import {factLabel} from '../shared/fact-system';
 import {authErrorText} from '../shared/auth-errors';
@@ -46,7 +47,7 @@ import {aiConsentKey,AI_CONSENT_PREVIOUS,aiConsentUpdatedTitle,aiConsentUpdatedI
 import type {SetupLog} from '../shared/rider-types';
 import {apiStream} from './client';
 import {useMemo,lazy,Suspense,useEffect,useLayoutEffect,useRef,useState,type FormEvent,type ReactNode} from 'react';
-import {ArrowUp,Trash2,Activity,ArrowRight,ArrowUpRight,Warehouse as BikeIcon,BookOpen,Check,ChevronDown,Clock3,Clock,Cog,Gauge,House,LogOut,MessageSquare,Plus,Send,Settings2,ShieldCheck,Wrench,X,Users,CalendarDays,MessageCircle,GraduationCap,Flag,Zap,SlidersHorizontal,Bell,CircleHelp,MapPin} from 'lucide-react';
+import {ArrowUp,Trash2,Activity,ArrowRight,ArrowUpRight,Warehouse as BikeIcon,BookOpen,Check,ChevronDown,Clock3,Clock,Cog,Gauge,House,LogOut,MessageSquare,Plus,Send,Settings2,UserCheck,ShieldCheck,Wrench,X,Users,CalendarDays,MessageCircle,GraduationCap,Flag,Zap,SlidersHorizontal,Bell,CircleHelp,MapPin} from 'lucide-react';
 import {WhereToRide} from './WhereToRide';
 import {WHERE_COPY} from '../shared/where-to-ride';
 const WHERE_INTRO=WHERE_COPY.intro;
@@ -210,6 +211,7 @@ export function App(){
   <details className="section" open><summary><ShieldCheck size={18}/><span><b>Plan and account</b><small>{session?'Membership, sign out, your data':'Sign in or create your account'}</small></span></summary><div className="section-body"><Account key={session?.user.id||'signed-out'} session={session} onSignIn={()=>setAuth(true)} onSignedOut={()=>{setBikes([]);go('Overview')}}/></div></details>
   {session&&<details className="section"><summary><Bell size={18}/><span><b>Notifications</b><small>Messages, comments, event reminders, service due</small></span></summary><div className="section-body"><NotificationSettingsPanel/></div></details>}
   {session&&<details className="section"><summary><Users size={18}/><span><b>Invite a friend</b><small>Free questions and free months for bringing riders in</small></span></summary><div className="section-body"><InvitePanel/></div></details>}
+  {session&&<details className="section"><summary><UserCheck size={18}/><span><b>What BAK has learned about you</b><small>See, add or remove the notes BAK keeps on how you ride</small></span></summary><div className="section-body"><Learned/></div></details>}
   {session&&<details className="section"><summary><Settings2 size={18}/><span><b>Preferences</b><small>Units, answer length and tone, race number</small></span></summary><div className="section-body"><Preferences/></div></details>}
   <details className="section"><summary><Gauge size={18}/><span><b>App colour</b><small>{colorMode==='bike'?'Follows your bike':'BAK blue everywhere'}</small></span></summary><div className="section-body"><AppColor bike={bike} mode={colorMode} onChange={m=>{setColorMode(m);try{localStorage.setItem('bak.app-color',m);}catch{}}}/></div></details>
   <details className="section"><summary><MessageSquare size={18}/><span><b>Feedback</b><small>Tell us what worked and what didn’t</small></span></summary><div className="section-body"><Feedback signedIn={!!session} bike={bike}/></div></details>
