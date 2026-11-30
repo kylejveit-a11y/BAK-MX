@@ -21,6 +21,11 @@ Copied in SQL from the standard model's rows of the same manual, same evidence a
 One entry per manual section listing the figures printed for the sibling, tier OEM. Yamaha entries keep the model code
 after each value because the manual prints both bikes' values on one line.
 
+## Parts shop (added later the same day)
+A sibling gets a part only when the product's own name says it fits ("YZ85 / Big Wheel", "CRF150R / Expert"); stores
+file these bikes under the standard model, and family fitment rules are never applied to a sibling. Result: YZ85LW
+2022-2026 13 parts each (2027: none listed yet), CRF150RB 2020 85 parts, 50 SX Mini none (no product names it).
+
 ## Not done
 - Parts shop lists: the sibling has different wheels, tyres, chain, sprockets and (for the Mini) fork, shock and carburettor,
   so the standard bike's parts list was not reused.

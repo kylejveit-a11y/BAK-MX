@@ -82,6 +82,8 @@ for u in updates:
         else: p[k]=v
     p['_updated']=u['_file']+(': '+u['note'] if u.get('note') else '')
 # per-bike index
+SIB_MODELS={'YZ85LW','CRF150RB','50 SX Mini'}   # never matched by a family rule: only by a product that names them
+SIBLINGS={('Yamaha','YZ85'):('YZ85LW',r'YZ85 ?LW|big wheel|large wheel'),('Honda','CRF150R'):('CRF150RB',r'CRF150RB|CRF150R ?B\b|expert|big wheel'),('KTM','50 SX'):('50 SX Mini',r'50 ?SX ?mini|SX ?50 ?mini')}
 bike=collections.defaultdict(set); unmapped=[]
 for p in products:
     hit=False
@@ -90,7 +92,11 @@ for p in products:
           if mk not in makes: continue
           for mk2,model in norm_fit(mk,str(fit.get('model',''))):
             for y in fit.get('years') or []:
-                if (mk2,model,y) in roster: bike[(mk2,model,y)].add(p['id']); hit=True
+                if (mk2,model,y) in roster and model not in SIB_MODELS: bike[(mk2,model,y)].add(p['id']); hit=True
+                # A sibling model sold beside the standard bike (large-wheel or Mini): stores file it under the standard
+                # model, so it gets a part only when the product's own name says it fits the sibling too.
+                sib=SIBLINGS.get((mk2,model))
+                if sib and re.search(sib[1],str(p.get('product') or ''),re.I) and (mk2,sib[0],y) in roster: bike[(mk2,sib[0],y)].add(p['id'])
     if not hit: unmapped.append(p['id'])
 # feedback to products
 GENERIC={'the','and','for','with','kit','set','system','full','ktm','husqvarna','gasgas','yamaha','honda','kawasaki','suzuki','triumph','factory','edition',
