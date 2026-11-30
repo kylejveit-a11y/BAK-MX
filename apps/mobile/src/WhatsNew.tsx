@@ -1,5 +1,5 @@
 // One-time "new in this version" card on Home. It closes with one tap and retires itself after a few app opens,
-// so it is never a nag. 1.0.14: ride recording, Suggest a place, log exports and the new makes.
+// so it is never a nag. 1.0.15: the parts shop.
 import React,{useEffect,useState} from 'react';
 import {Platform,Text,View} from 'react-native';
 import {Pressable} from './Touch';
@@ -8,17 +8,17 @@ import {Disclosure} from './RichText';
 import {MetalMark,Button,Card,colors} from './ui';
 import {useProgress} from './localProgress';
 
-const KEY='whats-new-2026-11-rides-and-places',MAX_OPENS=4;
+const KEY='whats-new-2026-12-parts-shop',MAX_OPENS=4;
 /** First-login setup retires this card: everything is new to a rider who joined today. */
 export const WHATS_NEW_KEY=KEY;
-const TITLE='Record your rides';
+const TITLE='Parts, rebuilt';
 let countedThisLaunch=false;
 
 const items:[IconName,string,string][]=[
- ['clock','Record a ride','Tap Start recording at the track or on the trail. Your laps count themselves and each ride is saved with its route and lap times.'],
- ['location','Suggest a place','Know a track or riding area that’s missing from Where to Ride? Send it in. We check each one before it’s listed.'],
- ['export','Keep your logs','Export your service log and setup log as spreadsheet files you can save or share.'],
- ['moto','More bikes','Beta RX, Ducati Desmo450 MX and Cobra CX50 and CX65 are in the Garage, with more Suzuki, Kawasaki and KTM years.'],
+ ['search','Shop by area of the bike','Parts › Find now starts with the bike: brakes, exhaust, gearing and the rest, each with what’s inside and how many parts fit your bike.'],
+ ['check','Real names and prices','Every part shows its brand, its real name and what each store was charging when we last checked. One tap opens the store’s page.'],
+ ['moto','In plain words','Pick a kind of part and BAK explains what it is and how the versions differ: sintered or organic pads, steel or aluminium sprockets.'],
+ ['clock','Sort and filter','Cheapest first, one brand only, front or rear. Factory parts sit in their own section underneath.'],
 ];
 
 export function WhatsNewCard({account,show=Platform.OS!=='web'}:{account:string;show?:boolean}){
