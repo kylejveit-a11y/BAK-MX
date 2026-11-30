@@ -309,6 +309,24 @@ export async function handleRiderSurfaces(req:Request,url:URL,path:string,method
  }
 
 
+ // ---- One-time notice for bikes added before new bikes became public by default. They stay private until the rider
+ // answers; "public" shows those bikes and their parts lists on the profile, "private" leaves them alone. Asked once.
+ if(path==='/api/sharing-notice'){
+  const CUTOFF='2026-11-30T12:00:00Z';
+  const decided=checked(await db.from('bike_sharing_notice').select('choice').eq('user_id',owner).maybeSingle()) as Row|null;
+  const hidden=decided?[]:(checked(await db.from('bikes').select('id,manufacturer,model,model_year,nickname').eq('user_id',owner).eq('show_on_profile',false).lt('created_at',CUTOFF).order('created_at',{ascending:false}))??[]) as Row[];
+  if(method==='GET')return json({show:hidden.length>0,bikes:hidden.map(b=>bikeLabel(b))});
+  if(method==='POST'){
+   const {choice}=z.object({choice:z.enum(['public','private'])}).strict().parse(await readJson(req));
+   if(decided)return json({choice:decided.choice,changed:0});
+   const saved=await db.from('bike_sharing_notice').insert({user_id:owner,choice});
+   if(saved.error)saveFailed(saved.error,'');
+   let changed=0;
+   if(choice==='public'&&hidden.length){const rows=checked(await db.from('bikes').update({show_on_profile:true,build_sheet_public:true}).eq('user_id',owner).in('id',hidden.map(b=>b.id)).select('id'))??[];changed=rows.length;}
+   return json({choice,changed});
+  }
+ }
+
  // ---- Finish setting up: what this rider has filled in, for the Home card (shared/setup-progress.ts)
  if(path==='/api/setup-progress'&&method==='GET'){
   const bikeId=id('bike_id');

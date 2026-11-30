@@ -1,4 +1,5 @@
 import {FinishSetup} from './FinishSetup';
+import {SharingNotice} from './SharingNotice';
 import {factLabel} from '../shared/fact-system';
 import {authErrorText} from '../shared/auth-errors';
 import {cleanVin,checkVin} from '../shared/vin';
@@ -163,6 +164,7 @@ export function App(){
  {raceDay.upcoming&&bike&&session&&<div className="hb-stack" style={{marginTop:14}}><RaceCountdown account={account} bike={bike} race={raceDay.race} onEnd={raceDay.end} onOpenChat={openThread}/></div>}
  {raceDay.error&&<div className="error" role="alert">{raceDay.error}</div>}
  {!session&&<SupportPicker onSeeAll={()=>go('Bikes')}/>}
+ {session&&bike&&<SharingNotice key={'sharing-'+session.user.id} onChanged={()=>{}}/>}
  {session&&bike&&<FinishSetup key={'finish-'+bike.id} account={account} bikeId={bike.id} onGo={id=>go(id==='profile'||id==='avatar'?'Account':id==='post'?'Community':'Garage')}/>}
  <div className="hb-stack" style={{marginTop:14}}>{home.layout.filter(b=>b.on).map(b=>{const id:HomeBlock=b.id;
   if(id==='bike')return bike?<section key={id} className="panel home-bike hb-block"><div className="panel-title"><div><span className="eyebrow">Your bike</span><h2>{bike.model_year} {bike.manufacturer} {bike.model}</h2><p className="subtle">{bike.engine_hours!=null?`${bike.engine_hours} hours`:'Hours not set'}</p></div><button className="text-button" onClick={()=>go('Garage')}>Garage <ArrowRight size={14}/></button></div>{session&&<BikeCover key={bike.id} bikeId={bike.id}/>}<BikeReadiness bike={bike} onEdit={()=>{setEditMode('settings');setEditing(bike)}}/>{session&&!firstNeeded&&<button type="button" className="hb-link muted" onClick={()=>setFirstOpen(true)}>New starting point <ArrowRight size={14}/></button>}</section>

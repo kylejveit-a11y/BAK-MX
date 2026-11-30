@@ -13,3 +13,7 @@
 .fs-text b{font-weight:700}
 .fs-text span{color:#8f97a4;font-size:.86rem;line-height:1.35}
 .fs-list svg{flex:none;color:var(--accent,#2f7df6)}
+.fs-title{margin:4px 0 0;font-size:1.15rem}
+.fs-card p{margin:0;line-height:1.5}
+.fs-bikes{margin:0;padding:0;list-style:none;font-weight:700;display:flex;flex-direction:column;gap:4px}
+.fs-actions{display:flex;gap:10px;flex-wrap:wrap}

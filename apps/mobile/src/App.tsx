@@ -82,6 +82,7 @@ import {RacePrepSheet,RacePrepBlock} from './RacePrep';
 import {FirstSetupSheet,needsFirstSetup} from './FirstSetup';
 import {FirstLoginSetup} from './Welcome';
 import {FinishSetupCard} from './FinishSetup';
+import {SharingNoticeCard} from './SharingNotice';
 import {shouldShowWelcome,homeLayoutFromAnswers} from '../../../shared/welcome-flow';
 import {saveHomeLayout,readHomeLayout} from './HomeBlocks';
 import {PracticeDayHome} from './PracticeDay';
@@ -326,6 +327,7 @@ function Home({navigation}:BottomTabScreenProps<Tabs,'Home'>){const{bike,bikes,s
  {/* Update news is for riders who already use the app; a brand-new rider sees Add your bike first. */}
  {bike&&<WhatsNewCard account={session.user.id}/>}
  {bike&&!first&&<TourOffer account={session.user.id}/>}
+ {bike&&<SharingNoticeCard onChanged={()=>{void reload().catch(()=>{});}}/>}
  {/* What is still missing from the rider's profile and bike, one tap from the place that fills it in. */}
  {bike&&<FinishSetupCard account={session.user.id} bike={bike} onGo={id=>{if(id==='profile'||id==='avatar')navigation.navigate('Account');else if(id==='post')navigation.navigate('Community');else if(id==='rider')navigation.navigate('Garage',{open:'rider',token:randomUUID()});else navigation.navigate('Garage',{open:'photos',token:randomUUID()});}}/>}
  {upcoming&&bike&&<RaceCountdown account={session.user.id} bike={bike} race={race} onPrep={()=>setPrepOpen(true)} onEnd={end} onOpenChat={openChat}/>}
