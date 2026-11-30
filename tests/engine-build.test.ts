@@ -29,3 +29,10 @@ test('engine build reference: a passage measured on the same model as the bike c
  assert.ok(!/YZ250 pipes/.test(other[0]??''),other.join(' | '));
  assert.ok(titles(engineBuildReference('Which head insert and what compression?',[],{engine:'2-stroke',model:'85 SX 19/16'})).some(t=>/85 SX/.test(t)));
 });
+import {partOptionsFor} from '../server/part-options.ts';
+test('part options: a "does it fit" question is a parts question (found in the 100-question check)',async()=>{
+ const bike={id:'b',manufacturer:'Yamaha',model:'YZ85LW',model_year:2024,variant:'standard',region:'US',configuration:{}} as never;
+ const r=await partOptionsFor(bike,'Does the Acerbis plastic kit fit the big wheel model?').catch(()=>null);
+ // the catalog file is read from disk or the site; when it is reachable the Acerbis kit named for this model is offered
+ if(r)assert.ok(r.options.some(o=>/Acerbis/.test(o.brand)&&/Plastic Kit/i.test(o.part)),JSON.stringify(r.options.slice(0,3)));
+});

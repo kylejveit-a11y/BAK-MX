@@ -5,7 +5,7 @@ import {decodeFamily,familyOf,type CatalogPart,type FamilyFile} from '../shared/
 import {typeOf} from '../shared/part-types.ts';
 import type {Bike} from '../shared/types.ts';
 
-const SHOPPING=/\b(vs\.?|versus|compare|comparison|better|best|which (one|is|should|brand)|torn|deciding|decide|choose|pick|should i (get|buy|go with|run)|recommend|worth|upgrade|looking (at|for)|thinking (about|of)|want (a|an|some|new|to (get|buy|try))|new [a-z]+ (for|on)|difference between|or the)\b/i;
+const SHOPPING=/\b(vs\.?|versus|compare|comparison|better|best|which (one|is|should|brand)|torn|deciding|decide|choose|pick|should i (get|buy|go with|run)|recommend|worth|upgrade|looking (at|for)|thinking (about|of)|want (a|an|some|new|to (get|buy|try))|new [a-z]+ (for|on)|difference between|or the|(does|do|will|would|is|are) [^?.]{0,60}\b(fits?|compatible|work on)|fits? (my|the|this|a )|listed for)\b/i;
 const STOP=new Set(['the','and','for','with','kit','set','new','my','bike','want','get','between','which','better','best','should','would','one','tell','about','what','your','that','this','them','compare','are','can','you','looking','thinking','torn','me','is','or','vs','versus','buy','good','which','more','than','from','have','has','part','parts','fits','fit']);
 const words=(s:string)=>s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').match(/[a-z0-9]{3,}/g)?.filter(w=>!STOP.has(w))??[];
 const norm=(s:string)=>s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');
