@@ -1,0 +1,110 @@
+{
+ "slice": "Husqvarna TC 125 / TC 250 2014-2015 and TX 125 2018 ignition basics (wiring pass 2026-11)",
+ "platform": {
+  "make": "Husqvarna",
+  "models": [
+   "TC 125",
+   "TC 250",
+   "TX 125"
+  ],
+  "years": [
+   2014,
+   2015,
+   2018
+  ]
+ },
+ "records": [
+  {
+   "id": "w-hq1-001",
+   "domain": "ecu_electronics",
+   "topic": "Ignition and spark plug",
+   "applies_to": {
+    "models": [
+     "TC 125"
+    ],
+    "years": [
+     2014,
+     2015
+    ],
+    "make": "Husqvarna"
+   },
+   "statement": "2014-2015 Husqvarna TC 125. Spark plug: NGK BR9 ECMVX. Electrode gap 0.60 mm (0.0236 in). Spark plug torque 25 Nm (18.4 lbf ft), thread M14x1.25. Ignition: contactless, fully electronic, with digital ignition adjustment.",
+   "values": {
+    "spark_plug": "NGK BR9 ECMVX",
+    "plug_gap": "0.60 mm"
+   },
+   "tier": "OEM",
+   "source": {
+    "type": "manufacturer",
+    "name": "Husqvarna owner's manuals 2014, 2015 (TC 125 / TC 250) and 2018 (TX 125)",
+    "url": "https://www.husqvarna-motorcycles.com/en-us/service/user-manuals.html",
+    "date": "2018"
+   },
+   "confidence": "high",
+   "notes": "From Husqvarna's owner's manual for this model year (EU-market edition). Confirm against the manual for your exact bike."
+  },
+  {
+   "id": "w-hq1-002",
+   "domain": "ecu_electronics",
+   "topic": "Ignition and spark plug",
+   "applies_to": {
+    "models": [
+     "TC 250"
+    ],
+    "years": [
+     2014,
+     2015
+    ],
+    "make": "Husqvarna"
+   },
+   "statement": "2014-2015 Husqvarna TC 250. Spark plug: NGK BR 8 ECM. Electrode gap 0.60 mm (0.0236 in). Spark plug torque 25 Nm (18.4 lbf ft), thread M14x1.25. Ignition: contactless, fully electronic, with digital ignition adjustment.",
+   "values": {
+    "spark_plug": "NGK BR 8 ECM",
+    "plug_gap": "0.60 mm"
+   },
+   "tier": "OEM",
+   "source": {
+    "type": "manufacturer",
+    "name": "Husqvarna owner's manuals 2014, 2015 (TC 125 / TC 250) and 2018 (TX 125)",
+    "url": "https://www.husqvarna-motorcycles.com/en-us/service/user-manuals.html",
+    "date": "2018"
+   },
+   "confidence": "high",
+   "notes": "From Husqvarna's owner's manual for this model year (EU-market edition). Confirm against the manual for your exact bike."
+  },
+  {
+   "id": "w-hq1-003",
+   "domain": "ecu_electronics",
+   "topic": "Ignition, spark plug and alternator",
+   "applies_to": {
+    "models": [
+     "TX 125"
+    ],
+    "years": [
+     2018
+    ],
+    "make": "Husqvarna"
+   },
+   "statement": "2018 Husqvarna TX 125. Spark plug: NGK BR9 ECMVX. Electrode gap 0.60 mm (0.0236 in). Spark plug torque 25 Nm (18.4 lbf ft), thread M14x1.25. Alternator: 12 V, 75 W. Ignition: contactless, fully electronic, with digital ignition adjustment.",
+   "values": {
+    "spark_plug": "NGK BR9 ECMVX",
+    "plug_gap": "0.60 mm",
+    "alternator": "12 V, 75 W"
+   },
+   "tier": "OEM",
+   "source": {
+    "type": "manufacturer",
+    "name": "Husqvarna owner's manuals 2014, 2015 (TC 125 / TC 250) and 2018 (TX 125)",
+    "url": "https://www.husqvarna-motorcycles.com/en-us/service/user-manuals.html",
+    "date": "2018"
+   },
+   "confidence": "high",
+   "notes": "From Husqvarna's owner's manual for this model year (EU-market edition). Confirm against the manual for your exact bike."
+  }
+ ],
+ "conflicts": [],
+ "not_found": [],
+ "sources": [
+  "https://www.husqvarna-motorcycles.com/en-us/service/user-manuals.html"
+ ]
+}
