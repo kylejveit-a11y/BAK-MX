@@ -5,7 +5,9 @@
 import {ENGINE_BUILD_PAGES,type EnginePage} from './engine-build-pages.ts';
 
 /** Riders get the reference only once it has been measured against today's answers (docs/plans/SPECIALISTS.md rule). */
-export const ENGINE_BUILD_LIVE=false;
+// Measured 2026-11-30 on ten engine build questions, with and without (docs/plans/RIDER_LEARNING_AND_BUILD_ADVICE.md):
+// one clearly better, nine level, none worse, nothing invented, no slower. On since then.
+export const ENGINE_BUILD_LIVE=true;
 /** Questions about building, modifying or tuning an engine for power or feel, or the rider-feel complaints the reference opens with. */
 const TOPIC=/\b(port(s|ed|ing)?|time.?area|blowdown|transfer|exhaust port|pipe|expansion chamber|header|silencer|muffler|big.?bore|bore|stroker?|displacement|compression|squish|head (mod|work|insert)|dome|insert|cam(s|shaft)?|valve spring|valve train|titanium|cam chain|tensioner|flywheel|inertia|crank|balance|lighten|clutch|rekluse|slipper|auto.?clutch|gearing|sprocket|dyno|horsepower|\bhp\b|torque|power ?band|powerband|over.?rev|bottom.?end|mid.?range|top.?end|hit|signs? off|falls? off the pipe|won'?t pull|flat|bog|hop.?up|build|mod(s|ded|ified|ification)?|more power|faster|race (gas|fuel)|octane|ignition|timing|map(ping)?|ecu|jet(s|ting)?|needle|reed|power ?valve|piston|ring|plating|nikasil|hone|leak.?down|detonat|ping|knock|seiz|overheat|oil (pump|pressure|jet)|blueprint)/i;
 const STOP=new Set('the and for with that this what which when where does have from your about into than then them they their there will would could should just like want need make made more most some very much many been being were also only over under after before while still even'.split(' '));
