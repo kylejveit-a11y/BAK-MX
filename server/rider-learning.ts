@@ -1,6 +1,7 @@
 // What BAK has learned about a rider: read for each answer, written after it (server/app.ts) and from Account
 // (server/rider-surfaces.ts). The rules for what is kept are in shared/rider-learning.ts.
 import type {SupabaseClient} from '@supabase/supabase-js';
+import {markAsked,partsToAskAbout} from '../shared/part-follow-up.ts';
 import {insightsForPrompt,noteKey,MAX_IN_PROMPT,MAX_KEPT,type RiderInsight,type RiderNote} from '../shared/rider-learning.ts';
 
 const FIELDS='id,kind,area,note,source,times,updated_at';
@@ -39,4 +40,22 @@ export async function pendingFollowUp(db:SupabaseClient,owner:string,bikeId:stri
   if(!changes.length)return null;
   return {advised:changes,days_ago:Math.max(1,Math.round(age/86400e3))};
  }catch{return null;}
+}
+
+/** Everything BAK should ask this rider about once at the start of a conversation: the setup change it last gave and
+ *  any part fitted a week or more ago. Parts handed over are marked asked straight away, so they are never raised twice. */
+export async function followUpFor(admin:SupabaseClient,owner:string,bike:{id:string;configuration?:Record<string,unknown>|null}|null|undefined,now=Date.now()){
+ if(!bike)return null;
+ const advised=await pendingFollowUp(admin,owner,bike.id,now);
+ let parts:ReturnType<typeof partsToAskAbout>=[];
+ try{
+  parts=partsToAskAbout(bike.configuration,now);
+  if(parts.length){
+   const {data}=await admin.from('bikes').select('configuration').eq('id',bike.id).eq('user_id',owner).maybeSingle();
+   const cfg=((data as {configuration?:Record<string,unknown>}|null)?.configuration??{}) as Record<string,unknown>;
+   await admin.from('bikes').update({configuration:{...cfg,parts_asked:markAsked(cfg,parts.map(p=>p.key),new Date(now).toISOString().slice(0,10))}}).eq('id',bike.id).eq('user_id',owner);
+  }
+ }catch{parts=[];}
+ if(!advised&&!parts.length)return null;
+ return {...(advised??{}),...(parts.length?{parts_fitted:parts.map(p=>({part:p.part,days_ago:p.days_ago}))}:{})};
 }

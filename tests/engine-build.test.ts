@@ -22,3 +22,10 @@ test('engine build reference: never more than three passages, and nothing person
  const two=titles(engineBuildReference('more top end power, what should I change in the engine?',[],{engine:'2-stroke'}));
  assert.ok(!two.some(t=>/Camshafts/.test(t)),two.join(' | '));
 });
+test('engine build reference: a passage measured on the same model as the bike comes first, and YZ250 is not YZ250F',()=>{
+ const mine=titles(engineBuildReference('Which pipe should I buy for more power?',[],{engine:'2-stroke',model:'YZ250'}));
+ assert.match(mine[0],/YZ250 pipes/);
+ const other=titles(engineBuildReference('Which pipe should I buy for more power?',[],{engine:'4-stroke',model:'YZ250F'}));
+ assert.ok(!/YZ250 pipes/.test(other[0]??''),other.join(' | '));
+ assert.ok(titles(engineBuildReference('Which head insert and what compression?',[],{engine:'2-stroke',model:'85 SX 19/16'})).some(t=>/85 SX/.test(t)));
+});

@@ -66,3 +66,8 @@ can get.
 - Step 3 started as reasoning rules (PART DECISIONS in the prompt): problem first, is the part the right fix, which
   option suits this rider, what it needs with it, one pick with the reason, shown beside what they asked for.
 - Lubrication guide and catalog staged in `docs/research/lubrication/` (not wired in).
+- Part follow-up built (`shared/part-follow-up.ts`): the server dates each part when it first appears on a build sheet
+  and BAK asks once, about a week on, how it is working out. Parts already on a sheet before this have no date and are
+  not asked about.
+- Engine passages measured on the rider's own model (a pipe test on a YZ250, the 85 SX head inserts, clutch fitment by
+  bike) now rank first for that rider, instead of being loaded as separate rows: nothing re-typed, same figures.
