@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cleanNotes,noteKey,insightsForPrompt} from '../shared/rider-learning.ts';
+import {cleanNotes,noteKey,insightsForPrompt,resultNote,areaOf} from '../shared/rider-learning.ts';
 test('rider learning: keeps well-formed notes about riding and the bike, drops repeats and bad shapes',()=>{
  const kept=cleanNotes([
   {kind:'likes',area:'suspension',note:'Prefers a softer initial fork feel over bottoming resistance'},
@@ -23,4 +23,12 @@ test('rider learning: the same idea in different words is one note; the prompt g
  const many=Array.from({length:40},(_,i)=>({kind:'habit' as const,area:'riding' as const,note:'note '+i,times:i===0?3:1,source:i===1?'rider' as const:'ask_bak' as const}));
  const p=insightsForPrompt(many);
  assert.equal(p.length,24);assert.equal(p[0].came_up,3);assert.equal(p[1].written_by_rider,true);assert.equal('came_up' in p[2],false);
+});
+test('rider learning: a result the rider recorded becomes a like or a dislike; no change teaches nothing',()=>{
+ assert.deepEqual(resultNote('better','Fork compression 2 clicks softer'),{kind:'likes',area:'suspension',note:'Rated better: Fork compression 2 clicks softer'});
+ assert.deepEqual(resultNote('worse','One tooth up on the rear sprocket'),{kind:'dislikes',area:'engine',note:'Rated worse: One tooth up on the rear sprocket'});
+ assert.equal(resultNote('no_change','Bar position forward'),null);assert.equal(resultNote('not_tested','Softer fork'),null);assert.equal(resultNote('better','  '),null);
+ assert.equal(resultNote('better','Look further ahead into the corner','riding')?.area,'riding');
+ assert.equal(areaOf('moved the pegs back'),'controls');assert.equal(areaOf('something else'),'other');
+ assert.ok(resultNote('better','x'.repeat(400))!.note.length<=200);
 });

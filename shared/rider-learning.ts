@@ -33,3 +33,14 @@ export function cleanNotes(raw:unknown,max=3):RiderNote[]{
 export function insightsForPrompt(list:Pick<RiderInsight,'kind'|'area'|'note'|'times'|'source'>[]){
  return list.slice(0,MAX_IN_PROMPT).map(i=>({kind:i.kind,area:i.area,note:i.note,...(i.times>1?{came_up:i.times}:{}),...(i.source==='rider'?{written_by_rider:true}:{})}));
 }
+
+const AREA_WORDS:[InsightArea,RegExp][]=[['suspension',/fork|shock|sag|click|spring|rebound|compression|preload|valv|damp/i],['engine',/jet|needle|pipe|exhaust|map|ignition|timing|port|piston|cam|reed|carb|fuel|gearing|sprocket|flywheel|clutch/i],['handling',/bar|clamp|offset|tire|tyre|pressure|height|linkage|wheelbase|steering/i],['controls',/lever|grip|peg|seat|throttle|brake/i]];
+export const areaOf=(text:string):InsightArea=>AREA_WORDS.find(([,re])=>re.test(text))?.[0]??'other';
+/** A result the rider recorded themself (setup log, "Tried it?" under coaching) as a note: what they tried and whether it
+ *  was better or worse. "No change" and "not tested" teach nothing about what they like, so they make no note. */
+export function resultNote(result:string,what:string,area?:InsightArea):RiderNote|null{
+ const text=what.replace(/\s+/g,' ').trim();
+ if(text.length<4||(result!=='better'&&result!=='worse'))return null;
+ const lead=result==='better'?'Rated better: ':'Rated worse: ';
+ return {kind:result==='better'?'likes':'dislikes',area:area??areaOf(text),note:(lead+text).slice(0,MAX_NOTE)};
+}

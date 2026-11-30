@@ -5,7 +5,7 @@ import {photoLinks,pick,photoIds,requireOwnPhotos} from './rider-photos.ts';
 import {videoLinks,requireOwnVideo} from './rider-videos.ts';
 import {editedPhotos} from './photo-edits.ts';
 import {z} from 'zod';
-import {cleanNotes,INSIGHT_AREAS,INSIGHT_KINDS,MAX_KEPT,MAX_NOTE} from '../shared/rider-learning.ts';
+import {cleanNotes,resultNote,INSIGHT_AREAS,INSIGHT_KINDS,MAX_KEPT,MAX_NOTE} from '../shared/rider-learning.ts';
 import {saveRiderNotes} from './rider-learning.ts';
 import {adminDb,checked} from './database.ts';
 import {readInstalled,systemLabel,partLabel} from '../shared/installed-parts.ts';
@@ -87,6 +87,11 @@ async function publicGarage(db:Db,rider:string,viewer:string){
  return bikes.map(b=>({id:b.id,label:bikeLabel(b),manufacturer:b.manufacturer,model:b.model,model_year:b.model_year,nickname:b.nickname??'',photos:pick(links,b.public_photo_ids??[]),sheet:rider===viewer?'mine':b.build_sheet_public?'public':'private'}));
 }
 
+/** A setup change the rider rated better or worse is something BAK should remember about what they like. Best effort. */
+async function learnFromResult(owner:string,result:string,what:string|null|undefined,bikeId:string){
+ const note=resultNote(result,what??'');if(!note)return;
+ const kept=cleanNotes([note],1);if(kept.length)await saveRiderNotes(adminDb(),owner,kept,'rider',{bike_id:bikeId}).then(()=>{},()=>{});
+}
 export async function handleRiderSurfaces(req:Request,url:URL,path:string,method:string,db:Db,owner:string):Promise<Response|null>{
  const q=(name:string)=>url.searchParams.get(name);
  const id=(name:string)=>uuid.parse(q(name));
@@ -422,11 +427,12 @@ export async function handleRiderSurfaces(req:Request,url:URL,path:string,method
     if(result.error)saveFailed(result.error,'');
     // At a listed track, logged now: keep the weather there with it (best effort, a few seconds at most).
     if(data.track)await stampWeather('setup_logs',(result.data as Row).id,await findTrack(db,{name:data.track}),data.recorded_at);
+    await learnFromResult(owner,data.result,data.change_made,data.bike_id);
     return json(result.data,201);
    }
    const {bike_id,...change}=data;
    const row=checked(await db.from('setup_logs').update(change).eq('id',id('id')).eq('user_id',owner).eq('bike_id',bike_id).select().maybeSingle());
-   if(!row)throw new HttpError(404,'Setup entry not found');return json(row);
+   if(!row)throw new HttpError(404,'Setup entry not found');await learnFromResult(owner,data.result,data.change_made,bike_id);return json(row);
   }
   if(method==='DELETE'){
    const rows=checked(await db.from('setup_logs').delete().eq('id',id('id')).eq('user_id',owner).select('id'));

@@ -2,6 +2,8 @@
 // coaching session. They are read back from the finished requests, per bike, for three things: the Coaching tab in Garage,
 // the short history BAK sees with a new clip ("did the last fix stick?"), and before/after: the frames of an earlier clip
 // sent alongside a new one. Reads only; any failure returns nothing so a question is never blocked.
+import {cleanNotes,resultNote} from '../shared/rider-learning.ts';
+import {saveRiderNotes} from './rider-learning.ts';
 import type {SupabaseClient} from '@supabase/supabase-js';
 import {adminDb,checked} from './database.ts';
 import {photoLinks,pick,type PhotoRef} from './rider-photos.ts';
@@ -66,6 +68,13 @@ export async function handleCoaching(req:Request,path:string,method:string,url:U
   if(!r?.media)throw new HttpError(404,'That coaching answer was not found');
   const now=new Date().toISOString();
   const saved=checked(await admin.from('coaching_results').upsert({request_id:r.request_id,user_id:owner,result:data.result,note:data.note,updated_at:now},{onConflict:'request_id'}).select('result,note,updated_at').single()) as Result;
+  // What the rider says helped or did not is kept as something BAK has learned about them (best effort).
+  try{
+   const done=(await admin.from('ai_requests').select('response').eq('request_id',r.request_id).eq('user_id',owner).maybeSingle()).data as {response?:{next_step?:{action?:string}|null;summary?:string}}|null;
+   const what=(data.note||done?.response?.next_step?.action||done?.response?.summary||'').toString();
+   const note=resultNote(data.result,'coaching: '+what,'riding'),kept=note?cleanNotes([note],1):[];
+   if(kept.length)await saveRiderNotes(admin,owner,kept,'rider',{request_id:r.request_id});
+  }catch{/* never costs the rider their saved answer */}
   return saved;
  }
  if(path!=='/api/coaching')return null;
