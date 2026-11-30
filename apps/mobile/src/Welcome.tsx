@@ -1,5 +1,5 @@
 // First-login setup: one short pass that gets a new rider's basics in, then hands over to the 30-second tour.
-// name -> bike -> about you -> how BAK answers -> color -> what goes on Home -> reminders -> look around.
+// name -> bike -> about you -> rider profile -> how BAK answers -> color -> what goes on Home -> reminders -> look around.
 // Shown once, only to an account with no bike yet. The bike step asks for a real answer (pick the bike, or say you are
 // still shopping); everything else has "Skip this", and "Skip setup" at the top leaves at any point. Nothing here is a new
 // setting: each answer is saved through the same place the Garage and Account screens use, so it can be changed there.
@@ -13,12 +13,14 @@ import {themeFor,allThemes} from '../../../shared/brand-theme';
 import {sortBikeNames} from '../../../shared/bike-identity';
 import {garageModels as models,garageModelYears} from '../../../shared/garage-models';
 import {RIDING_TYPES} from '../../../shared/garage-fields';
-import {WELCOME_STEPS,welcomeSteps,type WelcomeStep} from '../../../shared/welcome-flow';
+import {WELCOME_STEPS,welcomeSteps,suggestHandle,validHandle,type WelcomeStep} from '../../../shared/welcome-flow';
+import {COMMUNITY_RULES} from '../../../shared/rider-types';
+import {addPhotos,type Photo} from './photos';
 import type {NotificationSettings} from '../../../shared/notifications';
 import {enablePushAfterReminder} from './push';
 import {api} from './api';
 import {Pressable} from './Touch';
-import {Button,Copy,Notice,colors,PickChip,Switch} from './ui';
+import {Avatar,Button,CheckRow,Copy,Notice,colors,PickChip,Switch} from './ui';
 import {DISPLAY} from './theme';
 import {BikeWheel} from './Wheel';
 import {randomUUID} from 'expo-crypto';
@@ -42,6 +44,8 @@ export function FirstLoginSetup({visible,name,onName,colorMode,setColorMode,onBi
  const [races,setRaces]=useState<boolean|null>(null),[coaching,setCoaching]=useState<boolean|null>(null);
  const [alerts,setAlerts]=useState<NotificationSettings>({messages:false,replies:false,events:false,service_due:false}),[pushOff,setPushOff]=useState(false);
  const [busy,setBusy]=useState(false),[notice,setNotice]=useState('');
+ const [handle,setHandle]=useState(''),[handleTouched,setHandleTouched]=useState(false),[place,setPlace]=useState(''),[ridingClass,setRidingClass]=useState(''),[raceNo,setRaceNo]=useState('');
+ const [avatar,setAvatar]=useState<Photo|null>(null),[showBike,setShowBike]=useState(true),[agreed,setAgreed]=useState(false),[profiled,setProfiled]=useState(false);
  const steps=welcomeSteps({hasBike:!!bike}),at=steps.indexOf(step),go=(s:WelcomeStep)=>{setNotice('');Keyboard.dismiss();setStep(s);},next=()=>go(steps[Math.min(at+1,steps.length-1)]),back=()=>go(steps[Math.max(at-1,0)]);
  async function run(work:()=>Promise<void>){if(busy)return;setBusy(true);setNotice('');try{await work();}catch(e){setNotice(errorText(e));}finally{setBusy(false);}}
  const saveBike=()=>run(async()=>{
@@ -55,6 +59,19 @@ export function FirstLoginSetup({visible,name,onName,colorMode,setColorMode,onBi
   const saved=await api<Bike>(`/api/bikes?id=${bike.id}`,'PATCH',{manufacturer:bike.manufacturer,model:bike.model,model_year:bike.model_year,variant:bike.variant,region:bike.region,nickname:bike.nickname??'',engine_hours:bike.engine_hours??null,configuration:{...c,geared_weight_lb:weight.trim(),skill_level:level,discipline,...(dirt?{usual_dirt:dirt}:{})}});
   setBike(saved);await onBike(saved);next();
  });
+ // The handle starts from the name they gave on the first screen, until they type their own.
+ const shownHandle=handleTouched?handle:suggestHandle(draftName),profileReady=validHandle(shownHandle)&&agreed;
+ const pickAvatar=()=>run(async()=>{const got=await addPhotos('avatar',{square:true,title:'Profile photo'});if(got.length)setAvatar(got[0]);});
+ // Creates the rider profile (their own tap, with the rules ticked), then sets whether this bike shows on it. A new bike
+ // shows by default; the switch here and the one in the Garage turn it off.
+ const saveProfile=()=>run(async()=>{
+  if(!profileReady)return;
+  await api('/api/profile','PUT',{handle:shownHandle.trim().toLowerCase(),display_name:draftName.trim(),location:place.trim(),riding_class:ridingClass.trim(),race_number:raceNo.trim(),...(avatar?{avatar_photo_id:avatar.id}:{}),accept_rules:true});
+  setProfiled(true);
+  if(bike)await api('/api/garage-sharing','PUT',{bike_id:bike.id,show_on_profile:showBike,build_sheet_public:showBike,photo_ids:[]});
+  next();
+ });
+ const field=(value:string,set:(v:string)=>void,placeholder:string,a11y:string,extra:Record<string,unknown>={})=><TextInput value={value} onChangeText={set} placeholder={placeholder} placeholderTextColor="#7d8593" autoCorrect={false} returnKeyType="done" onSubmitEditing={()=>Keyboard.dismiss()} accessibilityLabel={a11y} style={{color:colors.text,fontSize:17,fontWeight:'600',borderBottomWidth:1,borderBottomColor:'#2a2f39',paddingVertical:8}} {...extra}/>;
  const savePrefs=()=>run(async()=>{await api('/api/preferences','PUT',prefs);next();});
  const zone=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||undefined;}catch{return undefined;}};
  // Reminders are off until the rider turns one on here; that tap is the moment the phone is asked for permission.
@@ -84,13 +101,26 @@ export function FirstLoginSetup({visible,name,onName,colorMode,setColorMode,onBi
    <Pressable accessibilityRole="button" accessibilityLabel={pick?`Bike: ${pick.year} ${pick.make} ${pick.model}. Tap to change`:'Choose your bike'} disabled={busy} onPress={()=>setWheel(true)} style={({pressed})=>({borderWidth:1,borderColor:pick?colors.accent:'#2a2f39',backgroundColor:'#0e1015',borderRadius:16,paddingVertical:16,paddingHorizontal:16,gap:3,opacity:pressed||busy?0.7:1})}>
     <Text style={{color:'#adb5c1',fontSize:12.5,fontWeight:'600'}}>Bike</Text><Text style={{color:pick?colors.text:colors.accent,fontSize:19,fontWeight:'800'}}>{pick?`${pick.year} ${pick.make} ${pick.model}`:'Choose your bike'}</Text></Pressable>
    <BikeWheel visible={wheel} makes={sortBikeNames(Object.keys(models))} modelsFor={m=>models[m]??[]} yearsFor={garageModelYears} initial={pick??undefined} onClose={()=>setWheel(false)} footer={{label:'My bike isn’t listed',onPress:()=>{setWheel(false);onUnlisted();}}} onDone={b=>{setWheel(false);setPick(b);}}/>
-   <Pressable accessibilityRole="button" disabled={busy} onPress={()=>{setShopping(true);onShopping();go('answers');}} style={{borderWidth:1,borderColor:'#2a2f39',borderRadius:14,paddingVertical:14,paddingHorizontal:16,backgroundColor:'#12151b'}}><Text style={{color:colors.text,fontSize:15.5,fontWeight:'700'}}>I’m still shopping for one</Text><Text style={{color:colors.muted,fontSize:13,marginTop:2}}>Fine. Add your bike from the Garage when you have it.</Text></Pressable></>,
+   <Pressable accessibilityRole="button" disabled={busy} onPress={()=>{setShopping(true);onShopping();go('profile');}} style={{borderWidth:1,borderColor:'#2a2f39',borderRadius:14,paddingVertical:14,paddingHorizontal:16,backgroundColor:'#12151b'}}><Text style={{color:colors.text,fontSize:15.5,fontWeight:'700'}}>I’m still shopping for one</Text><Text style={{color:colors.muted,fontSize:13,marginTop:2}}>Fine. Add your bike from the Garage when you have it.</Text></Pressable></>,
   you:<>{title('A little about you',bike?`BAK sets the ${bike.model_year} ${bike.manufacturer} ${bike.model} up for your weight, level and the riding you do.`:undefined)}
    <View style={{gap:10}}>{label('Weight in riding gear','Boots, helmet, the lot. Springs and sag come from this.')}
     <View style={{flexDirection:'row',alignItems:'flex-end',gap:8}}><TextInput value={weight} onChangeText={v=>setWeight(v.replace(/[^0-9]/g,'').slice(0,3))} keyboardType="number-pad" returnKeyType="done" onSubmitEditing={()=>Keyboard.dismiss()} placeholder="185" placeholderTextColor="#7d8593" accessibilityLabel="Weight in riding gear, pounds" style={{color:colors.text,fontSize:25.5,...DISPLAY,borderBottomWidth:1,borderBottomColor:colors.accent,paddingVertical:6,minWidth:110}}/><Text style={{color:colors.muted,fontSize:16,paddingBottom:12}}>lb</Text></View></View>
    <View style={{gap:10}}>{label('Riding level')}{chips(LEVELS,level,setLevel)}</View>
    <View style={{gap:10}}>{label('Main kind of riding')}{chips(RIDING_TYPES,discipline,setDiscipline)}</View>
    <View style={{gap:10}}>{label('Usual dirt','Optional. Tap again to clear.')}{chips(DIRT,dirt,setDirt,true)}</View></>,
+  profile:<>{title('Your rider profile','How other riders see you in Community, Events and Messages. It takes a few seconds and you can change all of it later in Account.')}
+   <View style={{flexDirection:'row',alignItems:'center',gap:16}}>
+    <Pressable accessibilityRole="button" accessibilityLabel={avatar?'Change profile photo':'Add a profile photo'} disabled={busy} onPress={()=>void pickAvatar()} style={({pressed})=>({opacity:pressed||busy?0.7:1})}><Avatar name={draftName.trim()||shownHandle||'?'} uri={avatar?.url} size={84}/></Pressable>
+    <View style={{flex:1,gap:4}}><Text style={{color:colors.text,fontSize:16.5,fontWeight:'800'}}>Profile photo</Text><Text style={{color:'#8f97a4',fontSize:13,lineHeight:18}}>You, your bike or your number plate. Riders are far more likely to answer someone with a photo. Optional.</Text>
+     <Pressable accessibilityRole="button" disabled={busy} onPress={()=>void pickAvatar()} hitSlop={8}><Text style={{color:colors.accent,fontSize:15,fontWeight:'700'}}>{avatar?'Change photo':'Add a photo'}</Text></Pressable></View></View>
+   <View style={{gap:8}}>{label('Handle','Your @name. 3 to 24 letters, numbers or underscores.')}
+    {field(shownHandle,v=>{setHandleTouched(true);setHandle(v.replace(/[^A-Za-z0-9_]/g,'').slice(0,24).toLowerCase());},'your_handle','Handle',{autoCapitalize:'none'})}</View>
+   <View style={{gap:8}}>{label('Where do you ride?','Town or area. Helps riders near you find you. Optional.')}{field(place,v=>setPlace(v.slice(0,80)),'Town, state','Where you ride',{autoCapitalize:'words'})}</View>
+   <View style={{flexDirection:'row',gap:16}}>
+    <View style={{flex:2,gap:8}}>{label('Class','Optional.')}{field(ridingClass,v=>setRidingClass(v.slice(0,60)),'250 B, Vet 30+…','Riding class')}</View>
+    <View style={{flex:1,gap:8}}>{label('Number','Optional.')}{field(raceNo,v=>setRaceNo(v.replace(/[^0-9]/g,'').slice(0,3)),'22','Race number',{keyboardType:'number-pad'})}</View></View>
+   {!!bike&&<View style={{flexDirection:'row',alignItems:'center',gap:12}}><View style={{flex:1,gap:2}}><Text style={{color:colors.text,fontSize:15.5,fontWeight:'600'}}>Show my {bike.model_year} {bike.manufacturer} {bike.model} on my profile</Text><Text style={{color:colors.muted,fontSize:13,lineHeight:18}}>{showBike?'On: riders can see the bike and its parts list. Never your settings, notes, hours or weight. Turn it off here or any time in the Garage.':'Off: only you see this bike. Turn it on any time in the Garage.'}</Text></View><Switch value={showBike} disabled={busy} onValueChange={setShowBike} accessibilityLabel="Show this bike on my profile"/></View>}
+   <View style={{gap:8}}>{label('Community rules')}{COMMUNITY_RULES.map((r,i)=><Text key={i} style={{color:colors.muted,fontSize:13.5,lineHeight:19}}>• {r}</Text>)}<CheckRow label="I agree to the community rules" checked={agreed} onPress={()=>setAgreed(!agreed)}/></View></>,
   answers:<>{title('How should BAK talk to you?','You can change these any time in Account.')}
    <View style={{gap:10}}>{label('Measurements')}{choice('units',[['us','US','Pounds, inches, psi. Torque and springs keep the unit the maker prints.'],['metric','Metric','Kilograms, millimetres, bar.']])}</View>
    <View style={{gap:10}}>{label('Answers')}{choice('answer_length',[['quick','Quick','The fix and the number first, the why in a line.'],['full','Full','The fix, why it works, the trade-offs and what to try next.']])}</View>
@@ -110,6 +140,7 @@ export function FirstLoginSetup({visible,name,onName,colorMode,setColorMode,onBi
   hello:{title:'Continue',disabled:busy,onPress:()=>{Keyboard.dismiss();onName(draftName.trim());if(!friendCode.trim()){next();return;}void run(async()=>{await api('/api/invite/redeem','POST',{code:friendCode.trim()});setFriendCode('');next();});}},
   bike:{title:busy?'Adding…':'Add this bike',onPress:()=>void saveBike(),disabled:!pick||busy},
   you:{title:busy?'Saving…':'Save and continue',onPress:()=>void saveYou(),disabled:!youReady||busy},
+  profile:{title:busy?'Saving…':profiled?'Save and continue':'Create my profile',onPress:()=>void saveProfile(),disabled:!profileReady||busy},
   answers:{title:busy?'Saving…':'Save and continue',onPress:()=>void savePrefs(),disabled:busy},
   look:{title:'Continue',onPress:next},
   home:{title:'Continue',onPress:()=>{onHome({races,coaching});next();}},
@@ -117,7 +148,7 @@ export function FirstLoginSetup({visible,name,onName,colorMode,setColorMode,onBi
   done:{title:'Show me around',onPress:()=>onFinish('tour')},
  };
  // The bike step has no "Skip this": the rider picks a bike or says they are still shopping.
- const skippable=step==='you'||step==='answers'||step==='look'||step==='home'||step==='alerts';
+ const skippable=step==='you'||step==='profile'||step==='answers'||step==='look'||step==='home'||step==='alerts';
  return <Modal visible={visible} animationType="fade" presentationStyle="fullScreen" onRequestClose={()=>{if(at>0)back();}}>
   <KeyboardAvoidingView behavior={Platform.OS==='ios'&&step==='hello'?'padding':undefined} style={{flex:1,backgroundColor:colors.bg,paddingTop:insets.top}}>
    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',paddingHorizontal:20,paddingVertical:12}}>

@@ -1,6 +1,6 @@
 # BAK MX Privacy Policy
 
-Effective date: November 27, 2026
+Effective date: November 30, 2026
 
 BAK MX is operated by Kyle Veit, Tarpon Springs, Florida, USA ("BAK MX", "we", "us"). This policy explains what we collect
 when you use the BAK MX app for iPhone and Android and the website at bakmx.com, how we use it, and the choices you have.
@@ -39,6 +39,9 @@ we keep it with that suggestion so we can check the place.
 
 **Community and messages.** Your profile (handle, display name, bio, location and riding class you choose to enter), posts,
 comments, likes, events you create and RSVPs, direct messages with other riders, riders you block, and reports you file.
+If you create a rider profile, a bike you add shows on it by default: its make, model, year, nickname and parts list. Your
+settings, notes, engine hours and rider weight are never shown, and bike photos appear only if you pick them. You can turn
+this off for any bike in the Garage under "Show this bike on my profile".
 
 **Feedback** you send us.
 

@@ -97,7 +97,7 @@ export function ProfileEditor({profile,onSaved,quick=false}:{profile:Profile|nul
   {!quick&&<Field editable={!busy} label="Class / riding" placeholder="e.g. Vet 35+, 450 C" value={riding} onChangeText={setRiding} maxLength={60}/>}
   {!quick&&<Field editable={!busy} label="Race number" placeholder="e.g. 36" value={number} onChangeText={t=>setNumber(t.replace(/[^0-9]/g,'').slice(0,3))} keyboardType="number-pad" maxLength={3}/>}
   {!quick&&<Field editable={!busy} label="About" placeholder="What you ride, where, what you’re working on" value={bio} onChangeText={setBio} maxLength={500} multiline autoCapitalize="sentences"/>}
-  {!profile&&<View style={{gap:8,paddingTop:8}}><Text style={{color:'#9aa2ae',fontSize:11.5,fontWeight:'600',letterSpacing:1}}>COMMUNITY RULES</Text>{COMMUNITY_RULES.map((r,i)=><Copy key={i}>• {r}</Copy>)}<CheckRow label="I agree to the community rules" checked={agreed} onPress={()=>setAgreed(!agreed)}/></View>}
+  {!profile&&<View style={{gap:8,paddingTop:8}}><Text style={{color:'#9aa2ae',fontSize:11.5,fontWeight:'600',letterSpacing:1}}>COMMUNITY RULES</Text>{COMMUNITY_RULES.map((r,i)=><Copy key={i}>• {r}</Copy>)}<CheckRow label="I agree to the community rules" checked={agreed} onPress={()=>setAgreed(!agreed)}/><Text style={{color:colors.muted,fontSize:13,lineHeight:18}}>A new bike shows on your profile unless you turn that off: Garage, Photos, “Show this bike on my profile”.</Text></View>}
   <Notice text={notice}/>
   <Button disabled={busy} title={busy?'Saving…':profile?'Save profile':'Create profile'} onPress={()=>void save()}/>
  </View>;
