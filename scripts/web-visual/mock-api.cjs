@@ -45,11 +45,15 @@ const raceAnswer={kind:'answer',summary:'Front push in the flat turns: give the 
 const raceMessages=[
  {id:'r1',conversation_id:raceConversation.id,user_id:USER,role:'user',content:'Race day at Dade City MX, between motos: front pushes in turns. What\'s the one change to make?',response:null,created_at:iso(now-1800000)},
  {id:'r2',conversation_id:raceConversation.id,user_id:USER,role:'assistant',content:raceAnswer.answer,response:raceAnswer,created_at:iso(now-1790000)}];
+// A part question, so the sample build shows the parts under the answer.
+const padAnswer={...answer,summary:'Sintered for mud and hard braking, organic for feel on dry hardpack.',answer:'Sintered pads bite harder and last longer in mud and sand, at the cost of more disc wear. Organic pads have a softer, more progressive feel on dry hardpack and are easier on the disc, but fade sooner when hot. For motocross on mixed dirt, sintered is the usual pick; Galfer and EBC both list sintered pads for your bike.'};
 const messages=STORE?[
  {id:'m1',conversation_id:storeConversation.id,user_id:USER,role:'user',content:'Rear kicks on the braking bumps going into the turns at Dade. Sag is at 105. What do I change?',response:null,created_at:iso(now-3600000)},
  {id:'m2',conversation_id:storeConversation.id,user_id:USER,role:'assistant',content:storeAnswer.answer,response:storeAnswer,created_at:iso(now-3590000)}]:[
  {id:'m1',conversation_id:conversation.id,user_id:USER,role:'user',content:'What does high-speed compression actually do?',response:null,created_at:iso(now-3600000)},
- {id:'m2',conversation_id:conversation.id,user_id:USER,role:'assistant',content:answer.answer,response:answer,created_at:iso(now-3590000)}];
+ {id:'m2',conversation_id:conversation.id,user_id:USER,role:'assistant',content:answer.answer,response:answer,created_at:iso(now-3590000)},
+ {id:'m3',conversation_id:conversation.id,user_id:USER,role:'user',content:'Which brake pads should I get, sintered or organic?',response:null,created_at:iso(now-1800000)},
+ {id:'m4',conversation_id:conversation.id,user_id:USER,role:'assistant',content:padAnswer.answer,response:padAnswer,created_at:iso(now-1790000)}];
 // Sample chat: each starter gets an answer on its own topic, and the thread keeps the question the rider typed.
 // Figures are only the KTM ones already in this file (fork compression 12, shock rebound 15, sag 105 mm, tires 1.0 bar).
 const frontAnswer={...raceAnswer,summary:'Front pushes in corners: let the fork settle so the front bites.',
@@ -153,7 +157,7 @@ function respond(p,q,method,post){
   const types=[];for(const x of list){const t=types.find(y=>y.label===x.type);if(t)t.count++;else types.push({label:x.type,count:1});}
   const brands=[];for(const x of list){const b=brands.find(y=>y.name===x.brand);if(b)b.count++;else brands.push({name:x.brand,count:1});}
   return J({query:'',system:sysKey,types,brands,total:list.length,guide:sysKey==='clutch'?{what:'The clutch connects the engine to the gearbox. Plates wear, springs set how hard it grips, and the basket and hub carry the plates.',kinds:[{name:'Auto clutch',plain:'Engages by engine speed, so the bike pulls away and stops without the lever. Harder to stall; costs more and needs its own setup.'},{name:'Plates',plain:'The wear item. A fresh pack restores bite; extra-plate kits add grip in the stock basket.'}]}:undefined,has_factory_list:true,has_aftermarket_list:true,aftermarket:list,factory:sysKey==='clutch'?[{kind:'factory',brand:'KTM',name:'Clutch plate pack',part_number:'79332010033',numbers:['79332010033'],where:'CLUTCH',stores:stores('79332010033',true)},{kind:'factory',brand:'KTM',name:'Pressure plate',part_number:'79332003000',numbers:['79332003000'],where:'CLUTCH',stores:stores('79332003000',true)}]:[]});}
- if(p==='/api/parts/find'){const w=(q.get('q')||'').toLowerCase();const hit=/pad|brake/.test(w);return J({query:q.get('q')||'',has_factory_list:true,has_aftermarket_list:true,
+ if(p==='/api/parts/find'){const w=(q.get('q')||q.get('msg')||'').toLowerCase();const hit=/pad|brake/.test(w);return J({query:q.get('q')||'',has_factory_list:true,has_aftermarket_list:true,
   factory:hit?[{kind:'factory',brand:'KTM',name:'BRAKE PAD SET REAR TOYO',part_number:'54813090300',numbers:['54813090300'],position:'rear',where:'REAR BRAKE CALIPER',stores:stores('54813090300',true)},{kind:'factory',brand:'KTM',name:'Brake pad front',part_number:'77713030100',numbers:['77713030100'],position:'front',where:'FRONT BRAKE CALIPER',stores:stores('77713030100',true)}]:[],
   aftermarket:hit?[
    {kind:'aftermarket',brand:'KTM PowerParts',name:'Brake pad',part_number:'54813990100',numbers:['54813990100','54813990200','59013930200'],where:'brakes',stores:stores('54813990100',false)},

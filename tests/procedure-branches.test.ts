@@ -39,3 +39,12 @@ test('fork air-release resolution saves unchanged clickers without claiming a tu
  assert.equal(Object.keys(run.completed).length,3);
  assert.ok(validateProcedureRun(JSON.parse(JSON.stringify(run)),targetBike,guide));
 });
+
+test('only a date-and-hours note may be skipped; measurements never', async () => {
+  const { dateHoursOnly } = await import('../shared/procedures.ts');
+  assert.equal(dateHoursOnly({ record_required: true, instruction: 'Write down the date and the engine hours. The oil is changed every 15 hours.' }), true);
+  assert.equal(dateHoursOnly({ record_required: true, instruction: 'Check the valve clearances every 15 hours. Write down the date and hours. The engine must be cold.' }), true);
+  assert.equal(dateHoursOnly({ record_required: true, instruction: 'Write down the date, hours and the compression and rebound clicker settings on both legs.' }), false);
+  assert.equal(dateHoursOnly({ record_required: true, instruction: 'Measure the rider sag.' }), false);
+  assert.equal(dateHoursOnly({ record_required: false, instruction: 'Write down the date and hours.' }), false);
+});

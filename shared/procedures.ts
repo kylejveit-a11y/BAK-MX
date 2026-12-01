@@ -35,6 +35,14 @@ export function validateProcedureRun(value:unknown,bike:Bike,p:ReviewedProcedure
  if(p.steps[r.step_index].depends_on.some(dep=>!procedureStepRecorded(r,dep)))return null;
  return r;
 }
+/** A step whose only required note is the date and the hours on the bike. The rider may skip that note after being told
+ *  why it matters; steps that ask for a measurement, a setting or a reading are never skippable. */
+export function dateHoursOnly(step:{record_required?:boolean;instruction:string}):boolean{
+ if(!step.record_required)return false;
+ const asks=step.instruction.split(/(?<=[.!?])\s+/).filter(x=>/\bwrite\b/i.test(x));
+ return asks.length>0&&asks.every(x=>/^write (down )?the date and (the )?(engine )?hours\.?$/i.test(x.trim()));
+}
+export const DATE_HOURS_SKIP={title:'Skip the date and hours?',why:'BAK uses them to work out when this job is next due and to keep your service record. Without them the next reminder can be wrong.',back:'Go back and add them',skip:'Skip for now',note:'Date and hours not recorded (skipped by the rider).'};
 export function recordProcedureStep(run:ProcedureRun,p:ReviewedProcedure,notes:string):ProcedureRun{
  if(run.procedure_id!==p.id||run.source_hash!==p.source.document_sha256||run.procedure_hash!==p.content_sha256)throw Error('Procedure changed. Start a new run with the current source.');
  const step=p.steps[run.step_index];if(!step)throw Error('Unknown procedure step');

@@ -3,9 +3,10 @@
 // fitting options instead of guessing. Read from the same public parts files the Garage build sheet uses.
 import {decodeFamily,familyOf,type CatalogPart,type FamilyFile} from '../shared/parts-picker.ts';
 import {typeOf} from '../shared/part-types.ts';
+import {SHOPPING_QUESTION,productCard,type FoundPart} from '../shared/parts-hunter.ts';
 import type {Bike} from '../shared/types.ts';
 
-const SHOPPING=/\b(vs\.?|versus|compare|comparison|better|best|which (one|is|should|brand)|torn|deciding|decide|choose|pick|should i (get|buy|go with|run)|recommend|worth|upgrade|looking (at|for)|thinking (about|of)|want (a|an|some|new|to (get|buy|try))|new [a-z]+ (for|on)|difference between|or the|(does|do|will|would|is|are) [^?.]{0,60}\b(fits?|compatible|work on)|fits? (my|the|this|a )|listed for)\b/i;
+const SHOPPING=SHOPPING_QUESTION;
 const STOP=new Set(['the','and','for','with','kit','set','new','my','bike','want','get','between','which','better','best','should','would','one','tell','about','what','your','that','this','them','compare','are','can','you','looking','thinking','torn','me','is','or','vs','versus','buy','good','which','more','than','from','have','has','part','parts','fits','fit']);
 const words=(s:string)=>s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').match(/[a-z0-9]{3,}/g)?.filter(w=>!STOP.has(w))??[];
 const norm=(s:string)=>s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');
@@ -30,7 +31,8 @@ function brandHit(brand:string,msg:string){
 function score(p:CatalogPart,msgRaw:string,msgWords:Set<string>){
  const type=typeOf(p.system,p.name);let s=0;
  if(brandHit(p.brand,msgRaw))s+=6;
- else{const first=p.brand.split(/\s+/)[0]??'';if(first.length>=4&&brandHit(first,msgRaw))s+=5;}
+ // A brand's first word counts only when it is a name, not an everyday word ("Best Dual Sport Bikes" is not "best").
+ else{const first=p.brand.split(/\s+/)[0]??'';if(first.length>=4&&!STOP.has(first.toLowerCase())&&!/^(race|racing|moto|works|factory|power|speed|dirt|bike|team|pro|performance)$/i.test(first)&&brandHit(first,msgRaw))s+=5;}
  if(type){const tw=words(type);if(tw.length&&tw.every(w=>msgWords.has(w)||msgWords.has(w.replace(/s$/,''))||msgWords.has(w+'s')))s+=4;}
  for(const w of new Set(words(p.name)))if(msgWords.has(w)||msgWords.has(w.replace(/s$/,'')))s+=1;
  return s;
@@ -39,6 +41,22 @@ const view=(p:CatalogPart,fits:boolean):PartOption=>({brand:p.brand,part:p.name,
  fit_confidence:!fits?'not listed for this bike':p.verified?'maker lists this fit':'dealer or retailer lists this fit',
  ...(p.what?{what_it_changes:p.what}:{}),...(p.caution?{caveats:p.caution}:{}),...(p.testers.length?{tester_notes:p.testers.slice(0,2)}:{}),
  ...(p.links.length?{where_listed:p.links.slice(0,3).map(l=>({seller:l.seller,...(l.price?{price:l.price}:{})}))}:{}),...(p.service?{service:true}:{})});
+
+/** The same matching Ask BAK uses for a part question, returned as parts finder cards (with their store links) so the
+ *  app can show under the answer exactly the kind of parts the answer was given. Empty when it isn't a part question. */
+export async function chatPartCards(bike:Pick<Bike,'manufacturer'|'model'|'model_year'>,message:string,limit=8):Promise<{query:string;parts:FoundPart[]}>{
+ if(!SHOPPING.test(message))return {query:'',parts:[]};
+ const fam=familyOf(bike.manufacturer);if(!fam)return {query:'',parts:[]};
+ const file=await loadFamily(fam);if(!file)return {query:'',parts:[]};
+ const mine=decodeFamily(file,bike.manufacturer,bike.model,bike.model_year)??[],msgWords=new Set(words(message));
+ const ranked=mine.filter(p=>!/\[(open box|previously installed|blemished)[^\]]*\]/i.test(p.name)).map(p=>({p,s:score(p,message,msgWords)})).filter(x=>x.s>=5).sort((a,b)=>b.s-a.s||(b.p.links.length?1:0)-(a.p.links.length?1:0)||(b.p.verified?1:0)-(a.p.verified?1:0));
+ const seen=new Set<string>(),parts:FoundPart[]=[];
+ // No more than three from one brand, so a second brand the rider named is not pushed out of sight.
+ const perBrand=new Map<string,number>();
+ for(const {p} of ranked){const k=norm(p.brand+p.name),b=norm(p.brand);if(seen.has(k)||(perBrand.get(b)??0)>=3)continue;seen.add(k);perBrand.set(b,(perBrand.get(b)??0)+1);parts.push(productCard(p,typeOf(p.system,p.name)??undefined));if(parts.length>=limit)break;}
+ // What to search when the rider opens the full parts finder: the kind of part the best match is.
+ const top=ranked[0]?.p;return {query:top?(typeOf(top.system,top.name)??top.brand).toLowerCase():'',parts};
+}
 
 /** Up to 12 fitting options the rider's message names, plus up to 4 named ones not listed for this bike. Null when the
  *  message isn't about choosing a part or nothing matches. */

@@ -8,7 +8,7 @@ import {ArrowUpRight,Check,ChevronRight,Search} from 'lucide-react';
 import './parts-shop.css';
 import {api} from './client';
 import type {Bike} from '../shared/types';
-import type {FoundPart,StoreLink} from '../shared/parts-hunter';
+import {chatParts,type FoundPart,type StoreLink} from '../shared/parts-hunter';
 
 type Found={query:string;factory:FoundPart[];aftermarket:FoundPart[];has_factory_list:boolean;has_aftermarket_list:boolean};
 type Saved={id:string;kind:'factory'|'aftermarket';brand:string;name:string;part_number:string;stores:StoreLink[]};
@@ -140,10 +140,22 @@ export function FindPart({bike}:{bike?:Bike}){
 }
 
 const linkBtn:React.CSSProperties={background:'none',border:0,padding:0,color:'inherit',fontWeight:700,cursor:'pointer',font:'inherit'};
-/** Under an Ask BAK answer: shown only if this bike really has a matching part on file. Otherwise nothing. */
-export function PartOfferLine({bikeId,query}:{bikeId:string;query:string}){
- const [has,setHas]=useState(false);
- useEffect(()=>{let live=true;setHas(false);api<Found>(`/parts/find?bike_id=${bikeId}&q=${encodeURIComponent(query)}`).then(r=>{if(live)setHas(r.factory.length+r.aftermarket.length>0);}).catch(()=>{});return()=>{live=false;};},[bikeId,query]);
- if(!has)return null;
- return <p style={{margin:'8px 0 0'}}><button type="button" style={{...linkBtn,fontWeight:600,opacity:0.8,textDecoration:'underline'}} onClick={()=>openFindPart(query)}>See parts that fit your bike</button></p>;
+/** Under an Ask BAK answer: the matching parts on file for this bike, each with its store button, and a way to the full
+ *  list. Shown only if this bike really has a matching part on file; otherwise nothing. */
+export function PartOfferLine({bikeId,query,msg='',answer=''}:{bikeId:string;query:string;msg?:string;answer?:string}){
+ const [found,setFound]=useState<Found|null>(null);
+ useEffect(()=>{let live=true;setFound(null);api<Found>(`/parts/find?bike_id=${bikeId}&${msg?`chat=1&msg=${encodeURIComponent(msg)}`:`q=${encodeURIComponent(query)}`}`).then(r=>{if(live)setFound(r);}).catch(()=>{});return()=>{live=false;};},[bikeId,query,msg]);
+ const total=found?found.factory.length+found.aftermarket.length:0;
+ if(!found||!total)return null;
+ const shown=chatParts(found,answer);
+ return <div style={{margin:'10px 0 0',display:'grid',gap:8}}>
+  <p style={{margin:0,fontSize:12.5,fontWeight:700,opacity:0.7}}>Parts on file that fit your bike</p>
+  {shown.map(p=>{const stores=[...p.stores].sort((a,b)=>(a.how==='listing'?0:1)-(b.how==='listing'?0:1)||(a.price??1e9)-(b.price??1e9));
+   return <div key={`${p.kind}|${p.brand}|${p.name}`} style={{border:'1px solid rgba(255,255,255,0.12)',borderRadius:12,padding:12,display:'grid',gap:6}}>
+    <div><div style={{fontSize:12.5,fontWeight:800,opacity:0.75}}>{p.kind==='factory'?`${p.brand} factory part`:p.brand}</div><div style={{fontWeight:700}}>{tidy(p.name)}</div></div>
+    {stores[0]?<Buy stores={[stores[0]]}/>:null}
+   </div>;})}
+  <p style={{margin:0}}><button type="button" style={{...linkBtn,fontWeight:600,opacity:0.8,textDecoration:'underline'}} onClick={()=>openFindPart(query||found.query)}>{!msg&&total>shown.length?`See all ${total} parts that fit`:'Open the parts finder'}</button></p>
+  <p style={{margin:0,fontSize:12,opacity:0.6}}>Prices are what each store showed when BAK last checked. Check the fit for your year on the store’s page before you order.</p>
+ </div>;
 }

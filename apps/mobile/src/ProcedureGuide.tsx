@@ -1,10 +1,10 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {CopyText} from './copy';
 import {syncGuideActivity} from './widgets/sync';
-import {Linking,View,Share,Text,TextInput,Pressable,ScrollView} from 'react-native';
+import {Alert,Linking,View,Share,Text,TextInput,Pressable,ScrollView} from 'react-native';
 import type {Bike} from '../../../shared/types';
 import {procedureCatalog} from '../../../shared/procedure-catalog';
-import {createProcedureRun,validateProcedureRun,recordProcedureStep,followProcedureBranch,procedureStepRecorded,type ProcedureRun,type ReviewedProcedure} from '../../../shared/procedures';
+import {createProcedureRun,validateProcedureRun,recordProcedureStep,dateHoursOnly,DATE_HOURS_SKIP,followProcedureBranch,procedureStepRecorded,type ProcedureRun,type ReviewedProcedure} from '../../../shared/procedures';
 import {BackLink,Button,Card,Copy,Eyebrow,LinkAction,Notice,Page,Select,Tile,TileGrid,colors} from './ui';
 import {Disclosure} from './RichText';
 import {useProgress,readProgress} from './localProgress';
@@ -91,8 +91,8 @@ function ProcedureSteps({procedure,run,save,start,onAsk,setFooter,toTop}:{proced
  const step=procedure.steps[run.step_index],complete=procedure.steps.every(s=>procedureStepRecorded(run,s.id));
  const [drafts,setDrafts,draftError]=useProgress<Record<string,string>>(run.owner_id,`procedure-draft-${run.bike_id}-${procedure.id}-${run.started_at}`,{});
  const [notice,setNotice]=useState('');
- const notes=drafts[step.id]??'',needsNote=!!step.record_required&&!notes.trim();
- function finish(){try{if(needsNote)throw new Error('Write what you measured or found in the box above, then tap Next.');const verification=step.verification.join(' ');const next=recordProcedureStep(run,procedure,verification+(step.diagram_reference_required?'\nConfirmed the linked source diagram matches this step.':'')+(notes.trim()?`\nRecorded: ${notes.trim()}`:''));if(save(next)){setNotice('');toTop();}}catch(e){setNotice((e as Error).message);}}
+ const notes=drafts[step.id]??'',needsNote=!!step.record_required&&!notes.trim(),maySkip=needsNote&&dateHoursOnly(step);
+ function finish(skipped=false){try{if(needsNote&&!skipped){if(maySkip){Alert.alert(DATE_HOURS_SKIP.title,DATE_HOURS_SKIP.why,[{text:DATE_HOURS_SKIP.back,style:'cancel'},{text:DATE_HOURS_SKIP.skip,onPress:()=>finish(true)}]);return;}throw new Error('Write what you measured or found in the box above, then tap Next.');}const verification=step.verification.join(' ');const next=recordProcedureStep(run,procedure,verification+(step.diagram_reference_required?'\nConfirmed the linked source diagram matches this step.':'')+(notes.trim()?`\nRecorded: ${notes.trim()}`:skipped?`\nRecorded: ${DATE_HOURS_SKIP.note}`:''));if(save(next)){setNotice('');toTop();}}catch(e){setNotice((e as Error).message);}}
  function branch(id:string){try{if(save(followProcedureBranch(run,procedure,id,notes))){setNotice('');toTop();}}catch(e){setNotice((e as Error).message);}}
  const stepRecord=(id:string)=>run.completed[id]?.notes.replace(/^[\s\S]*?\nRecorded: /,'Recorded: ')??(run.bypassed?.[id]?'Skipped by the route chosen':'Not yet done');
  const recap=()=>`${procedure.title}\n${procedure.steps.map((s,i)=>`${i+1}. ${s.title}\n${run.completed[s.id]?.notes??(run.bypassed?.[s.id]?'Not performed: '+run.bypassed[s.id].notes:'Not yet recorded')}`).join('\n\n')}`;
@@ -103,8 +103,8 @@ function ProcedureSteps({procedure,run,save,start,onAsk,setFooter,toTop}:{proced
   if(complete){setFooter(null);return;}
   setFooter(<View style={{padding:12,gap:6}}>
    {!!notice&&<Text style={{color:'#f0b4bd',fontSize:13.5,lineHeight:19}}>{notice}</Text>}
-   {!notice&&needsNote&&<Text style={{color:'#b2b9c4',fontSize:13,lineHeight:18}}>This step needs a measurement or note before you continue.</Text>}
-   <Button title={last?'Finish the job':'Next step'} disabled={needsNote} onPress={finish}/>
+   {!notice&&needsNote&&!maySkip&&<Text style={{color:'#b2b9c4',fontSize:13,lineHeight:18}}>This step needs a measurement or note before you continue.</Text>}
+   <Button title={last?'Finish the job':'Next step'} disabled={needsNote&&!maySkip} onPress={()=>finish()}/>
   </View>);
  },[complete,notice,needsNote,run,notes]);
  if(complete)return <Card><Copy strong>Guide complete</Copy><Copy>All {procedure.steps.length} steps are recorded.</Copy>
@@ -125,10 +125,10 @@ function ProcedureSteps({procedure,run,save,start,onAsk,setFooter,toTop}:{proced
    {step.verification.map((text,i)=><Copy key={i}>• {text}</Copy>)}
   </View>}
   <View style={{gap:6}}>
-   <Text style={{color:colors.text,fontSize:14.5,fontWeight:'700'}}>{step.record_required?'Write what you measured or found (needed)':'Notes or measurements (optional)'}</Text>
+   <Text style={{color:colors.text,fontSize:14.5,fontWeight:'700'}}>{dateHoursOnly(step)?'Date and hours (best to add)':step.record_required?'Write what you measured or found (needed)':'Notes or measurements (optional)'}</Text>
    <TextInput accessibilityLabel="Step notes" multiline value={notes} maxLength={7000} onChangeText={text=>{setDrafts({...drafts,[step.id]:text});if(notice)setNotice('');}}
-    placeholder={step.record_required?'The number you measured, or what you saw':'Anything worth remembering'} placeholderTextColor="#7d8593" selectionColor={colors.accent}
-    style={{minHeight:84,borderWidth:1,borderColor:step.record_required&&!notes.trim()?colors.accent:'#343a45',borderRadius:12,padding:12,color:colors.text,fontSize:16,textAlignVertical:'top',backgroundColor:'#0d1015'}}/>
+    placeholder={dateHoursOnly(step)?'e.g. Dec 1, 62 hours':step.record_required?'The number you measured, or what you saw':'Anything worth remembering'} placeholderTextColor="#7d8593" selectionColor={colors.accent}
+    style={{minHeight:84,borderWidth:1,borderColor:needsNote&&!maySkip?colors.accent:'#343a45',borderRadius:12,padding:12,color:colors.text,fontSize:16,textAlignVertical:'top',backgroundColor:'#0d1015'}}/>
   </View>
   {step.branches?.length?<View style={{gap:8}}>
    <Eyebrow>OR, IF THIS APPLIES</Eyebrow>

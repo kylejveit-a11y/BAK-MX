@@ -68,7 +68,9 @@ export function storeLinks(p:{kind:'factory'|'aftermarket';brand:string;name:str
 }
 
 /** One aftermarket product as a card: brand, name, what it is, options, store pages and the lowest price on file. */
-function productCard(p:CatalogPart,type?:string):FoundPart{
+/** The rider is choosing or asking about a part ("which pipe", "does it fit", "X or Y"). Shared by Ask BAK and the app. */
+export const SHOPPING_QUESTION=/\b(vs\.?|versus|compare|comparison|better|best|which (one|is|should|brand)|torn|deciding|decide|choose|pick|should i (get|buy|go with|run)|recommend|worth|upgrade|looking (at|for)|thinking (about|of)|want (a|an|some|new|to (get|buy|try))|new [a-z]+ (for|on)|difference between|or the|(does|do|will|would|is|are) [^?.]{0,60}\b(fits?|compatible|work on)|fits? (my|the|this|a )|listed for)\b/i;
+export function productCard(p:CatalogPart,type?:string):FoundPart{
  const numbers=splitNumbers(p.pn),position=positionOf(p.name),note=(p.desc||p.what||'').trim();
  const stores=storeLinks({kind:'aftermarket',brand:p.brand,name:p.name,part_number:p.pn,links:p.links});
  const prices=stores.map(s=>s.price).filter((n):n is number=>!!n),options=[...new Set((p.opts??[]).map(o=>o.label.replace(/^[A-Z0-9][A-Z0-9.-]{4,}\s*=\s*/,'').replace(/:\s*[A-Z0-9][A-Z0-9.-]{5,}$/,'').trim()).filter(Boolean))].slice(0,12);
@@ -181,4 +183,16 @@ export function shopSystem(parts:CatalogPart[],system:PartSystem,f:ShopFilters={
 /** The shop's front page for one bike: each system with how many products are on file and its main kinds of part. */
 export function partsOverview(parts:CatalogPart[]):{key:PartSystem;label:string;hint:string;count:number;types:string[]}[]{
  return partSystems.map(s=>{const r=shopSystem(parts,s.key,{limit:1});return {key:s.key,label:s.label,hint:s.hint,count:r.types.reduce((n,t)=>n+t.count,0),types:r.types.filter(t=>t.label!==OTHER).slice(0,4).map(t=>t.label)};}).filter(s=>s.count>0);
+}
+
+/** The few parts to show under an Ask BAK answer: ones the answer named first (brand or part number appears in it), then
+ *  ones a store lists, one per brand before a brand repeats. Payout is never an input. */
+export function chatParts(found:{factory:FoundPart[];aftermarket:FoundPart[]},answer:string,max=3):FoundPart[]{
+ const text=answer.toLowerCase(),num=(p:FoundPart)=>p.part_number.split(/\s+/)[0]??'';
+ const named=(p:FoundPart)=>(p.brand.length>2&&text.includes(p.brand.toLowerCase()))||(num(p).length>4&&text.includes(num(p).toLowerCase()))?1:0;
+ const buyable=(p:FoundPart)=>p.stores.some(s=>s.how==='listing')?1:0;
+ const ranked=[...found.aftermarket,...found.factory].map((p,i)=>({p,i})).sort((a,b)=>named(b.p)-named(a.p)||buyable(b.p)-buyable(a.p)||a.i-b.i).map(x=>x.p);
+ const firsts:FoundPart[]=[],rest:FoundPart[]=[],brands=new Set<string>();
+ for(const p of ranked){if(brands.has(p.brand))rest.push(p);else{brands.add(p.brand);firsts.push(p);}}
+ return [...firsts,...rest].slice(0,max);
 }
