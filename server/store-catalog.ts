@@ -114,7 +114,7 @@ export function sameProduct(p:Pick<FoundPart,'kind'|'brand'>,row:Pick<CatRow,'na
 }
 /** The names a maker goes by in a store title: 'All Balls Racing' is sold as 'All Balls', a KTM PowerParts part also
  *  as Husqvarna or GasGas Technical Accessories (same part, same number), Yamaha's own as GYTR. */
-const TRADE_WORDS=/\s+(racing products|racing|hardware|brakes|carbon|inventions|filter|levers|motorsports|products|technical accessories|powerparts|genuine accessories|usa|inc\.?)$/i;
+const TRADE_WORDS=/\s+(racing products|performance products|sprockets|lubricants|performance|suspension|racing|hardware|brakes|carbon|inventions|filter|levers|motorsports|products|technical accessories|powerparts|genuine accessories|usa|inc\.?)$/i;
 const SAME_HOUSE=[['ktm','husqvarna','gasgas'],['yamaha','gytr']];
 export function brandNames(brand:string):string[]{
  const out=new Set<string>();
@@ -131,7 +131,7 @@ const plainPage=(url:string)=>{try{const u=new URL(url).searchParams.get('u');re
 export function applyCatalog(parts:FoundPart[],rows:CatRow[],source:PartnerSource,partnersOn=true):FoundPart[]{
  const byKey=new Map<string,CatRow[]>();for(const r of rows){const l=byKey.get(r.mpn_key);if(l)l.push(r);else byKey.set(r.mpn_key,[r]);}
  return parts.map(p=>{
-  const keys=[...new Set([...(p.numbers??[]),...p.part_number.split(/[\s,]+/)].map(mpnKey).filter(k=>k.length>=5))];
+  const keys=[...new Set([...(p.numbers??[]).flatMap(n=>n.split(/[\s\/]+/)),...p.part_number.split(/[\s,\/]+/)].map(mpnKey).filter(k=>k.length>=5))];
   const hits=keys.flatMap(k=>byKey.get(k)??[]).filter(r=>sameProduct(p,r)&&r.price!==null);
   if(!hits.length)return p;
   // The first number on file is the product itself; other numbers are its sizes and versions.
@@ -148,7 +148,7 @@ export function applyCatalog(parts:FoundPart[],rows:CatRow[],source:PartnerSourc
 export async function withCatalog(parts:FoundPart[],source:PartnerSource|null):Promise<FoundPart[]>{
  if(!source||!parts.length)return parts;
  try{
-  const keys=[...new Set(parts.flatMap(p=>[...(p.numbers??[]),...p.part_number.split(/[\s,]+/)]).map(mpnKey).filter(k=>k.length>=5))].slice(0,600);
+  const keys=[...new Set(parts.flatMap(p=>[...(p.numbers??[]).flatMap(n=>n.split(/[\s\/]+/)),...p.part_number.split(/[\s,\/]+/)]).map(mpnKey).filter(k=>k.length>=5))].slice(0,600);
   if(!keys.length)return parts;
   const db=adminDb(),rows:CatRow[]=[];
   for(let i=0;i<keys.length;i+=200)rows.push(...((checked(await db.from('store_catalog_items').select('sku,name,mpn_key,image_url,price,list_price,in_stock,url,category').eq('store',STORE).in('mpn_key',keys.slice(i,i+200)).limit(2000))??[]) as CatRow[]));
