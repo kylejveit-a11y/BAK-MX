@@ -1,3 +1,4 @@
+import {SOURCE,loadPartners} from './FindPart';
 import {PARTNER_NOTE,isPartnerUrl,partnerUrl} from '../../../shared/store-partner';
 import React,{useEffect,useMemo,useState} from 'react';
 import {DISPLAY} from './theme';
@@ -39,6 +40,7 @@ export function BuildSheet({bike,onSaved,onAsk,raceNumber}:{bike:Bike;onSaved:(b
  const [catalog,setCatalog]=useState<CatalogPart[]|null|undefined>(undefined),[open,setOpen]=useState<PartSystem|null>(null),[busy,setBusy]=useState(false),[notice,setNotice]=useState('');
  useEffect(()=>{let live=true;setCatalog(undefined);const fam=familyOf(bike.manufacturer);
   if(!fam){setCatalog(null);return;}
+  loadPartners();
   loadFamily(fam).then(f=>{if(live)setCatalog(decodeFamily(f,bike.manufacturer,bike.model,bike.model_year));}).catch(()=>{if(live)setCatalog(null);});
   return()=>{live=false;};},[bike.manufacturer,bike.model,bike.model_year]);
  const recorded=new Set([...value.parts.filter(p=>!p.o).map(p=>p.s),...value.stock]).size;
@@ -304,7 +306,7 @@ function Options({type,system,choices,have,onAdd,onCustom,pendingRef}:{type:stri
         {!!c.caution&&<Note label="HEADS UP" text={c.caution} warn/>}
         {c.testers.slice(0,1).map(t=><Note key={t} label="RIDERS FOUND" text={t}/>)}
         {!!c.opts?.length&&<Note label="OPTIONS" text={c.opts.slice(0,8).map(o=>o.pn?`${o.label} (${o.pn})`:o.label).join(', ')+(c.opts.length>8?` +${c.opts.length-8} more`:'')}/>}
-        {!!c.links?.length&&<View style={{gap:4}}><Text style={st.noteLabel}>Where to buy</Text>{c.links.map(l=><Pressable key={l.url} accessibilityRole="link" onPress={()=>void Linking.openURL(partnerUrl(l.url)).catch(()=>{})} hitSlop={6}><Text style={{color:colors.text,fontSize:14,fontWeight:'600'}}>{l.seller}{l.price?` · ${priceText(l.price)}`:''} ›</Text></Pressable>)}{c.links.some(l=>isPartnerUrl(partnerUrl(l.url)))&&<Text style={{color:colors.muted,fontSize:12,lineHeight:17}}>{PARTNER_NOTE}</Text>}</View>}
+        {!!c.links?.length&&<View style={{gap:4}}><Text style={st.noteLabel}>Where to buy</Text>{c.links.map(l=><Pressable key={l.url} accessibilityRole="link" onPress={()=>void Linking.openURL(partnerUrl(l.url,SOURCE)).catch(()=>{})} hitSlop={6}><Text style={{color:colors.text,fontSize:14,fontWeight:'600'}}>{l.seller}{l.price?` · ${priceText(l.price)}`:''} ›</Text></Pressable>)}{c.links.some(l=>isPartnerUrl(partnerUrl(l.url)))&&<Text style={{color:colors.muted,fontSize:12,lineHeight:17}}>{PARTNER_NOTE}</Text>}</View>}
         <Note label={c.pns.length>1?'PART NUMBERS (BY SIZE OR COLOR)':'PART NUMBER'} text={c.pns.length?c.pns.slice(0,8).join(', ')+(c.pns.length>8?` +${c.pns.length-8} more`:''):'Not listed'}/>
        </View>}
       </View>;})}

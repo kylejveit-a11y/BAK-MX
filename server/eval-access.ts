@@ -41,7 +41,7 @@ const body=z.object({
   change_made:z.string().max(1000).default(''),result:z.enum(['better','no_change','worse','not_tested']),notes:z.string().max(1000).default('')})).max(8).default([]),
 });
 const ID='00000000-0000-4000-8000-0000000000';
-async function evalToken(req:Request){
+export async function evalToken(req:Request){
  const m=(req.headers.get('authorization')??'').match(/^Bearer (bakeval_[a-f0-9]{48})$/);
  if(!m)throw new HttpError(404,'Not found');
  const admin=adminDb(),hash=createHash('sha256').update(m[1]).digest('hex');

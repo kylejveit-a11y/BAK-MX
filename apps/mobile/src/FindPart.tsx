@@ -3,7 +3,7 @@
 // Rules (Kyle): never push sales, nothing shown that is not on file for the bike. Prices are shown as what the store
 // listed when BAK last checked, and say so.
 import React,{useCallback,useEffect,useState} from 'react';
-import {ActivityIndicator,Linking,ScrollView,StyleSheet,Text,TextInput,View} from 'react-native';
+import {ActivityIndicator,Linking,Platform,ScrollView,StyleSheet,Text,TextInput,View} from 'react-native';
 import {api} from './api';
 import {Button,Card,colors,Copy,Field,LinkAction,Notice,Switch} from './ui';
 import {tint,DISPLAY} from './theme';
@@ -13,7 +13,7 @@ import {Pressable} from './Touch';
 import {RaisedFace,raisedLift,well} from './Raised';
 import {copyText} from './copy';
 import type {Bike} from '../../../shared/types';
-import {PARTNER_NOTE,partnerUrl} from '../../../shared/store-partner';
+import {PARTNER_NOTE,partnerUrl,setPartners,type PartnerSource} from '../../../shared/store-partner';
 import {chatParts,type FoundPart,type StoreLink} from '../../../shared/parts-hunter';
 
 type Found={query:string;system?:string;types?:{label:string;count:number}[];factory:FoundPart[];aftermarket:FoundPart[];has_factory_list:boolean;has_aftermarket_list:boolean};
@@ -24,6 +24,10 @@ const keyOf=(p:{kind:string;brand:string;name:string;part_number:string})=>`${p.
 
 // The Ask BAK line hands its search to this screen.
 let pending='';const waiting=new Set<(q:string)=>void>();
+export const SOURCE:PartnerSource=Platform.OS==='android'?'android':'ios';
+let partnersLoaded=false;
+/** Once per app run: the server's current partner list, so links follow it. A failure keeps the built-in list. */
+export function loadPartners(){if(partnersLoaded)return;partnersLoaded=true;api<{partners:unknown}>('/api/partners').then(r=>setPartners(r.partners)).catch(()=>{partnersLoaded=false;});}
 export function openFindPart(query:string,go:()=>void){pending=query;go();waiting.forEach(f=>f(query));}
 
 const SOFT='#9aa2ae',EDGE='#2a2f39';
@@ -43,9 +47,10 @@ const money=(n:number)=>'$'+(Number.isInteger(n)?String(n):n.toFixed(2));
 const firstNumber=(p:{part_number:string})=>p.part_number.split(/\s+/)[0]??'';
 /** Store buttons right on the card, cheapest first, with the price each store showed when BAK last checked. */
 function Buy({stores}:{stores:StoreLink[]}){
+ useEffect(loadPartners,[]);
  if(!stores.length)return <View style={[{borderRadius:12,padding:13},well]}><Text style={{color:SOFT,fontSize:13.5,lineHeight:19}}>No store on file can look this one up yet. Copy the part number for your dealer.</Text></View>;
  const sorted=[...stores].sort((x,y)=>(x.price??1e9)-(y.price??1e9));
- return <View style={{gap:8}}>{sorted.map((s,i)=><Pressable key={s.store} haptic="tap" accessibilityRole="link" accessibilityLabel={`Open this part at ${s.store}${s.price?`, ${money(s.price)} when last checked`:''}`} onPress={()=>{void Linking.openURL(partnerUrl(s.url)).catch(()=>{});}}
+ return <View style={{gap:8}}>{sorted.map((s,i)=><Pressable key={s.store} haptic="tap" accessibilityRole="link" accessibilityLabel={`Open this part at ${s.store}${s.price?`, ${money(s.price)} when last checked`:''}`} onPress={()=>{void Linking.openURL(partnerUrl(s.url,SOURCE)).catch(()=>{});}}
   style={({pressed})=>[{minHeight:44,paddingHorizontal:14,borderRadius:12,flexDirection:'row',alignItems:'center',gap:10},raisedLift,{shadowRadius:6,shadowOffset:{width:0,height:3}},pressed&&{transform:[{translateY:1}]}]}>
   {({pressed})=><><RaisedFace radius={12} pressed={pressed} tint={i===0?'blue':undefined}/><Text style={{flex:1,color:'#f2f4f7',fontSize:14.5,fontWeight:'700'}}>{s.how==='listing'?s.store:`Search ${s.store}`}</Text>{!!s.price&&<Text style={{color:'#fff',fontSize:15,fontWeight:'800'}}>{money(s.price)}</Text>}<Icon name="arrowRight" size={15} color="#d5deee" weight={2.1}/></>}</Pressable>)}</View>;
 }

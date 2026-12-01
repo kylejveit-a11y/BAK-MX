@@ -45,6 +45,8 @@ import {handleFuelProfiles} from './fuel-profiles.ts';
 import {exchangeAppleCode,revokeAppleSignIn} from './apple-sign-in.ts';
 import {handleNotifications,handleNotificationCron} from './notifications.ts';
 import {handleModeration} from './moderation.ts';
+import {DEFAULT_PARTNERS} from '../shared/store-partner.ts';
+import {handleEvalCatalog} from './store-catalog.ts';
 import {handleEval,handleEvalPhotoEdit} from './eval-access.ts';
 import {proceduresForBike} from '../shared/procedures.ts';
 import {exactBikeScope} from '../shared/bike-identity.ts';
@@ -69,6 +71,7 @@ async function route(req:Request):Promise<Response>{const url=new URL(req.url),o
  if(path==='/api/mobile/webhook'&&method==='POST')return await handleMobileBilling(req,null)??json({error:'Not found'},404);
  if(path==='/api/eval/ask'&&method==='POST')return await handleEval(req);
  if(path==='/api/eval/photo-edit'&&method==='POST')return await handleEvalPhotoEdit(req);
+ if(path==='/api/eval/catalog'&&method==='POST')return await handleEvalCatalog(req);
  // Vercel Cron: scheduled notifications. Checked against CRON_SECRET, not a rider's sign-in.
  if(path==='/api/cron/notifications'&&(method==='GET'||method==='POST')){const res=await handleNotificationCron(req);if(res.status<400){await clearFinishedShares();await runInviteCron().catch(()=>{});}return res;}
  // Ride safety: every minute, alert the contacts of riders 30 minutes past their back-by time. Same cron secret.
@@ -83,6 +86,8 @@ async function route(req:Request):Promise<Response>{const url=new URL(req.url),o
   }
   return json(r);
  }
+ // Store partner links: which stores' links go through a partner address. STORE_PARTNERS=off turns them all back into plain links.
+ if(path==='/api/partners'&&method==='GET')return json({partners:process.env.STORE_PARTNERS==='off'?[]:DEFAULT_PARTNERS});
  // Safety share link: the public page reads it with no sign-in (the link's secret is the key).
  if(path==='/api/share'&&method==='GET')return await handlePublicShare(url);
  const {db,user,token}=await authenticate(req);

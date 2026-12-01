@@ -8,7 +8,7 @@ import {ArrowUpRight,Check,ChevronRight,Search} from 'lucide-react';
 import './parts-shop.css';
 import {api} from './client';
 import type {Bike} from '../shared/types';
-import {PARTNER_NOTE,partnerUrl} from '../shared/store-partner';
+import {PARTNER_NOTE,partnerUrl,setPartners} from '../shared/store-partner';
 import {chatParts,type FoundPart,type StoreLink} from '../shared/parts-hunter';
 
 type Found={query:string;factory:FoundPart[];aftermarket:FoundPart[];has_factory_list:boolean;has_aftermarket_list:boolean};
@@ -21,6 +21,9 @@ export const partsOfferOn=()=>{try{return localStorage.getItem(OFFER_KEY)!=='off
 
 let pending='';
 /** From the Ask BAK line: remember the search and ask the app to open Specs and parts. */
+let partnersLoaded=false;
+/** Once per visit: the server's current partner list, so links follow it. A failure keeps the built-in list. */
+function loadPartners(){if(partnersLoaded)return;partnersLoaded=true;api<{partners:unknown}>('/partners').then(r=>setPartners(r.partners)).catch(()=>{partnersLoaded=false;});}
 export function openFindPart(query:string){pending=query;window.dispatchEvent(new CustomEvent('bak:find-part',{detail:query}));}
 
 const money=(n:number)=>'$'+(Number.isInteger(n)?String(n):n.toFixed(2));
@@ -28,9 +31,10 @@ const tidy=(name:string)=>name===name.toUpperCase()&&/[A-Z]/.test(name)?name.toL
 const firstNumber=(p:{part_number:string})=>p.part_number.split(/\s+/)[0]??'';
 /** Store buttons right on the card: cheapest first, price on the button when one is on file. */
 function Buy({stores}:{stores:StoreLink[]}){
+ useEffect(loadPartners,[]);
  if(!stores.length)return <p className="ps-nostore">No store on file can look this one up yet. Copy the part number for your dealer.</p>;
  const sorted=[...stores].sort((a,b)=>(a.price??1e9)-(b.price??1e9));
- return <div className="ps-buy">{sorted.map((s,i)=><a key={s.store} className={i===0?'first':''} href={partnerUrl(s.url)} target="_blank" rel="noreferrer" aria-label={`Open this part at ${s.store}${s.price?`, ${money(s.price)} when last checked`:''}`}><span>{s.how==='listing'?s.store:`Search ${s.store}`}</span>{s.price?<b>{money(s.price)}</b>:null}<ArrowUpRight size={14} aria-hidden/></a>)}</div>;
+ return <div className="ps-buy">{sorted.map((s,i)=><a key={s.store} className={i===0?'first':''} href={partnerUrl(s.url,'web')} target="_blank" rel="noreferrer" aria-label={`Open this part at ${s.store}${s.price?`, ${money(s.price)} when last checked`:''}`}><span>{s.how==='listing'?s.store:`Search ${s.store}`}</span>{s.price?<b>{money(s.price)}</b>:null}<ArrowUpRight size={14} aria-hidden/></a>)}</div>;
 }
 function Copy({text}:{text:string}){const [done,setDone]=useState(false);return <button type="button" className="ps-copy" onClick={()=>{void navigator.clipboard?.writeText(text).then(()=>{setDone(true);setTimeout(()=>setDone(false),1400);}).catch(()=>{});}}>{done?'Copied':'Copy'}</button>;}
 function Product({p,saved,onSave,busy}:{p:FoundPart;saved:boolean;onSave:()=>void;busy:boolean}){
