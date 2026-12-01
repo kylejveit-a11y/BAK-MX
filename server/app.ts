@@ -46,7 +46,7 @@ import {exchangeAppleCode,revokeAppleSignIn} from './apple-sign-in.ts';
 import {handleNotifications,handleNotificationCron} from './notifications.ts';
 import {handleModeration} from './moderation.ts';
 import {DEFAULT_PARTNERS} from '../shared/store-partner.ts';
-import {handleEvalCatalog} from './store-catalog.ts';
+import {handleEvalCatalog,syncStoreCatalog} from './store-catalog.ts';
 import {handleEval,handleEvalPhotoEdit} from './eval-access.ts';
 import {proceduresForBike} from '../shared/procedures.ts';
 import {exactBikeScope} from '../shared/bike-identity.ts';
@@ -74,6 +74,11 @@ async function route(req:Request):Promise<Response>{const url=new URL(req.url),o
  if(path==='/api/eval/catalog'&&method==='POST')return await handleEvalCatalog(req);
  // Vercel Cron: scheduled notifications. Checked against CRON_SECRET, not a rider's sign-in.
  if(path==='/api/cron/notifications'&&(method==='GET'||method==='POST')){const res=await handleNotificationCron(req);if(res.status<400){await clearFinishedShares();await runInviteCron().catch(()=>{});}return res;}
+ // Store catalogue: copy the partner store's products in, a slice per run, once a day.
+ if(path==='/api/cron/store-catalog'&&(method==='GET'||method==='POST')){
+  if(!cronAuthorized(req.headers.get('authorization'),process.env.CRON_SECRET))return json({error:'Not authorized'},401);
+  return json(await syncStoreCatalog());
+ }
  // Ride safety: every minute, alert the contacts of riders 30 minutes past their back-by time. Same cron secret.
  if(path==='/api/cron/ride-safety'&&(method==='GET'||method==='POST')){
   if(!cronAuthorized(req.headers.get('authorization'),process.env.CRON_SECRET))return json({error:'Not authorized'},401);
