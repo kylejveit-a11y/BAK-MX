@@ -8,6 +8,7 @@ import {ArrowUpRight,Check,ChevronRight,Search} from 'lucide-react';
 import './parts-shop.css';
 import {api} from './client';
 import type {Bike} from '../shared/types';
+import {PARTNER_NOTE,partnerUrl} from '../shared/store-partner';
 import {chatParts,type FoundPart,type StoreLink} from '../shared/parts-hunter';
 
 type Found={query:string;factory:FoundPart[];aftermarket:FoundPart[];has_factory_list:boolean;has_aftermarket_list:boolean};
@@ -29,7 +30,7 @@ const firstNumber=(p:{part_number:string})=>p.part_number.split(/\s+/)[0]??'';
 function Buy({stores}:{stores:StoreLink[]}){
  if(!stores.length)return <p className="ps-nostore">No store on file can look this one up yet. Copy the part number for your dealer.</p>;
  const sorted=[...stores].sort((a,b)=>(a.price??1e9)-(b.price??1e9));
- return <div className="ps-buy">{sorted.map((s,i)=><a key={s.store} className={i===0?'first':''} href={s.url} target="_blank" rel="noreferrer" aria-label={`Open this part at ${s.store}${s.price?`, ${money(s.price)} when last checked`:''}`}><span>{s.how==='listing'?s.store:`Search ${s.store}`}</span>{s.price?<b>{money(s.price)}</b>:null}<ArrowUpRight size={14} aria-hidden/></a>)}</div>;
+ return <div className="ps-buy">{sorted.map((s,i)=><a key={s.store} className={i===0?'first':''} href={partnerUrl(s.url)} target="_blank" rel="noreferrer" aria-label={`Open this part at ${s.store}${s.price?`, ${money(s.price)} when last checked`:''}`}><span>{s.how==='listing'?s.store:`Search ${s.store}`}</span>{s.price?<b>{money(s.price)}</b>:null}<ArrowUpRight size={14} aria-hidden/></a>)}</div>;
 }
 function Copy({text}:{text:string}){const [done,setDone]=useState(false);return <button type="button" className="ps-copy" onClick={()=>{void navigator.clipboard?.writeText(text).then(()=>{setDone(true);setTimeout(()=>setDone(false),1400);}).catch(()=>{});}}>{done?'Copied':'Copy'}</button>;}
 function Product({p,saved,onSave,busy}:{p:FoundPart;saved:boolean;onSave:()=>void;busy:boolean}){
@@ -127,7 +128,7 @@ export function FindPart({bike}:{bike?:Bike}){
    <ul>{found.factory.map(p=><FactoryRow key={keyOf(p)} p={p} busy={busy} saved={savedKeys.has(keyOf(p))} onSave={()=>void save(p)}/>)}</ul>
    <p className="subtle">One search can list a few versions of a part. Match the part number to the one on your bike, or open the Diagrams tab to see where it sits.</p></details>}
 
-  {(system||found)&&!none&&<p className="ps-fine">Prices are what each store showed when BAK last checked, and they change. The store’s page has today’s price and stock. Check the fit for your year there before you order. BAK earns nothing from these links.</p>}
+  {(system||found)&&!none&&<p className="ps-fine">Prices are what each store showed when BAK last checked, and they change. The store’s page has today’s price and stock. Check the fit for your year there before you order. {PARTNER_NOTE}</p>}
 
   {!!saved.length&&<div className="ps-saved"><h3 className="ps-sub">My list ({saved.length})</h3>
    <ul>{saved.map(s=><li key={s.id} className="ps-frow"><div><b>{s.kind==='aftermarket'?`${s.brand} ${s.name}`:tidy(s.name)}</b>{!!s.part_number&&<span className="ps-pn">Part no. {firstNumber(s)} <Copy text={firstNumber(s)}/></span>}</div>
@@ -156,6 +157,6 @@ export function PartOfferLine({bikeId,query,msg='',answer=''}:{bikeId:string;que
     {stores[0]?<Buy stores={[stores[0]]}/>:null}
    </div>;})}
   <p style={{margin:0}}><button type="button" style={{...linkBtn,fontWeight:600,opacity:0.8,textDecoration:'underline'}} onClick={()=>openFindPart(query||found.query)}>{!msg&&total>shown.length?`See all ${total} parts that fit`:'Open the parts finder'}</button></p>
-  <p style={{margin:0,fontSize:12,opacity:0.6}}>Prices are what each store showed when BAK last checked. Check the fit for your year on the store’s page before you order.</p>
+  <p style={{margin:0,fontSize:12,opacity:0.6}}>Prices are what each store showed when BAK last checked. Check the fit for your year on the store’s page before you order. {PARTNER_NOTE}</p>
  </div>;
 }

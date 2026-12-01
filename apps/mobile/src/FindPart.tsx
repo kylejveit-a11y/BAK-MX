@@ -13,6 +13,7 @@ import {Pressable} from './Touch';
 import {RaisedFace,raisedLift,well} from './Raised';
 import {copyText} from './copy';
 import type {Bike} from '../../../shared/types';
+import {PARTNER_NOTE,partnerUrl} from '../../../shared/store-partner';
 import {chatParts,type FoundPart,type StoreLink} from '../../../shared/parts-hunter';
 
 type Found={query:string;system?:string;types?:{label:string;count:number}[];factory:FoundPart[];aftermarket:FoundPart[];has_factory_list:boolean;has_aftermarket_list:boolean};
@@ -44,7 +45,7 @@ const firstNumber=(p:{part_number:string})=>p.part_number.split(/\s+/)[0]??'';
 function Buy({stores}:{stores:StoreLink[]}){
  if(!stores.length)return <View style={[{borderRadius:12,padding:13},well]}><Text style={{color:SOFT,fontSize:13.5,lineHeight:19}}>No store on file can look this one up yet. Copy the part number for your dealer.</Text></View>;
  const sorted=[...stores].sort((x,y)=>(x.price??1e9)-(y.price??1e9));
- return <View style={{gap:8}}>{sorted.map((s,i)=><Pressable key={s.store} haptic="tap" accessibilityRole="link" accessibilityLabel={`Open this part at ${s.store}${s.price?`, ${money(s.price)} when last checked`:''}`} onPress={()=>{void Linking.openURL(s.url).catch(()=>{});}}
+ return <View style={{gap:8}}>{sorted.map((s,i)=><Pressable key={s.store} haptic="tap" accessibilityRole="link" accessibilityLabel={`Open this part at ${s.store}${s.price?`, ${money(s.price)} when last checked`:''}`} onPress={()=>{void Linking.openURL(partnerUrl(s.url)).catch(()=>{});}}
   style={({pressed})=>[{minHeight:44,paddingHorizontal:14,borderRadius:12,flexDirection:'row',alignItems:'center',gap:10},raisedLift,{shadowRadius:6,shadowOffset:{width:0,height:3}},pressed&&{transform:[{translateY:1}]}]}>
   {({pressed})=><><RaisedFace radius={12} pressed={pressed} tint={i===0?'blue':undefined}/><Text style={{flex:1,color:'#f2f4f7',fontSize:14.5,fontWeight:'700'}}>{s.how==='listing'?s.store:`Search ${s.store}`}</Text>{!!s.price&&<Text style={{color:'#fff',fontSize:15,fontWeight:'800'}}>{money(s.price)}</Text>}<Icon name="arrowRight" size={15} color="#d5deee" weight={2.1}/></>}</Pressable>)}</View>;
 }
@@ -80,7 +81,7 @@ function Row({label,children}:{label:string;children:React.ReactNode}){return <V
 type Overview={systems:{key:string;label:string;hint:string;count:number;types:string[]}[];has_aftermarket_list:boolean};
 type Shop=Found&{brands?:{name:string;count:number}[];total?:number;guide?:{what:string;kinds:{name:string;plain:string}[]}};
 const SORTS:[string,string][]=[['type','Kind of part'],['price_low','Price: low first'],['price_high','Price: high first'],['brand','Brand A to Z']];
-const FINE='Prices are what each store showed when BAK last checked, and they change. The store’s page has today’s price and stock. Check the fit for your year there before you order. BAK earns nothing from these links.';
+const FINE='Prices are what each store showed when BAK last checked, and they change. The store’s page has today’s price and stock. Check the fit for your year there before you order.'+' '+PARTNER_NOTE;
 
 const savedUrl=(id:string)=>'/api/saved-parts?bike_id='+id;
 /** Parts › Find, laid out like a parts store (2026-11-28 overhaul): shop by area of the bike, real names, prices and the
@@ -216,6 +217,6 @@ export function PartOfferLine({bikeId,query,msg='',answer='',onOpen}:{bikeId:str
     {best?<Buy stores={[best]}/>:!!n&&<CopyNumber n={n}/>}
    </View>;})}
   <LinkAction muted title={!msg&&total>shown.length?`See all ${total} parts that fit`:'Open the parts finder'} onPress={()=>onOpen(query||found.query)}/>
-  <Text style={{color:SOFT,fontSize:12,lineHeight:17}}>Prices are what each store showed when BAK last checked. Check the fit for your year on the store’s page before you order.</Text>
+  <Text style={{color:SOFT,fontSize:12,lineHeight:17}}>Prices are what each store showed when BAK last checked. Check the fit for your year on the store’s page before you order. {PARTNER_NOTE}</Text>
  </View>;
 }

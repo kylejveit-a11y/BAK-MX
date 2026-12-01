@@ -1,6 +1,6 @@
 # BAK MX Privacy Policy
 
-Effective date: November 30, 2026
+Effective date: December 1, 2026
 
 BAK MX is operated by Kyle Veit, Tarpon Springs, Florida, USA ("BAK MX", "we", "us"). This policy explains what we collect
 when you use the BAK MX app for iPhone and Android and the website at bakmx.com, how we use it, and the choices you have.
@@ -80,6 +80,11 @@ Service providers that run BAK MX for us, only as needed: Supabase (database, fi
 OpenAI (writing Ask BAK answers, voice conversations you start and photo edits you ask for), RevenueCat, Apple and Google (App Store and Google Play purchases) and Stripe (web purchases). Other riders see what
 you post in the community (profile, posts, comments, events) and the messages you send them. We may disclose information when
 the law requires it or to protect riders and the service.
+
+**Store links.** Parts pages link to stores that sell the part. Some of those links go through the store's partner
+address, so the store knows the visit came from BAK MX, and BAK MX may earn a commission if you buy. You pay the same
+price. The link carries only the page you are opening: we do not send the store your name, email, bike or any account
+information. Once you are on a store's site, its own privacy policy applies.
 
 ## Your choices and rights
 
