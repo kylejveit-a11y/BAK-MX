@@ -8,7 +8,7 @@ const json=(data:unknown,status=200)=>new Response(JSON.stringify(data),{status,
 import {evalToken} from './eval-access.ts';
 import {adminDb,checked} from './database.ts';
 import type {FoundPart,StoreLink} from '../shared/parts-hunter.ts';
-import type {PartnerSource} from '../shared/store-partner.ts';
+import {partnerUrl,type PartnerSource} from '../shared/store-partner.ts';
 
 const BASE='https://api.impact.com';
 export const catalogConfigured=()=>Boolean(process.env.IMPACT_ACCOUNT_SID&&process.env.IMPACT_AUTH_TOKEN);
@@ -54,11 +54,16 @@ type SyncRow={store:string;run_started_at:string|null;cursor:string|null;items_s
 export const mpnKey=(pn:string)=>pn.toUpperCase().replace(/[^A-Z0-9]/g,'');
 const money=(v?:string)=>{const n=Number(v);return v&&Number.isFinite(n)&&n>0&&n<100000?n:null;};
 const HTTPS=/^https:\/\/[^\s"'<>]+$/;
+/** The store's own page for a product, as a lookup key: the page's path, lower case ('ride-engineering-brake-line'). */
+export function pageKey(url:string):string{
+ try{let u=new URL(url);const inner=u.searchParams.get('u');if(inner&&/^https:\/\//.test(inner))u=new URL(inner);
+  return /(^|\.)motosport\.com$/i.test(u.host)?decodeURIComponent(u.pathname).replace(/^\/+|\/+$/g,'').toLowerCase().slice(0,200):'';}catch{return '';}
+}
 export function catalogRow(i:Item,seen:string){
  const sku=String(i.CatalogItemId??'').trim(),name=String(i.Name??'').trim(),url=String(i.Url??'').trim();
  if(!sku||!name||!HTTPS.test(url)||sku.length>80)return null;
  const mpn=String(i.Mpn??'').trim().slice(0,80),image=String(i.ImageUrl??'').trim();
- return {store:STORE,sku,parent_sku:String(i.ParentSku??'').trim().slice(0,80),name:name.slice(0,300),mpn,mpn_key:mpnKey(mpn),image_url:HTTPS.test(image)?image:'',price:money(i.CurrentPrice),list_price:money(i.OriginalPrice),in_stock:i.StockAvailability==='InStock',url,category:String(i.Category??'').slice(0,80),subcategory:String(i.SubCategory??'').slice(0,80),seen_at:seen};
+ return {store:STORE,sku,parent_sku:String(i.ParentSku??'').trim().slice(0,80),name:name.slice(0,300),mpn,mpn_key:mpnKey(mpn),image_url:HTTPS.test(image)?image:'',price:money(i.CurrentPrice),list_price:money(i.OriginalPrice),in_stock:i.StockAvailability==='InStock',url,page_key:pageKey(url),category:String(i.Category??'').slice(0,80),subcategory:String(i.SubCategory??'').slice(0,80),seen_at:seen};
 }
 /** One step of the copy: starts a run when the last one is older than 20 hours, then reads pages until the time budget
  *  is used and remembers where it stopped. When the last page is in, products the run did not see are marked out of stock. */
@@ -96,7 +101,7 @@ export async function syncStoreCatalog(force=false):Promise<{state:string;items_
 
 // ---- Putting the catalogue on the part cards. A part on file gets the store's photo, today's price and stock only
 // when the catalogue has that exact maker part number; nothing is matched by name, so nothing is guessed.
-type CatRow={sku:string;name:string;mpn_key:string;image_url:string;price:number|null;list_price:number|null;in_stock:boolean;url:string;category:string};
+type CatRow={sku:string;name:string;mpn_key:string;page_key?:string;image_url:string;price:number|null;list_price:number|null;in_stock:boolean;url:string;category:string};
 const MAKERS=['honda','yamaha','kawasaki','suzuki','ktm','husqvarna','gasgas','gas gas','triumph','beta','cobra','polaris','can-am','harley'];
 const GROUP:Record<string,string[]>={ktm:['ktm','husqvarna','gasgas','gas gas'],husqvarna:['ktm','husqvarna','gasgas','gas gas'],gasgas:['ktm','husqvarna','gasgas','gas gas']};
 const flat=(s:string)=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g,'');
@@ -141,10 +146,20 @@ export function numberKeys(p:Pick<FoundPart,'part_number'|'numbers'>):string[]{
 const plainPage=(url:string)=>{try{const u=new URL(url).searchParams.get('u');return u&&/^https:\/\/(www\.)?motosport\.com\//.test(u)?u:url;}catch{return url;}};
 export function applyCatalog(parts:FoundPart[],rows:CatRow[],source:PartnerSource,partnersOn=true):FoundPart[]{
  const byKey=new Map<string,CatRow[]>();for(const r of rows){const l=byKey.get(r.mpn_key);if(l)l.push(r);else byKey.set(r.mpn_key,[r]);}
+ const byPage=new Map<string,CatRow[]>();for(const r of rows)if(r.page_key){const l=byPage.get(r.page_key);if(l)l.push(r);else byPage.set(r.page_key,[r]);}
  return parts.map(p=>{
   const keys=numberKeys(p);
   const hits=keys.flatMap(k=>byKey.get(k)??[]).filter(r=>sameProduct(p,r)&&r.price!==null);
-  if(!hits.length)return p;
+  if(!hits.length){
+   // No number in common, but the part already has this store's page on file: the same page in the catalogue is the same product.
+   const own=p.stores.find(s=>s.store==='MotoSport'&&s.how==='listing'),slug=own?pageKey(own.url):'';
+   const same=slug&&!slug.startsWith('oem-parts/')?(byPage.get(slug)??[]).filter(r=>r.price!==null):[];
+   if(!own||!same.length)return p;
+   const price=Math.min(...same.map(r=>r.price!)),inStock=same.some(r=>r.in_stock),image=p.kind==='aftermarket'?(same.find(r=>r.image_url)?.image_url??''):'';
+   const stores=[{...own,url:partnersOn?partnerUrl(own.url,source):own.url,price,in_stock:inStock},...p.stores.filter(s=>s!==own)];
+   const all=stores.map(s=>s.price).filter((n):n is number=>typeof n==='number');
+   return {...p,stores,...(image?{image}:{}),price_from:Math.min(...all)} as FoundPart;
+  }
   // The first number on file is the product itself; other numbers are its sizes and versions.
   const first=hits.filter(r=>r.mpn_key===keys[0]),pool=first.length?first:hits;
   const best=[...pool].sort((a,b)=>Number(b.in_stock)-Number(a.in_stock)||(a.price??1e9)-(b.price??1e9))[0];
@@ -160,9 +175,10 @@ export async function withCatalog(parts:FoundPart[],source:PartnerSource|null):P
  if(!source||!parts.length)return parts;
  try{
   const keys=[...new Set(parts.flatMap(numberKeys))].slice(0,900);
-  if(!keys.length)return parts;
   const db=adminDb(),rows:CatRow[]=[];
-  for(let i=0;i<keys.length;i+=200)rows.push(...((checked(await db.from('store_catalog_items').select('sku,name,mpn_key,image_url,price,list_price,in_stock,url,category').eq('store',STORE).in('mpn_key',keys.slice(i,i+200)).limit(2000))??[]) as CatRow[]));
+  for(let i=0;i<keys.length;i+=200)rows.push(...((checked(await db.from('store_catalog_items').select('sku,name,mpn_key,page_key,image_url,price,list_price,in_stock,url,category').eq('store',STORE).in('mpn_key',keys.slice(i,i+200)).limit(2000))??[]) as CatRow[]));
+  const pages=[...new Set(parts.flatMap(p=>p.stores.filter(s=>s.store==='MotoSport'&&s.how==='listing').map(s=>pageKey(s.url))).filter(k=>k&&!k.startsWith('oem-parts/')))].slice(0,300);
+  for(let i=0;i<pages.length;i+=100)rows.push(...((checked(await db.from('store_catalog_items').select('sku,name,mpn_key,page_key,image_url,price,list_price,in_stock,url,category').eq('store',STORE).in('page_key',pages.slice(i,i+100)).limit(2000))??[]) as CatRow[]));
   return applyCatalog(parts,rows,source,process.env.STORE_PARTNERS!=='off');
  }catch(e){console.error('[store-catalog] cards',String((e as Error)?.message??e));return parts;}
 }

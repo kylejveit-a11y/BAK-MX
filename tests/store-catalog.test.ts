@@ -38,3 +38,17 @@ test('factory parts match only the same maker family and never show the parts-ba
  const [hit]=applyCatalog([f],[row({name:'KTM Genuine Wiring Harness',mpn_key:'A46011075100',category:'OEM',image_url:'https://content.motosport.com/label.jpg',in_stock:false})],'web',false);
  assert.equal(hit.image,undefined);assert.equal(hit.stores[0].in_stock,false);assert.equal(hit.stores[0].url,'https://www.motosport.com/p');
 });
+import {pageKey,numberKeys} from '../server/store-catalog.ts';
+test('a part with the store page on file takes photo, price and stock from the same page in the catalogue',()=>{
+ assert.equal(pageKey('https://motosport.sjv.io/c/1/2/3?prodsku=S&u=https%3A%2F%2Fwww.motosport.com%2FRide-Engineering-Brake-Line%3Fvariant%3DX'),'ride-engineering-brake-line');
+ assert.equal(pageKey('https://example.com/x'),'');
+ const p:FoundPart={kind:'aftermarket',brand:'Ride Engineering',name:'Brake Line',part_number:'BL-0000',numbers:['BL-0000'],where:'brakes',stores:[{store:'MotoSport',url:'https://www.motosport.com/ride-engineering-brake-line',how:'listing'}]};
+ const rows=[row({name:'Ride Engineering Front Brake Line - Clear',mpn_key:'ZZZ1',page_key:'ride-engineering-brake-line',price:64.95,in_stock:false,image_url:'https://content.motosport.com/b.jpg'}),row({name:'Ride Engineering Front Brake Line - Black',mpn_key:'ZZZ2',page_key:'ride-engineering-brake-line',price:59.95,in_stock:true})];
+ const [hit]=applyCatalog([p],rows,'web');
+ assert.equal(hit.stores[0].price,59.95);assert.equal(hit.stores[0].in_stock,true);assert.equal(hit.image,'https://content.motosport.com/b.jpg');
+ assert.match(hit.stores[0].url,/^https:\/\/motosport\.sjv\.io\/R0M9G9\?subId1=web&u=/);
+});
+test('numbers printed in groups or with slashes are tried every sensible way',()=>{
+ const k=numberKeys({part_number:'FXAF 10001 55NO',numbers:['011396/11396','8483700002 8483700003']});
+ for(const want of ['FXAF1000155NO','011396','11396','8483700002','8483700003'])assert.ok(k.includes(want),want);
+});
