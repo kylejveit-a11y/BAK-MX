@@ -126,12 +126,23 @@ export function brandNames(brand:string):string[]{
  }
  return [...out];
 }
+/** Every way this part's numbers may be written as one catalogue key. Numbers on file are separated by spaces,
+ *  commas or slashes, but some makers print one number in groups ('FXAF 10001 55NO'), so neighbouring groups are also
+ *  tried joined. The first key is always the first number on file. */
+export function numberKeys(p:Pick<FoundPart,'part_number'|'numbers'>):string[]{
+ const out:string[]=[];
+ for(const text of [p.part_number,...(p.numbers??[])])for(const seg of text.split(/[,;\/]+/)){
+  const t=seg.trim().split(/\s+/).map(mpnKey).filter(Boolean);
+  for(let i=0;i<t.length;i++){out.push(t[i]);if(i+1<t.length)out.push(t[i]+t[i+1]);if(i+2<t.length)out.push(t[i]+t[i+1]+t[i+2]);}
+ }
+ return [...new Set(out.filter(k=>k.length>=5&&k.length<=40))];
+}
 /** The plain store page behind a tracking link, for when partner links are switched off. */
 const plainPage=(url:string)=>{try{const u=new URL(url).searchParams.get('u');return u&&/^https:\/\/(www\.)?motosport\.com\//.test(u)?u:url;}catch{return url;}};
 export function applyCatalog(parts:FoundPart[],rows:CatRow[],source:PartnerSource,partnersOn=true):FoundPart[]{
  const byKey=new Map<string,CatRow[]>();for(const r of rows){const l=byKey.get(r.mpn_key);if(l)l.push(r);else byKey.set(r.mpn_key,[r]);}
  return parts.map(p=>{
-  const keys=[...new Set([...(p.numbers??[]).flatMap(n=>n.split(/[\s\/]+/)),...p.part_number.split(/[\s,\/]+/)].map(mpnKey).filter(k=>k.length>=5))];
+  const keys=numberKeys(p);
   const hits=keys.flatMap(k=>byKey.get(k)??[]).filter(r=>sameProduct(p,r)&&r.price!==null);
   if(!hits.length)return p;
   // The first number on file is the product itself; other numbers are its sizes and versions.
@@ -148,7 +159,7 @@ export function applyCatalog(parts:FoundPart[],rows:CatRow[],source:PartnerSourc
 export async function withCatalog(parts:FoundPart[],source:PartnerSource|null):Promise<FoundPart[]>{
  if(!source||!parts.length)return parts;
  try{
-  const keys=[...new Set(parts.flatMap(p=>[...(p.numbers??[]).flatMap(n=>n.split(/[\s\/]+/)),...p.part_number.split(/[\s,\/]+/)]).map(mpnKey).filter(k=>k.length>=5))].slice(0,600);
+  const keys=[...new Set(parts.flatMap(numberKeys))].slice(0,900);
   if(!keys.length)return parts;
   const db=adminDb(),rows:CatRow[]=[];
   for(let i=0;i<keys.length;i+=200)rows.push(...((checked(await db.from('store_catalog_items').select('sku,name,mpn_key,image_url,price,list_price,in_stock,url,category').eq('store',STORE).in('mpn_key',keys.slice(i,i+200)).limit(2000))??[]) as CatRow[]));
