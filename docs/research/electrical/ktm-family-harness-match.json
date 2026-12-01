@@ -1,0 +1,335 @@
+{
+ "checked": "2026-12-01",
+ "basis": "Factory parts lists on file (part_catalogs / parts). A bike is listed only when its main wiring harness part number AND its engine control unit part number are both identical to the KTM bikes whose wiring diagram is on file. Revised harness numbers (A46011075000 in 2023, A44011075100 in 2023, A44011075300 in 2026-2027) and the enduro harnesses (A45011175000, A49011275000, A49011075000) are different parts and are not carried.",
+ "four_stroke": {
+  "main_harness": "A46011075100",
+  "engine_control_unit": "79641031000",
+  "source_rows": [
+   "w-k1-001",
+   "w-k1-002",
+   "w-k1-003",
+   "w-k1-004",
+   "w-k1-005"
+  ],
+  "bikes": [
+   [
+    "GasGas",
+    "EX 250F",
+    2024
+   ],
+   [
+    "GasGas",
+    "EX 250F",
+    2025
+   ],
+   [
+    "GasGas",
+    "EX 350F",
+    2024
+   ],
+   [
+    "GasGas",
+    "EX 350F",
+    2025
+   ],
+   [
+    "GasGas",
+    "EX 450F",
+    2024
+   ],
+   [
+    "GasGas",
+    "MC 250F",
+    2024
+   ],
+   [
+    "GasGas",
+    "MC 250F",
+    2025
+   ],
+   [
+    "GasGas",
+    "MC 350F",
+    2024
+   ],
+   [
+    "GasGas",
+    "MC 450F",
+    2024
+   ],
+   [
+    "GasGas",
+    "MC 450F",
+    2025
+   ],
+   [
+    "GasGas",
+    "MC 450F",
+    2026
+   ],
+   [
+    "Husqvarna",
+    "FC 250",
+    2024
+   ],
+   [
+    "Husqvarna",
+    "FC 250",
+    2025
+   ],
+   [
+    "Husqvarna",
+    "FC 250",
+    2026
+   ],
+   [
+    "Husqvarna",
+    "FC 250",
+    2027
+   ],
+   [
+    "Husqvarna",
+    "FC 350",
+    2024
+   ],
+   [
+    "Husqvarna",
+    "FC 350",
+    2025
+   ],
+   [
+    "Husqvarna",
+    "FC 350",
+    2027
+   ],
+   [
+    "Husqvarna",
+    "FC 450",
+    2024
+   ],
+   [
+    "Husqvarna",
+    "FC 450",
+    2025
+   ],
+   [
+    "Husqvarna",
+    "FC 450",
+    2026
+   ],
+   [
+    "Husqvarna",
+    "FC 450",
+    2027
+   ],
+   [
+    "Husqvarna",
+    "FX 350",
+    2024
+   ],
+   [
+    "Husqvarna",
+    "FX 350",
+    2025
+   ],
+   [
+    "Husqvarna",
+    "FX 350",
+    2026
+   ],
+   [
+    "Husqvarna",
+    "FX 350",
+    2027
+   ],
+   [
+    "Husqvarna",
+    "FX 450",
+    2024
+   ],
+   [
+    "Husqvarna",
+    "FX 450",
+    2025
+   ],
+   [
+    "Husqvarna",
+    "FX 450",
+    2027
+   ],
+   [
+    "KTM",
+    "250 SX-F",
+    2026
+   ],
+   [
+    "KTM",
+    "250 SX-F",
+    2027
+   ],
+   [
+    "KTM",
+    "250 XC-F",
+    2026
+   ],
+   [
+    "KTM",
+    "250 XC-F",
+    2027
+   ],
+   [
+    "KTM",
+    "350 SX-F",
+    2026
+   ],
+   [
+    "KTM",
+    "350 SX-F",
+    2027
+   ],
+   [
+    "KTM",
+    "350 XC-F",
+    2027
+   ],
+   [
+    "KTM",
+    "450 SX-F",
+    2026
+   ],
+   [
+    "KTM",
+    "450 SX-F",
+    2027
+   ],
+   [
+    "KTM",
+    "450 XC-F",
+    2026
+   ],
+   [
+    "KTM",
+    "450 XC-F",
+    2027
+   ]
+  ]
+ },
+ "two_stroke": {
+  "main_harness": "A44011075200",
+  "engine_control_unit": "A45041031000",
+  "source_rows_125_150": [
+   "w-k1-006",
+   "w-k1-007",
+   "w-k1-008",
+   "w-k1-009"
+  ],
+  "source_rows_250_300": [
+   "w-k1-010",
+   "w-k1-011",
+   "w-k1-012",
+   "w-k1-013"
+  ],
+  "bikes": [
+   [
+    "GasGas",
+    "EX 250",
+    2024
+   ],
+   [
+    "GasGas",
+    "EX 250",
+    2025
+   ],
+   [
+    "GasGas",
+    "EX 300",
+    2024
+   ],
+   [
+    "GasGas",
+    "EX 300",
+    2025
+   ],
+   [
+    "GasGas",
+    "MC 125",
+    2024
+   ],
+   [
+    "GasGas",
+    "MC 125",
+    2025
+   ],
+   [
+    "GasGas",
+    "MC 250",
+    2024
+   ],
+   [
+    "GasGas",
+    "MC 250",
+    2025
+   ],
+   [
+    "Husqvarna",
+    "TC 125",
+    2024
+   ],
+   [
+    "Husqvarna",
+    "TC 125",
+    2025
+   ],
+   [
+    "Husqvarna",
+    "TC 150",
+    2025
+   ],
+   [
+    "Husqvarna",
+    "TC 250",
+    2024
+   ],
+   [
+    "Husqvarna",
+    "TC 250",
+    2025
+   ],
+   [
+    "Husqvarna",
+    "TC 300",
+    2025
+   ],
+   [
+    "Husqvarna",
+    "TX 300",
+    2024
+   ],
+   [
+    "Husqvarna",
+    "TX 300",
+    2025
+   ],
+   [
+    "KTM",
+    "125 SX",
+    2024
+   ],
+   [
+    "KTM",
+    "125 XC",
+    2024
+   ],
+   [
+    "KTM",
+    "250 XC",
+    2026
+   ],
+   [
+    "KTM",
+    "300 XC",
+    2026
+   ]
+  ]
+ }
+}
