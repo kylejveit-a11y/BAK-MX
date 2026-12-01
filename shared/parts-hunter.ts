@@ -18,6 +18,8 @@ export function termPatterns(query:string):string[]{
 const hits=(text:string,patterns:string[])=>patterns.every(p=>new RegExp(`(^|[^a-z0-9])${p}($|[^a-z0-9])`,'i').test(text));
 
 export type FoundPart={kind:'factory'|'aftermarket';brand:string;name:string;part_number:string;where:string;stores:StoreLink[];
+ /** the store's own product photo, when a partner store's catalogue has this exact part */
+ image?:string;
  /** every part number on file for this product (versions, sizes, front and rear); part_number is the first */
  numbers?:string[];
  /** which end of the bike, when the name says so */
@@ -39,7 +41,9 @@ export function positionOf(name:string):'front'|'rear'|undefined{
 const splitNumbers=(pn:string)=>[...new Set(pn.split(/[,;]\s*/).map(x=>x.trim()).filter(x=>x.length>=3&&!/-$/.test(x)))];
 export type StoreLink={store:string;url:string;how:'listing'|'search';
  /** the store's price for this product in US dollars as last checked, when on file */
- price?:number};
+ price?:number;
+ /** from the store's own catalogue, refreshed daily: whether it is in stock, and the regular price when it is on sale */
+ in_stock?:boolean;was?:number};
 /** '429.00 USD' -> 429. Only plain US-dollar prices; anything else is left out rather than guessed. */
 export function usd(price?:string):number|undefined{const m=/^\s*\$?(\d{1,5}(?:\.\d{1,2})?)\s*(USD)?\s*$/i.exec(price??'');if(!m)return undefined;const n=Number(m[1]);return n>0?n:undefined;}
 /** Where to buy. Checked by hand on 2026-11-21 with real part numbers from the parts lists on file, because a store

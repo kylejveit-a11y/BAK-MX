@@ -33,13 +33,14 @@ const firstNumber=(p:{part_number:string})=>p.part_number.split(/\s+/)[0]??'';
 function Buy({stores}:{stores:StoreLink[]}){
  useEffect(loadPartners,[]);
  if(!stores.length)return <p className="ps-nostore">No store on file can look this one up yet. Copy the part number for your dealer.</p>;
- const sorted=[...stores].sort((a,b)=>(a.price??1e9)-(b.price??1e9));
- return <div className="ps-buy">{sorted.map((s,i)=><a key={s.store} className={i===0?'first':''} href={partnerUrl(s.url,'web')} target="_blank" rel="noreferrer" aria-label={`Open this part at ${s.store}${s.price?`, ${money(s.price)} when last checked`:''}`}><span>{s.how==='listing'?s.store:`Search ${s.store}`}</span>{s.price?<b>{money(s.price)}</b>:null}<ArrowUpRight size={14} aria-hidden/></a>)}</div>;
+ const sorted=[...stores].sort((a,b)=>Number(a.in_stock===false)-Number(b.in_stock===false)||(a.price??1e9)-(b.price??1e9));
+ return <div className="ps-buy">{sorted.map((s,i)=><a key={s.store} className={i===0?'first':''} href={partnerUrl(s.url,'web')} target="_blank" rel="noreferrer" aria-label={`Open this part at ${s.store}${s.price?`, ${money(s.price)} when last checked`:''}${s.in_stock===false?', out of stock':''}`}><span>{s.how==='listing'?s.store:`Search ${s.store}`}{s.in_stock===true&&<small className="ps-stock">In stock</small>}{s.in_stock===false&&<small className="ps-stock out">Out of stock</small>}</span>{s.was?<s className="ps-was">{money(s.was)}</s>:null}{s.price?<b>{money(s.price)}</b>:null}<ArrowUpRight size={14} aria-hidden/></a>)}</div>;
 }
 function Copy({text}:{text:string}){const [done,setDone]=useState(false);return <button type="button" className="ps-copy" onClick={()=>{void navigator.clipboard?.writeText(text).then(()=>{setDone(true);setTimeout(()=>setDone(false),1400);}).catch(()=>{});}}>{done?'Copied':'Copy'}</button>;}
 function Product({p,saved,onSave,busy}:{p:FoundPart;saved:boolean;onSave:()=>void;busy:boolean}){
  const n=firstNumber(p),more=(p.numbers?.length??0)>1||p.part_number.includes(' ');
  return <article className="ps-card">
+  {p.image&&<div className="ps-photo"><img src={p.image} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={e=>{(e.currentTarget.parentElement as HTMLElement).style.display='none';}}/></div>}
   <div className="ps-card-top"><span className="ps-brand">{p.brand}</span>{p.price_from!==undefined&&<span className="ps-price">{p.stores.filter(s=>s.price).length>1?'From ':''}{money(p.price_from)}</span>}</div>
   <h3>{p.name}</h3>
   {(p.type||p.position)&&<div className="ps-tags">{p.type&&p.type!=='Small parts and accessories'&&<span>{p.type}</span>}{p.position&&<span>{p.position==='front'?'Front':'Rear'}</span>}</div>}
@@ -155,9 +156,9 @@ export function PartOfferLine({bikeId,query,msg='',answer=''}:{bikeId:string;que
  const shown=chatParts(found,answer);
  return <div style={{margin:'10px 0 0',display:'grid',gap:8}}>
   <p style={{margin:0,fontSize:12.5,fontWeight:700,opacity:0.7}}>Parts on file that fit your bike</p>
-  {shown.map(p=>{const stores=[...p.stores].sort((a,b)=>(a.how==='listing'?0:1)-(b.how==='listing'?0:1)||(a.price??1e9)-(b.price??1e9));
+  {shown.map(p=>{const stores=[...p.stores].sort((a,b)=>Number(a.in_stock===false)-Number(b.in_stock===false)||(a.how==='listing'?0:1)-(b.how==='listing'?0:1)||(a.price??1e9)-(b.price??1e9));
    return <div key={`${p.kind}|${p.brand}|${p.name}`} style={{border:'1px solid rgba(255,255,255,0.12)',borderRadius:12,padding:12,display:'grid',gap:6}}>
-    <div><div style={{fontSize:12.5,fontWeight:800,opacity:0.75}}>{p.kind==='factory'?`${p.brand} factory part`:p.brand}</div><div style={{fontWeight:700}}>{tidy(p.name)}</div></div>
+    <div style={{display:'flex',gap:12,alignItems:'center'}}>{p.image&&<img src={p.image} alt="" loading="lazy" referrerPolicy="no-referrer" style={{width:60,height:60,borderRadius:10,background:'#fff',objectFit:'contain',flex:'none'}} onError={e=>{e.currentTarget.style.display='none';}}/>}<div><div style={{fontSize:12.5,fontWeight:800,opacity:0.75}}>{p.kind==='factory'?`${p.brand} factory part`:p.brand}</div><div style={{fontWeight:700}}>{tidy(p.name)}</div></div></div>
     {stores[0]?<Buy stores={[stores[0]]}/>:null}
    </div>;})}
   <p style={{margin:0}}><button type="button" style={{...linkBtn,fontWeight:600,opacity:0.8,textDecoration:'underline'}} onClick={()=>openFindPart(query||found.query)}>{!msg&&total>shown.length?`See all ${total} parts that fit`:'Open the parts finder'}</button></p>

@@ -7,6 +7,8 @@ import {HttpError,readJson} from './validation.ts';
 const json=(data:unknown,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 import {evalToken} from './eval-access.ts';
 import {adminDb,checked} from './database.ts';
+import type {FoundPart,StoreLink} from '../shared/parts-hunter.ts';
+import type {PartnerSource} from '../shared/store-partner.ts';
 
 const BASE='https://api.impact.com';
 export const catalogConfigured=()=>Boolean(process.env.IMPACT_ACCOUNT_SID&&process.env.IMPACT_AUTH_TOKEN);
@@ -91,3 +93,67 @@ export async function syncStoreCatalog(force=false):Promise<{state:string;items_
  }catch(e){await db.from('store_catalog_sync').update({last_error:scrub(String((e as Error)?.message??e)).slice(0,400),updated_at:new Date().toISOString()}).eq('store',STORE);throw e;}
  return {state:'running',items_seen:seen,pages};
 }
+
+// ---- Putting the catalogue on the part cards. A part on file gets the store's photo, today's price and stock only
+// when the catalogue has that exact maker part number; nothing is matched by name, so nothing is guessed.
+type CatRow={sku:string;name:string;mpn_key:string;image_url:string;price:number|null;list_price:number|null;in_stock:boolean;url:string;category:string};
+const MAKERS=['honda','yamaha','kawasaki','suzuki','ktm','husqvarna','gasgas','gas gas','triumph','beta','cobra','polaris','can-am','harley'];
+const GROUP:Record<string,string[]>={ktm:['ktm','husqvarna','gasgas','gas gas'],husqvarna:['ktm','husqvarna','gasgas','gas gas'],gasgas:['ktm','husqvarna','gasgas','gas gas']};
+const flat=(s:string)=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g,'');
+/** Is this catalogue product really the part on file? Same number is not enough: the maker has to agree too. */
+export function sameProduct(p:Pick<FoundPart,'kind'|'brand'>,row:Pick<CatRow,'name'|'category'>):boolean{
+ const name=row.name.toLowerCase();
+ if(p.kind==='factory'){
+  if(row.category!=='OEM')return false;
+  const make=p.brand.toLowerCase().replace(/[^a-z]/g,''),mine=GROUP[make]??[make];
+  return !MAKERS.some(m=>!mine.includes(m)&&new RegExp(`\\b${m}\\b`).test(name));
+ }
+ if(row.category==='OEM')return false;
+ const title=flat(row.name);
+ return brandNames(p.brand).some(b=>title.includes(b));
+}
+/** The names a maker goes by in a store title: 'All Balls Racing' is sold as 'All Balls', a KTM PowerParts part also
+ *  as Husqvarna or GasGas Technical Accessories (same part, same number), Yamaha's own as GYTR. */
+const TRADE_WORDS=/\s+(racing products|racing|hardware|brakes|carbon|inventions|filter|levers|motorsports|products|technical accessories|powerparts|genuine accessories|usa|inc\.?)$/i;
+const SAME_HOUSE=[['ktm','husqvarna','gasgas'],['yamaha','gytr']];
+export function brandNames(brand:string):string[]{
+ const out=new Set<string>();
+ for(const part of brand.replace(/\s*\(.*\)$/,'').split('/')){
+  let b=part.trim();for(let i=0;i<2;i++)b=b.replace(TRADE_WORDS,'');
+  const f=flat(b);if(f.length<2)continue;
+  const house=SAME_HOUSE.find(h=>h.some(n=>f.startsWith(n)||f.endsWith(n)));
+  if(house)house.forEach(n=>out.add(n));else out.add(f);
+ }
+ return [...out];
+}
+/** The plain store page behind a tracking link, for when partner links are switched off. */
+const plainPage=(url:string)=>{try{const u=new URL(url).searchParams.get('u');return u&&/^https:\/\/(www\.)?motosport\.com\//.test(u)?u:url;}catch{return url;}};
+export function applyCatalog(parts:FoundPart[],rows:CatRow[],source:PartnerSource,partnersOn=true):FoundPart[]{
+ const byKey=new Map<string,CatRow[]>();for(const r of rows){const l=byKey.get(r.mpn_key);if(l)l.push(r);else byKey.set(r.mpn_key,[r]);}
+ return parts.map(p=>{
+  const keys=[...new Set([...(p.numbers??[]),...p.part_number.split(/[\s,]+/)].map(mpnKey).filter(k=>k.length>=5))];
+  const hits=keys.flatMap(k=>byKey.get(k)??[]).filter(r=>sameProduct(p,r)&&r.price!==null);
+  if(!hits.length)return p;
+  // The first number on file is the product itself; other numbers are its sizes and versions.
+  const first=hits.filter(r=>r.mpn_key===keys[0]),pool=first.length?first:hits;
+  const best=[...pool].sort((a,b)=>Number(b.in_stock)-Number(a.in_stock)||(a.price??1e9)-(b.price??1e9))[0];
+  const link:StoreLink={store:'MotoSport',url:partnersOn?`${best.url}${best.url.includes('?')?'&':'?'}subId1=${source}`:plainPage(best.url),how:'listing',price:best.price!,in_stock:best.in_stock,...(best.list_price&&best.list_price>best.price!?{was:best.list_price}:{})};
+  const stores=[link,...p.stores.filter(s=>s.store!=='MotoSport')];
+  const prices=stores.map(s=>s.price).filter((n):n is number=>typeof n==='number');
+  const image=p.kind==='aftermarket'?(pool.find(r=>r.image_url)?.image_url??''):'';
+  return {...p,stores,...(image?{image}:{}),...('price_from' in p||prices.length?{price_from:Math.min(...prices)}:{})} as FoundPart;
+ });
+}
+/** Add the store catalogue to a list of part cards. Any failure leaves the cards exactly as they were. */
+export async function withCatalog(parts:FoundPart[],source:PartnerSource|null):Promise<FoundPart[]>{
+ if(!source||!parts.length)return parts;
+ try{
+  const keys=[...new Set(parts.flatMap(p=>[...(p.numbers??[]),...p.part_number.split(/[\s,]+/)]).map(mpnKey).filter(k=>k.length>=5))].slice(0,600);
+  if(!keys.length)return parts;
+  const db=adminDb(),rows:CatRow[]=[];
+  for(let i=0;i<keys.length;i+=200)rows.push(...((checked(await db.from('store_catalog_items').select('sku,name,mpn_key,image_url,price,list_price,in_stock,url,category').eq('store',STORE).in('mpn_key',keys.slice(i,i+200)).limit(2000))??[]) as CatRow[]));
+  return applyCatalog(parts,rows,source,process.env.STORE_PARTNERS!=='off');
+ }catch(e){console.error('[store-catalog] cards',String((e as Error)?.message??e));return parts;}
+}
+/** Which app is asking, when it is a version that tells riders about store commissions (older versions get no catalogue data). */
+export const partnerSource=(req:Request):PartnerSource|null=>{const v=req.headers.get('x-bak-partner');return v==='web'||v==='ios'||v==='android'?v:null;};

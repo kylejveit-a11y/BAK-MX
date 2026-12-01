@@ -3,7 +3,7 @@
 // Rules (Kyle): never push sales, nothing shown that is not on file for the bike. Prices are shown as what the store
 // listed when BAK last checked, and say so.
 import React,{useCallback,useEffect,useState} from 'react';
-import {ActivityIndicator,Linking,Platform,ScrollView,StyleSheet,Text,TextInput,View} from 'react-native';
+import {ActivityIndicator,Image,Linking,Platform,ScrollView,StyleSheet,Text,TextInput,View} from 'react-native';
 import {api} from './api';
 import {Button,Card,colors,Copy,Field,LinkAction,Notice,Switch} from './ui';
 import {tint,DISPLAY} from './theme';
@@ -49,17 +49,24 @@ const firstNumber=(p:{part_number:string})=>p.part_number.split(/\s+/)[0]??'';
 function Buy({stores}:{stores:StoreLink[]}){
  useEffect(loadPartners,[]);
  if(!stores.length)return <View style={[{borderRadius:12,padding:13},well]}><Text style={{color:SOFT,fontSize:13.5,lineHeight:19}}>No store on file can look this one up yet. Copy the part number for your dealer.</Text></View>;
- const sorted=[...stores].sort((x,y)=>(x.price??1e9)-(y.price??1e9));
- return <View style={{gap:8}}>{sorted.map((s,i)=><Pressable key={s.store} haptic="tap" accessibilityRole="link" accessibilityLabel={`Open this part at ${s.store}${s.price?`, ${money(s.price)} when last checked`:''}`} onPress={()=>{void Linking.openURL(partnerUrl(s.url,SOURCE)).catch(()=>{});}}
+ const sorted=[...stores].sort((x,y)=>Number(x.in_stock===false)-Number(y.in_stock===false)||(x.price??1e9)-(y.price??1e9));
+ return <View style={{gap:8}}>{sorted.map((s,i)=><Pressable key={s.store} haptic="tap" accessibilityRole="link" accessibilityLabel={`Open this part at ${s.store}${s.price?`, ${money(s.price)} when last checked`:''}${s.in_stock===false?', out of stock':''}`} onPress={()=>{void Linking.openURL(partnerUrl(s.url,SOURCE)).catch(()=>{});}}
   style={({pressed})=>[{minHeight:44,paddingHorizontal:14,borderRadius:12,flexDirection:'row',alignItems:'center',gap:10},raisedLift,{shadowRadius:6,shadowOffset:{width:0,height:3}},pressed&&{transform:[{translateY:1}]}]}>
-  {({pressed})=><><RaisedFace radius={12} pressed={pressed} tint={i===0?'blue':undefined}/><Text style={{flex:1,color:'#f2f4f7',fontSize:14.5,fontWeight:'700'}}>{s.how==='listing'?s.store:`Search ${s.store}`}</Text>{!!s.price&&<Text style={{color:'#fff',fontSize:15,fontWeight:'800'}}>{money(s.price)}</Text>}<Icon name="arrowRight" size={15} color="#d5deee" weight={2.1}/></>}</Pressable>)}</View>;
+  {({pressed})=><><RaisedFace radius={12} pressed={pressed} tint={i===0?'blue':undefined}/><View style={{flex:1}}><Text style={{color:'#f2f4f7',fontSize:14.5,fontWeight:'700'}}>{s.how==='listing'?s.store:`Search ${s.store}`}</Text>{s.in_stock!==undefined&&<Text style={{color:s.in_stock?'#d5deee':'#ffb4a8',fontSize:11.5,fontWeight:'600'}}>{s.in_stock?'In stock':'Out of stock'}</Text>}</View>{!!s.was&&<Text style={{color:'#d5deee',fontSize:12.5,textDecorationLine:'line-through'}}>{money(s.was)}</Text>}{!!s.price&&<Text style={{color:'#fff',fontSize:15,fontWeight:'800'}}>{money(s.price)}</Text>}<Icon name="arrowRight" size={15} color="#d5deee" weight={2.1}/></>}</Pressable>)}</View>;
 }
 function CopyNumber({n,more}:{n:string;more?:boolean}){return <Pressable accessibilityRole="button" accessibilityLabel={`Part number ${n}. Tap to copy`} onPress={()=>copyText(n,'Part number copied')} hitSlop={8} style={{flexDirection:'row',alignItems:'center',gap:8,flexShrink:1}}><Text numberOfLines={1} style={{color:SOFT,fontSize:12.5,flexShrink:1}}>Part no. {n}{more?' and others':''}</Text><Text style={{color:'#a9c6f7',fontSize:12.5,fontWeight:'800'}}>Copy</Text></Pressable>;}
 function SaveLink({saved,busy,onSave}:{saved:boolean;busy:boolean;onSave:()=>void}){return <Pressable accessibilityRole="button" accessibilityLabel={saved?'On my parts list':'Save to my parts list'} accessibilityState={{disabled:saved||busy}} disabled={saved||busy} onPress={onSave} hitSlop={10} style={{flexDirection:'row',alignItems:'center',gap:5}}>{saved&&<Icon name="check" size={14} color="#9fdcb3" weight={2.2}/>}<Text style={{color:saved?'#9fdcb3':'#a9c6f7',fontSize:14,fontWeight:'800'}}>{saved?'On my list':'Save'}</Text></Pressable>;}
 /** One aftermarket product, laid out like a store listing: brand and price, the real name, what it is, then the stores. */
+/** The store's own photo of the product, on white as the store shot it. Hidden if it is missing or fails to load. */
+function StorePhoto({uri,size,height}:{uri?:string;size?:number;height?:number}){
+ const [bad,setBad]=useState(false);
+ if(!uri||bad)return null;
+ return <View style={size?{width:size,height:size,borderRadius:10,backgroundColor:'#fff',overflow:'hidden'}:{height,borderRadius:12,backgroundColor:'#fff',overflow:'hidden'}}><Image source={{uri}} accessibilityIgnoresInvertColors resizeMode="contain" onError={()=>setBad(true)} style={{flex:1,margin:size?4:10}}/></View>;
+}
 function ProductCard({p,saved,onSave,busy}:{p:FoundPart;saved:boolean;onSave:()=>void;busy:boolean}){
  const n=firstNumber(p),more=(p.numbers?.length??0)>1||p.part_number.includes(' '),priced=p.stores.filter(s=>s.price).length;
  return <View style={[{borderRadius:16,padding:15,gap:10},raisedLift]}><RaisedFace radius={16}/>
+  <StorePhoto uri={p.image} height={170}/>
   <View style={{flexDirection:'row',alignItems:'baseline',justifyContent:'space-between',gap:12}}><Text numberOfLines={1} style={{flex:1,color:'#a9c6f7',fontSize:13,fontWeight:'800',letterSpacing:0.2}}>{p.brand}</Text>{p.price_from!==undefined&&<Text style={{color:'#fff',fontSize:18,fontWeight:'800'}}>{priced>1?'From ':''}{money(p.price_from)}</Text>}</View>
   <Text accessibilityRole="header" style={{color:colors.text,fontSize:16.5,lineHeight:22,fontWeight:'700'}}>{p.name}</Text>
   {(!!p.position||(!!p.type&&p.type!=='Small parts and accessories'))&&<View style={{flexDirection:'row',flexWrap:'wrap',gap:6}}>{!!p.type&&p.type!=='Small parts and accessories'&&<Tag text={p.type}/>}{!!p.position&&<Tag text={p.position==='front'?'Front':'Rear'}/>}</View>}
@@ -215,10 +222,10 @@ export function PartOfferLine({bikeId,query,msg='',answer='',onOpen}:{bikeId:str
  const shown=chatParts(found,answer);
  return <View style={{gap:10,paddingTop:4}}>
   <Text style={{color:SOFT,fontSize:12.5,fontWeight:'700'}}>Parts on file that fit your bike</Text>
-  {shown.map(p=>{const stores=[...p.stores].sort((x,y)=>(x.how==='listing'?0:1)-(y.how==='listing'?0:1)||(x.price??1e9)-(y.price??1e9)),best=stores[0],n=firstNumber(p);
+  {shown.map(p=>{const stores=[...p.stores].sort((x,y)=>Number(x.in_stock===false)-Number(y.in_stock===false)||(x.how==='listing'?0:1)-(y.how==='listing'?0:1)||(x.price??1e9)-(y.price??1e9)),best=stores[0],n=firstNumber(p);
    return <View key={keyOf(p)} style={[{borderRadius:14,padding:13,gap:8},raisedLift]}><RaisedFace radius={14}/>
-    <View style={{gap:2}}><Text numberOfLines={1} style={{color:'#a9c6f7',fontSize:12.5,fontWeight:'800',letterSpacing:0.2}}>{p.kind==='factory'?`${p.brand} factory part`:p.brand}</Text>
-     <Text numberOfLines={2} style={{color:colors.text,fontSize:15,lineHeight:20,fontWeight:'700'}}>{tidy(p.name)}</Text></View>
+    <View style={{flexDirection:'row',alignItems:'center',gap:12}}><StorePhoto uri={p.image} size={60}/><View style={{flex:1,gap:2}}><Text numberOfLines={1} style={{color:'#a9c6f7',fontSize:12.5,fontWeight:'800',letterSpacing:0.2}}>{p.kind==='factory'?`${p.brand} factory part`:p.brand}</Text>
+     <Text numberOfLines={2} style={{color:colors.text,fontSize:15,lineHeight:20,fontWeight:'700'}}>{tidy(p.name)}</Text></View></View>
     {best?<Buy stores={[best]}/>:!!n&&<CopyNumber n={n}/>}
    </View>;})}
   <LinkAction muted title={!msg&&total>shown.length?`See all ${total} parts that fit`:'Open the parts finder'} onPress={()=>onOpen(query||found.query)}/>

@@ -14,6 +14,7 @@ import {collectPages} from './pagination.ts';
 import {HttpError,readJson,uuid} from './validation.ts';
 import {termPatterns,storeLinks,findAftermarket,positionOf,isPartSystem,factorySystemPatterns,browseSystem,shopSystem,partsOverview,type FoundPart,type ShopSort} from '../shared/parts-hunter.ts';
 import {decodeFamily,familyOf,type CatalogPart} from '../shared/parts-picker.ts';
+import {withCatalog,partnerSource} from './store-catalog.ts';
 import {loadFamily,chatPartCards} from './part-options.ts';
 import {objectionable} from './content-rules.ts';
 import {exactBikeScope} from '../shared/bike-identity.ts';
@@ -454,21 +455,21 @@ export async function handleRiderSurfaces(req:Request,url:URL,path:string,method
   const bike=checked(await db.from('bikes').select('manufacturer,model,model_year,variant,region').eq('id',id('bike_id')).eq('user_id',owner).maybeSingle()) as Row|null;
   if(!bike)throw new HttpError(404,'Bike not found');
   // Under an Ask BAK answer: the rider's own part question, matched the way Ask BAK matched it.
-  if(q('chat')){const c=await chatPartCards({manufacturer:String(bike.manufacturer),model:String(bike.model),model_year:Number(bike.model_year)},(q('msg')??'').slice(0,400));return json({query:c.query,factory:[],aftermarket:c.parts,has_factory_list:false,has_aftermarket_list:true});}
+  if(q('chat')){const c=await chatPartCards({manufacturer:String(bike.manufacturer),model:String(bike.model),model_year:Number(bike.model_year)},(q('msg')??'').slice(0,400));return json({query:c.query,factory:[],aftermarket:await withCatalog(c.parts,partnerSource(req)),has_factory_list:false,has_aftermarket_list:true});}
   const system=q('system')??'',browsing=isPartSystem(system);
   const query=browsing?'':(q('q')??'').trim().slice(0,80),patterns=browsing?factorySystemPatterns(system):termPatterns(query);
   if(!patterns.length)return json({query,factory:[],aftermarket:[],has_factory_list:false,has_aftermarket_list:false});
   const catalogs=(checked(await db.from('part_catalogs').select('id').match(exactBikeScope(bike as Pick<Bike,'manufacturer'|'model'|'model_year'|'variant'|'region'>)).order('complete',{ascending:false}).order('part_count',{ascending:false}).limit(1))??[]) as Row[];
   const make=String(bike.manufacturer),family=familyOf(make);
   const [rows,list]=await Promise.all([catalogs.length?db.rpc('part_search',{p_catalog:catalogs[0].id,p_patterns:patterns}).then(r=>(checked(r)??[]) as Row[]):Promise.resolve([] as Row[]),family?loadFamily(family).then(f=>decodeFamily(f,make,String(bike.model),Number(bike.model_year))):Promise.resolve(null)]);
-  const seen=new Set<string>();const factory:FoundPart[]=[];
+  const src=partnerSource(req);const seen=new Set<string>();const factory:FoundPart[]=[];
   for(const r of rows){const pn=String(r.part_number);if(seen.has(pn))continue;seen.add(pn);{const name=String(r.description),where=String(r.assembly),position=positionOf(name)??positionOf(where);factory.push({kind:'factory',brand:make,name,part_number:pn,numbers:[pn],where,stores:storeLinks({kind:'factory',brand:make,name,part_number:pn}),...(position?{position}:{})});}if(factory.length>=20)break;}
   // The shop view (website, and app builds from 1.0.15) asks with shop=1 and gets filters, sorting and paging; older app builds get the plain list.
   if(browsing&&q('shop')){const sort=q('sort')??'',pos=q('position')??'';
    const b=list?shopSystem(list,system,{type:q('type')||undefined,brand:q('brand')||undefined,position:pos==='front'||pos==='rear'?pos:undefined,sort:(['type','price_low','price_high','brand'].includes(sort)?sort:'type') as ShopSort,offset:Number(q('offset'))||0,limit:60}):{parts:[],types:[],brands:[],total:0};
-   return json({query:'',system,types:b.types,brands:b.brands,total:b.total,...('guide' in b&&b.guide?{guide:b.guide}:{}),factory,aftermarket:b.parts,has_factory_list:catalogs.length>0,has_aftermarket_list:!!list});}
-  if(browsing){const b=list?browseSystem(list,system):{parts:[],types:[]};return json({query:'',system,types:b.types,factory,aftermarket:b.parts,has_factory_list:catalogs.length>0,has_aftermarket_list:!!list});}
-  return json({query,factory,aftermarket:list?findAftermarket(list,query):[],has_factory_list:catalogs.length>0,has_aftermarket_list:!!list});
+   return json({query:'',system,types:b.types,brands:b.brands,total:b.total,...('guide' in b&&b.guide?{guide:b.guide}:{}),factory:await withCatalog(factory,src),aftermarket:await withCatalog(b.parts,src),has_factory_list:catalogs.length>0,has_aftermarket_list:!!list});}
+  if(browsing){const b=list?browseSystem(list,system):{parts:[],types:[]};return json({query:'',system,types:b.types,factory:await withCatalog(factory,src),aftermarket:await withCatalog(b.parts,src),has_factory_list:catalogs.length>0,has_aftermarket_list:!!list});}
+  return json({query,factory:await withCatalog(factory,src),aftermarket:await withCatalog(list?findAftermarket(list,query):[],src),has_factory_list:catalogs.length>0,has_aftermarket_list:!!list});
  }
  // ---- The parts shop's front page: every system with a count of products on file for this exact bike.
  if(path==='/api/parts/overview'&&method==='GET'){
@@ -485,7 +486,8 @@ export async function handleRiderSurfaces(req:Request,url:URL,path:string,method
    if(hasAftermarket){const bike=checked(await db.from('bikes').select('manufacturer,model,model_year').eq('id',id('bike_id')).eq('user_id',owner).maybeSingle()) as Row|null;const family=bike?familyOf(String(bike.manufacturer)):null;
     if(bike&&family)list=await loadFamily(family).then(f=>f?decodeFamily(f,String(bike.manufacturer),String(bike.model),Number(bike.model_year)):null).catch(()=>null);}
    const linksFor=(r:Row)=>r.kind==='aftermarket'?list?.find(p=>p.brand===r.brand&&p.name===r.name&&p.pn===r.part_number)?.links:undefined;
-   return json((rows??[]).map(r=>({...r,stores:storeLinks({kind:r.kind as 'factory'|'aftermarket',brand:String(r.brand),name:String(r.name),part_number:String(r.part_number),links:linksFor(r)})})));}
+   const cards=(rows??[]).map(r=>({...r,kind:r.kind as 'factory'|'aftermarket',brand:String(r.brand),name:String(r.name),part_number:String(r.part_number),where:'',stores:storeLinks({kind:r.kind as 'factory'|'aftermarket',brand:String(r.brand),name:String(r.name),part_number:String(r.part_number),links:linksFor(r)})}));
+   return json(await withCatalog(cards as unknown as FoundPart[],partnerSource(req)));}
   if(method==='POST'){const b=savedPartSchema.parse(await readJson(req));
    const bike=checked(await db.from('bikes').select('id').eq('id',b.bike_id).eq('user_id',owner).maybeSingle());if(!bike)throw new HttpError(404,'Bike not found');
    const r=await db.from('saved_parts').upsert({user_id:owner,...b},{onConflict:'user_id,bike_id,kind,brand,name,part_number',ignoreDuplicates:true});if(r.error)throw r.error;return json({saved:true},201);}
