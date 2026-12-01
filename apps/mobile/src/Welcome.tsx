@@ -41,7 +41,9 @@ export function FirstLoginSetup({visible,name,onName,colorMode,setColorMode,onBi
  const [draftName,setDraftName]=useState(name),[friendCode,setFriendCode]=useState(''),[pick,setPick]=useState<{make:string;model:string;year:string}|null>(null),[wheel,setWheel]=useState(false);
  const [weight,setWeight]=useState(''),[level,setLevel]=useState(''),[discipline,setDiscipline]=useState(''),[dirt,setDirt]=useState('');
  const [prefs,setPrefs]=useState<Prefs>({units:'us',answer_length:'full',tone:'straight'});
- const [races,setRaces]=useState<boolean|null>(null),[coaching,setCoaching]=useState<boolean|null>(null);
+ const [races,setRaces]=useState<boolean|null>(null);
+ // Coaching on Home is no longer asked at setup (a new rider has no coaching yet); it stays in Edit Home.
+ const coaching:boolean|null=null;
  const [alerts,setAlerts]=useState<NotificationSettings>({messages:false,replies:false,events:false,service_due:false}),[pushOff,setPushOff]=useState(false);
  const [busy,setBusy]=useState(false),[notice,setNotice]=useState('');
  const [handle,setHandle]=useState(''),[handleTouched,setHandleTouched]=useState(false),[place,setPlace]=useState('');
@@ -130,10 +132,9 @@ export function FirstLoginSetup({visible,name,onName,colorMode,setColorMode,onBi
    <View style={{gap:10}}>{label('Tone')}{choice('tone',[['straight','Straight','Just the facts.'],['encouraging','Encouraging','Same facts, a bit more coaching.']])}</View></>,
   look:<>{title('Pick your color','The app can wear your bike’s color or stay BAK blue.')}
    <View style={{gap:10}}>{swatch('bike','Match my bike',bike?(own.key==='bak'?'This bike uses BAK blue':`${own.label} for your ${bike.manufacturer}. Changes when you switch bikes.`):'Follows the bike you have selected',own.deep)}{swatch('bak','BAK blue','The same blue on every bike',bak.deep)}</View></>,
-  home:<>{title('What do you want on Home?','Home stays short: the question bar, your bike and what’s up next. Two extras are yours to add.')}
-   <View style={{gap:10}}>{label('Do you race?','Yes puts your race prep checklist on Home, from the week before to after the last moto.')}{yesNo(races,setRaces)}</View>
-   <View style={{gap:10}}>{label('Want your last coaching fix on Home?','Your latest fix and drill from Ask BAK, where you’ll see it before you ride.')}{yesNo(coaching,setCoaching)}</View>
-   <Text style={{color:'#7d8593',fontSize:12.5,lineHeight:18}}>Change it any time with Edit Home. BAK MX home-screen widgets are added from your phone’s own widget menu.</Text></>,
+  home:<>{title('Do you race?','Home stays short: the question bar, your bike and what’s up next.')}
+   <View style={{gap:10}}>{label('Race prep on Home','Yes adds your race prep checklist, from the week before to the last moto.')}{yesNo(races,setRaces)}</View>
+   <Text style={{color:'#7d8593',fontSize:12.5,lineHeight:18}}>Change it any time with Edit Home.</Text></>,
   alerts:<>{title('Want any reminders?','All off unless you turn one on. Change them any time in Account.')}
    <View style={{gap:16}}>{alertRow('service_due','Service due','When a job is close or overdue, by the hours on your bike.')}{alertRow('events','Event reminders','The evening before and the morning of events you’re going to.')}{alertRow('messages','New messages','When a rider sends you a message.')}{alertRow('replies','Comments on your posts','When someone comments on your post.')}</View>
    {pushOff&&<Text style={{color:colors.muted,fontSize:13,lineHeight:18}}>Notifications are off for BAK MX on this phone, so these are saved but won’t show until you turn them on in your phone’s Settings. Tap Continue to carry on.</Text>}</>,

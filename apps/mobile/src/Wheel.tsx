@@ -122,7 +122,7 @@ export function BikeWheel({visible,makes,modelsFor,yearsFor,initial,onDone,onClo
      {makes.map(m=>{const on=m===make;return <Pressable key={m} haptic="select" accessibilityRole="button" accessibilityState={{selected:on}} accessibilityLabel={m} onPress={()=>{if(m!==make)setModel('');setMake(m);setQ('');setStage(1);}}
       style={({pressed})=>[st.tile,on&&{borderColor:C.accent},pressed&&{opacity:0.7,transform:[{scale:0.98}]}]}>
       <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={{color:C.text,fontSize:17,...DISPLAY,letterSpacing:0}}>{m}</Text>
-      <Text style={{color:C.dim,fontSize:12.5}}>{modelsFor(m).length} models</Text>
+      <Text style={{color:C.dim,fontSize:12.5}}>{modelsFor(m).length} {modelsFor(m).length===1?'model':'models'}</Text>
      </Pressable>;})}
     </View>
    </>}
