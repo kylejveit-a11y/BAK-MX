@@ -306,6 +306,7 @@ function Home({navigation}:BottomTabScreenProps<Tabs,'Home'>){const{bike,bikes,s
  };
  useRaceWidget(session.user.id,bike,race);
  const [firstOpen,setFirstOpen]=useState(false);
+ const [sharingShown,setSharingShown]=useState(false),[newsShown,setNewsShown]=useState(false);
  const first=bike?needsFirstSetup(bike):false;
  // Keyed so the track-day screen mounts fresh at the top, not wherever Home was scrolled before the day started.
  if(isToday&&bike&&race.kind==='practice')return <Page key="practice-day" title=""><RideSafetyBanner/><PracticeDayHome bike={bike} account={session.user.id} race={race} onEnd={()=>confirmEnd('practice')} onAsk={ask} onNext={setNext}/><AskBar onTalk={talkReady&&bike?()=>navigation.navigate('Ask BAK',{talkToken:randomUUID()}):undefined} onPress={()=>navigation.navigate('Ask BAK')} onSnap={()=>navigation.navigate('Ask BAK',{camera:randomUUID()})}/></Page>;
@@ -326,9 +327,10 @@ function Home({navigation}:BottomTabScreenProps<Tabs,'Home'>){const{bike,bikes,s
  const more:[string,()=>void][]=[['Parts',()=>{openPartsTab('find');navigation.navigate('Specs');}],['Setup log',()=>navigation.navigate('Setup')],['Workshop',()=>navigation.navigate('Workshop')],['Where to Ride',()=>navigation.navigate('Ride')],['Service log',()=>navigation.navigate('Maintenance')],['Know-how',()=>navigation.navigate('Learn')],['Messages',()=>navigation.navigate('Messages')]];
  return <Page title=""><RideSafetyBanner/><View style={{gap:10,paddingTop:6}}><Text style={{color:colors.text,...DISPLAY,fontSize:27,lineHeight:35,letterSpacing:0}}>Know what works.{'\n'}<Text style={{color:'#7a8291'}}>Before your next ride.</Text></Text><Copy>Tell BAK what the bike is doing, the way you’d tell your buddy.</Copy></View>
  {/* Update news is for riders who already use the app; a brand-new rider sees Add your bike first. */}
- {bike&&<WhatsNewCard account={session.user.id}/>}
- {bike&&!first&&<TourOffer account={session.user.id}/>}
- {bike&&<SharingNoticeCard onChanged={()=>{void reload().catch(()=>{});}}/>}
+ {/* One notice at a time: the bike question first, then what's new, then the tour offer. */}
+ {bike&&<SharingNoticeCard onShown={setSharingShown} onChanged={()=>{void reload().catch(()=>{});}}/>}
+ {bike&&!sharingShown&&<WhatsNewCard account={session.user.id} onShown={setNewsShown}/>}
+ {bike&&!first&&!sharingShown&&!newsShown&&<TourOffer account={session.user.id}/>}
  {/* What is still missing from the rider's profile and bike, one tap from the place that fills it in. */}
  {bike&&<FinishSetupCard account={session.user.id} bike={bike} onGo={id=>{if(id==='profile'||id==='avatar')navigation.navigate('Account');else if(id==='post')navigation.navigate('Community');else if(id==='rider')navigation.navigate('Garage',{open:'rider',token:randomUUID()});else navigation.navigate('Garage',{open:'photos',token:randomUUID()});}}/>}
  {upcoming&&bike&&<RaceCountdown account={session.user.id} bike={bike} race={race} onPrep={()=>setPrepOpen(true)} onEnd={end} onOpenChat={openChat}/>}
@@ -794,7 +796,7 @@ function ServicePlanCard({bike,plan,events,skip,onLog}:{bike:Bike;plan:PlanItem[
  const shown=open?rows:rows.slice(0,4);
  return <Card>
   <View style={{flexDirection:'row',alignItems:'center',gap:8}}><Eyebrow>{bike.manufacturer}’S SCHEDULE FOR THIS BIKE</Eyebrow></View>
-  <Text style={{color:colors.muted,fontSize:14,lineHeight:20}}>From the owner’s manual service table{skip?.size?', after what’s coming up':''}. {h==null?'Add the hours on the bike in Garage to see what’s due.':'Log a job and the next one is set from the maker’s interval.'}</Text>
+  <Text style={{color:colors.muted,fontSize:14,lineHeight:20}}>From the owner’s manual service table{skip?.size?', after what’s coming up':''}. {h==null?'Add the hours on the bike in Garage to see what’s due.':'Log a job and BAK sets the next one from the maker’s interval.'}</Text>
   <Raised radius={18}><View style={{paddingHorizontal:16}}>
   {shown.map(({item,last,left},i)=><View key={item.category} style={{flexDirection:'row',alignItems:'center',gap:12,minHeight:58,borderTopWidth:i?StyleSheet.hairlineWidth:0,borderTopColor:'rgba(255,255,255,0.09)'}}>
    <View style={{flex:1,gap:2}}><Text style={{color:colors.text,fontSize:16.5,fontWeight:'600'}}>{item.category}</Text><Text style={{color:left!=null&&left<=0?'#ef9aa1':'#9aa2ae',fontSize:13}}>{dueLine({item,last,left})}</Text></View>

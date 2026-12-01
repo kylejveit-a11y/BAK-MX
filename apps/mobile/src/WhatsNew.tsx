@@ -21,10 +21,12 @@ const items:[IconName,string,string][]=[
  ['clock','Sort and filter','Cheapest first, one brand only, front or rear. Factory parts sit in their own section underneath.'],
 ];
 
-export function WhatsNewCard({account,show=Platform.OS!=='web'}:{account:string;show?:boolean}){
+export function WhatsNewCard({account,show=Platform.OS!=='web',onShown}:{account:string;show?:boolean;onShown?:(shown:boolean)=>void}){
  const [state,setState]=useProgress(account,KEY,{dismissed:false,opens:0}),[open,setOpen]=useState(false);
  useEffect(()=>{if(!show||countedThisLaunch||state.dismissed)return;countedThisLaunch=true;setState({...state,opens:state.opens+1});},[]);
- if(!show||state.dismissed||state.opens>MAX_OPENS)return null;
+ const shown=show&&!state.dismissed&&state.opens<=MAX_OPENS;
+ useEffect(()=>{onShown?.(shown);},[shown]);
+ if(!shown)return null;
  const close=()=>setState({...state,dismissed:true});
  // Closed it is one slim row, so Your bike stays on the first screen; tap to see the four features.
  if(!open)return <View style={{gap:8,paddingVertical:12,paddingHorizontal:14,borderRadius:16,backgroundColor:'#121a26',borderWidth:1,borderColor:'#22324a'}}>

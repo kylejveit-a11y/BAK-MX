@@ -181,7 +181,7 @@ export function RaceSetupCard({account,bike,track,day,onOpenChat}:{account:strin
  }
  return <Card>
   <View style={{flexDirection:'row',alignItems:'center',gap:8}}><Eyebrow>BAK’S SETUP FOR {track?track:'THIS RACE'}</Eyebrow></View>
-  {!saved&&!live&&<Text style={{color:colors.muted,fontSize:14,lineHeight:20}}>BAK works out where to start for this track and day: the dirt and layout, the weather forecast once it’s within a week, and what’s on your bike now. {track?'':'Add the track for track info and weather. '}It may say your setup is already right.</Text>}
+  {!saved&&!live&&<Text style={{color:colors.muted,fontSize:14,lineHeight:20}}>Where to start for this track and day, from the dirt, the forecast and what’s on your bike now.{track?'':' Add the track for track info and weather.'}</Text>}
   {live&&<View style={{gap:6}}>{!!live.summary&&<Text style={{color:colors.text,fontSize:16,fontWeight:'700',lineHeight:22}}>{plain(live.summary)}</Text>}{!!live.answer&&<RichText text={live.answer}/>}<Text style={{color:'#8b93a1',fontSize:12.5}}>{live.summary||live.answer?'Writing… final checks run before it’s saved.':'Reading the track, the forecast and your bike…'}</Text></View>}
   {saved&&!live&&<View style={{gap:10}}>
    <Text style={{color:colors.text,fontSize:16,fontWeight:'700',lineHeight:22}}>{plain(saved.summary)}</Text>
@@ -232,9 +232,9 @@ export function NextUpCard({race,labels,onSet}:{race:RaceDay;labels:string[];onS
  const clockOf=(d:Date)=>`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
  const dateOf=(clock:string)=>{const [h,m]=clock.split(':').map(Number);const d=new Date();d.setHours(h,m,0,0);return d;};
  const startAt=()=>dateOf(next?.at||nextQuarterHour());
- const [now,setNow]=useState(()=>new Date()),[editing,setEditing]=useState(!next?.at),[label,setLabel]=useState(next?.label??labels[0]),[at,setAt]=useState<Date>(startAt),[androidOpen,setAndroidOpen]=useState(false);
+ const [now,setNow]=useState(()=>new Date()),[editing,setEditing]=useState(false),[label,setLabel]=useState(next?.label??labels[0]),[at,setAt]=useState<Date>(startAt),[androidOpen,setAndroidOpen]=useState(false);
  useEffect(()=>{const t=setInterval(()=>setNow(new Date()),30000);return()=>clearInterval(t);},[]);
- useEffect(()=>{setLabel(next?.label??labels[0]);setAt(startAt());setEditing(!next?.at);},[next?.label,next?.at,labels[0]]);
+ useEffect(()=>{setLabel(next?.label??labels[0]);setAt(startAt());setEditing(false);},[next?.label,next?.at,labels[0]]);
  const save=()=>{success();onSet({label,at:clockOf(at)});setEditing(false);};
  const when=nextUpDate(next,race.day);
  const chip=(l:string)=>{const on=label===l;return <PickChip key={l} label={l} on={on} onPress={()=>setLabel(l)}/>;};
@@ -251,8 +251,9 @@ export function NextUpCard({race,labels,onSet}:{race:RaceDay;labels:string[];onS
    <View style={{flex:1,gap:2}}><Text style={{color:colors.text,fontSize:21,fontWeight:'800'}}>{next.label}</Text><Text style={{color:colors.muted,fontSize:14}}>{next.at?clockText(next.at):'Time not set'}</Text></View>
    {when?<Text style={{color:colors.accent,fontSize:22,fontWeight:'900',fontStyle:'italic',fontVariant:['tabular-nums']}}>{countdownText(when,now)}</Text>:<Pressable accessibilityRole="button" onPress={()=>setEditing(true)} hitSlop={8}><Text style={{color:colors.text,fontWeight:'700'}}>Set the time</Text></Pressable>}
   </View>}
+  {!editing&&!next&&<Pressable accessibilityRole="button" onPress={()=>setEditing(true)} hitSlop={8} style={({pressed})=>({flexDirection:'row',alignItems:'center',justifyContent:'space-between',paddingVertical:4,opacity:pressed?0.6:1})}><Text style={{color:colors.text,fontSize:16,fontWeight:'700'}}>Set your next {labels[0].startsWith('Session')?'session':'moto'} time</Text><Icon name="arrowRight" size={16} color={colors.accent} weight={2}/></Pressable>}
   {editing&&<>
-   <Text style={{color:colors.muted,fontSize:13.5,lineHeight:19}}>Set your next {labels[0].startsWith('Session')?'session':'moto'} time and the Lock Screen counts down to it, with the next item on your checklist.</Text>
+   <Text style={{color:colors.muted,fontSize:13.5,lineHeight:19}}>The Lock Screen counts down to it.</Text>
    <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>{labels.map(chip)}</View>
    {Platform.OS==='ios'
     ?<View accessible accessibilityLabel={`${label} time`} style={{alignSelf:'stretch'}}><DateTimePicker value={at} mode="time" display="spinner" minuteInterval={5} themeVariant="dark" accentColor={colors.accent} textColor={colors.text} onChange={picked} style={{height:150,marginVertical:-6}}/></View>
@@ -260,7 +261,7 @@ export function NextUpCard({race,labels,onSet}:{race:RaceDay;labels:string[];onS
      {androidOpen&&<DateTimePicker value={at} mode="time" display="spinner" minuteInterval={5} themeVariant="dark" accentColor={colors.accent} onChange={picked}/>}</>}
    <View style={{flexDirection:'row',alignItems:'center',gap:18}}>
     <View style={{flex:1}}><Button title={`Set ${label} for ${clockText(clockOf(at))}`} onPress={save}/></View>
-    {next&&<Pressable accessibilityRole="button" onPress={()=>{setEditing(false);setAt(startAt());}} hitSlop={8}><Text style={{color:colors.muted,fontSize:15}}>Cancel</Text></Pressable>}
+    <Pressable accessibilityRole="button" onPress={()=>{setEditing(false);setAt(startAt());}} hitSlop={8}><Text style={{color:colors.muted,fontSize:15}}>Cancel</Text></Pressable>
    </View>
   </>}
  </Card>;
@@ -344,7 +345,7 @@ export function RaceDayHome({bike,account,track,race,onEnd,onAsk,onQuick,onOpenC
   <BikeNowCard bike={bike}/>
   <TrackHistoryCard track={track} bikeId={bike.id}/>
   <Card><View style={{flexDirection:'row',alignItems:'center',gap:8}}><Icon name="bolt" size={16} color={colors.accent}/><Eyebrow bare>QUICK ASK</Eyebrow></View>
-   <Text style={{color:colors.muted,fontSize:13.5,lineHeight:19}}>Tap what the bike did. BAK answers in race mode: the one change to make, short and fast.</Text>
+   <Text style={{color:colors.muted,fontSize:13.5,lineHeight:19}}>Tap what the bike did. BAK gives the one change to make.</Text>
    <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>{QUICK.map(q=>chip(q,false,()=>onQuick(quickAskText(track,q))))}</View>
   </Card>
   <RacePrepCard account={account} bike={bike} onOpen={()=>setPrepOpen(true)}/>
@@ -393,7 +394,7 @@ export function RaceDayStart({visible,initialKind='race',bike,bikes,onSwitch,onS
    <View accessibilityRole="tablist" style={{flexDirection:'row',borderWidth:1,borderColor:'#2f3540',borderRadius:20,padding:3,alignSelf:'flex-start'}}>
     {(['race','practice'] as const).map(k=>{const on=kind===k;return <Pressable key={k} haptic="select" accessibilityRole="tab" accessibilityState={{selected:on}} onPress={()=>setKind(k)} style={({pressed})=>({paddingHorizontal:16,paddingVertical:8,borderRadius:17,backgroundColor:on?tint(0.22):'transparent',opacity:pressed?0.7:1})}><Text style={{color:on?'#ffffff':'#c9cfd9',fontSize:14.5,fontWeight:on?'800':'600'}}>{k==='race'?'Race day':'Practice day'}</Text></Pressable>;})}
    </View>
-   <Copy>{practice?'A day of laps, today. Home becomes your practice screen: a session log, a short checklist and Ask BAK about today. Ends by itself tonight.':'Pick the track and the day. BAK works out a starting setup for the track and the forecast, and on the day Home becomes your track screen. Ends by itself the day after.'}</Copy>
+   <Copy>{practice?'A day of laps, today. Home becomes your practice screen until tonight.':'Pick the track and the day. BAK builds a starting setup, and on the day Home becomes your track screen.'}</Copy>
    <View style={{gap:8}}>
     <Text style={{color:'#adb5c1',fontSize:12.5,fontWeight:'600'}}>Bike</Text>
     <View style={{flexDirection:'row',alignItems:'center',gap:10}}>
@@ -410,7 +411,7 @@ export function RaceDayStart({visible,initialKind='race',bike,bikes,onSwitch,onS
      <View style={{flex:1,gap:1}}><Text style={{color:colors.text,fontSize:16,fontWeight:'600'}}>{t.name}</Text><Text style={{color:'#8b93a1',fontSize:12.5}}>{[t.city,t.state].filter(Boolean).join(', ')}</Text></View>
      {t.weather&&<Text style={{color:colors.text,fontSize:12,fontWeight:'700'}}>Forecast</Text>}
     </Pressable>)}</View>}
-    <Text style={{color:known?.weather?'#7fd09a':'#7d8593',fontSize:12.5,lineHeight:18}}>{known?(known.weather?'BAK knows this track and can use the forecast for it.':'BAK knows this track. No forecast for it yet.'):track.trim()?'Not one of BAK’s tracks yet: the setup works from your bike and what you tell it, without a forecast.':'Optional. Pick one of BAK’s tracks for its dirt, layout and the forecast. It also goes on each change you log.'}</Text>
+    <Text style={{color:known?.weather?'#7fd09a':'#7d8593',fontSize:12.5,lineHeight:18}}>{known?(known.weather?'BAK knows this track and can use the forecast for it.':'BAK knows this track. No forecast for it yet.'):track.trim()?'Not one of BAK’s tracks yet: the setup works from your bike and what you tell it, without a forecast.':'Optional. A BAK track adds its dirt, layout and forecast.'}</Text>
    </View>
    {!practice&&<View style={{gap:8}}>
     <DateField label="Race day" value={day} onChange={v=>setDay(v&&v>=today()?v:today())} years={[new Date().getFullYear(),new Date().getFullYear()+1]} quick={rideDays()}/>

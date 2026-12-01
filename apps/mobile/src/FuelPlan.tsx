@@ -99,7 +99,7 @@ export function FuelPlanCard({account,race,kind}:{account:string;race:RaceDay;ki
  if(!row)return <Card>
   <View style={{flexDirection:'row',alignItems:'center',gap:8}}><Eyebrow>FUEL PLAN</Eyebrow></View>
   <Text style={{color:colors.text,fontSize:17,fontWeight:'800'}}>What to eat and drink, and when</Text>
-  <Text style={{color:colors.muted,fontSize:14,lineHeight:20}}>Worried food will make you feel bad on the bike? Enter weight, height and age once and BAK lays out the day before, race morning, between motos and after, timed to your gate drops. Parents can set one up for a child rider.</Text>
+  <Text style={{color:colors.muted,fontSize:14,lineHeight:20}}>Enter weight, height and age once. BAK lays out the day before, race morning and between motos, timed to your gate drops.</Text>
   <Notice text={error}/>
   <Button title="Set up the fuel plan" onPress={()=>setSetup(true)}/>
   <FuelProfileSheet visible={setup} account={account} onClose={()=>setSetup(false)} onSaved={id=>save({...saved,profileId:id})}/>
