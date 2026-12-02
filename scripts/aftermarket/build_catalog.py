@@ -92,13 +92,23 @@ for p in products:
         for mk in [m.strip() for m in re.split(r'[/,&]| and ',str(fit.get('make','')))]:
           if mk not in makes: continue
           for mk2,model in norm_fit(mk,str(fit.get('model',''))):
-            for y in fit.get('years') or []:
+            # A tire or tire insert fits by wheel size, and a model keeps its wheel sizes from year to year, so a researched
+            # tire row is offered on every year of the models it names (sizes are still checked against the rims below).
+            ys=fit.get('years') or []
+            if str(p.get('id','')).startswith('tire-') and ys: ys=sorted({yy for m_,mo_,yy in roster if m_==mk2 and mo_==model}|set(ys))
+            for y in ys:
                 if (mk2,model,y) in roster and model not in SIB_MODELS: bike[(mk2,model,y)].add(p['id']); hit=True
                 # A sibling model sold beside the standard bike (large-wheel or Mini): stores file it under the standard
                 # model, so it gets a part only when the product's own name says it fits the sibling too.
                 sib=SIBLINGS.get((mk2,model))
                 if sib and re.search(sib[1],str(p.get('product') or ''),re.I) and (mk2,sib[0],y) in roster: bike[(mk2,sib[0],y)].add(p['id'])
     if not hit: unmapped.append(p['id'])
+# A model no tire row names (enduro models, large-wheel siblings) still takes tires by wheel size: it is offered every
+# researched tire row, and the size check below keeps only the sizes its rims take.
+_tire_ids=[p['id'] for p in products if str(p.get('id','')).startswith('tire-') and p.get('fits')]
+_with_tires={(mk,mo) for (mk,mo,y),ids in bike.items() if any(str(i).startswith('tire-') for i in ids)}
+for mk,mo,y in roster:
+    if (mk,mo) not in _with_tires and _tire_ids: bike[(mk,mo,y)].update(_tire_ids)
 # feedback to products
 GENERIC={'the','and','for','with','kit','set','system','full','ktm','husqvarna','gasgas','yamaha','honda','kawasaki','suzuki','triumph','factory','edition',
  'technical','accessories','powerparts','race','racing','pro','new','series','carbon','titanium','stainless','steel','aluminum','black','blue','orange','red',
@@ -365,10 +375,10 @@ if APP_OUT:
         m=f'{make} {model}'.strip()
         if re.search(r'\b(50 SX|TC 50|MC 50|PW50|CRF50)\b',m,re.I): return ({'10','12'},{'10'})
         if re.search(r'\b(65 SX|TC 65|MC 65|KX65|YZ65)\b',m,re.I): return ({'14'},{'12'})
-        if re.search(r'19/16|\bLW\b|big wheel|KX112|KX 112',m,re.I): return ({'19'},{'16'})
+        if re.search(r'19/16|\bLW\b|YZ85 ?LW|CRF150R ?B\b|big wheel|KX112|KX 112',m,re.I): return ({'19'},{'16'})
         if re.search(r'17/14|small wheel',m,re.I): return ({'17'},{'14'})
         if re.search(r'\b(85 SX|TC 85|MC 85|KX85|YZ85|RM85|CRF150R|CRF125F)\b',m,re.I): return ({'17','19'},{'14','16'})
-        if re.search(r'\b(XC-?W|XCF-?W|XC(?!-F)\b|TE \d|FE \d|FX \d|TX \d|EX \d|EC \d|WR\d|YZ\d{3}F?X\b|CRF\d{3}RX|KX\d{3}X\b|TF \d{3}-E)\b',m,re.I) or re.search(r'\bXC-F\b',m,re.I):
+        if re.search(r'\b(XC-?W|XCF-?W|XC(?!-F)\b|TE \d|FE \d|FX \d|TX \d|EX \d|EC \d|WR\d|YZ\d{3}F?X\b|CRF\d{3}R?X|KX\d{3}X\b|TF \d{3}-E)\b',m,re.I) or re.search(r'\bXC-F\b',m,re.I):
             return ({'21'},{'18'})
         return ({'21'},{'19'})
     RIM_SIZES={'8','10','12','14','16','17','18','19','21'}

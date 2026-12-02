@@ -1,0 +1,839 @@
+{
+ "note": "Store part numbers for researched tire rows that listed sizes only. Each number is the MotoSport catalogue's maker part number for the same maker, tire model, front or rear, and exact size, read 2026-12-02. Sizes the store does not list keep no number.",
+ "updates": [
+  {
+   "id": "tire-michelin-starcross-6-sand-front-21",
+   "variants": [
+    "80/100-21: 33285"
+   ],
+   "part_numbers": [
+    "33285"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-michelin-starcross-6-sand-rear-19",
+   "variants": [
+    "100/90-19: 47806",
+    "110/90-19: 47877"
+   ],
+   "part_numbers": [
+    "47806",
+    "47877"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-michelin-starcross-6-mud-rear-19",
+   "variants": [
+    "100/90-19: 94372",
+    "110/90-19: 76392"
+   ],
+   "part_numbers": [
+    "76392",
+    "94372"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-michelin-starcross-6-medium-soft-front-21",
+   "variants": [
+    "80/100-21: 72079",
+    "90/100-21: 86686"
+   ],
+   "part_numbers": [
+    "72079",
+    "86686"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-michelin-starcross-6-medium-soft-rear-18",
+   "variants": [
+    "110/100-18: 28750",
+    "120/90-18: 88813"
+   ],
+   "part_numbers": [
+    "28750",
+    "88813"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-michelin-starcross-6-medium-soft-rear-19",
+   "variants": [
+    "100/90-19: 53769",
+    "110/90-19: 77166",
+    "120/80-19: 51903"
+   ],
+   "part_numbers": [
+    "51903",
+    "53769",
+    "77166"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-michelin-starcross-6-medium-hard-front-21",
+   "variants": [
+    "80/100-21: 05951",
+    "90/100-21: 61893"
+   ],
+   "part_numbers": [
+    "05951",
+    "61893"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-michelin-starcross-6-medium-hard-rear-18",
+   "variants": [
+    "110/100-18: 02281",
+    "120/90-18: 16782"
+   ],
+   "part_numbers": [
+    "02281",
+    "16782"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-michelin-starcross-6-medium-hard-rear-19",
+   "variants": [
+    "100/90-19: 42268",
+    "110/90-19: 46682",
+    "120/80-19: 95670"
+   ],
+   "part_numbers": [
+    "42268",
+    "46682",
+    "95670"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-michelin-starcross-6-hard-front-21",
+   "variants": [
+    "90/100-21: 17740"
+   ],
+   "part_numbers": [
+    "17740"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-michelin-starcross-6-hard-rear-19",
+   "variants": [
+    "110/90-19: 52416",
+    "120/80-19"
+   ],
+   "part_numbers": [
+    "52416"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-michelin-starcross-5-mini-front-10",
+   "variants": [
+    "2.50-10: 11778"
+   ],
+   "part_numbers": [
+    "11778"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-michelin-starcross-5-mini-front-12",
+   "variants": [
+    "2.50-12: 34775"
+   ],
+   "part_numbers": [
+    "34775"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-michelin-starcross-5-mini-front-14",
+   "variants": [
+    "60/100-14: 19696"
+   ],
+   "part_numbers": [
+    "19696"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-michelin-starcross-5-mini-rear-10",
+   "variants": [
+    "2.50-10",
+    "2.75-10: 02621"
+   ],
+   "part_numbers": [
+    "02621"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-michelin-starcross-5-mini-rear-12",
+   "variants": [
+    "80/100-12: 04952"
+   ],
+   "part_numbers": [
+    "04952"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-pirelli-scorpion-mx32-mid-soft-front-10",
+   "variants": [
+    "2.50-10: 3841800"
+   ],
+   "part_numbers": [
+    "3841800"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-pirelli-scorpion-mx32-mid-soft-front-12",
+   "variants": [
+    "60/100-12: 3841900"
+   ],
+   "part_numbers": [
+    "3841900"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-pirelli-scorpion-mx32-mid-soft-front-17",
+   "variants": [
+    "70/100-17: 4024400"
+   ],
+   "part_numbers": [
+    "4024400"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-pirelli-scorpion-mx32-mid-soft-front-19",
+   "variants": [
+    "70/100-19: 3252600"
+   ],
+   "part_numbers": [
+    "3252600"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-pirelli-scorpion-mx32-mid-soft-front-21",
+   "variants": [
+    "80/100-21: 2588300",
+    "90/100-21: 4108200"
+   ],
+   "part_numbers": [
+    "2588300",
+    "4108200"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-pirelli-scorpion-mx32-mid-soft-rear-10",
+   "variants": [
+    "2.75-10: 3842200"
+   ],
+   "part_numbers": [
+    "3842200"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-pirelli-scorpion-mx32-mid-soft-rear-12",
+   "variants": [
+    "80/100-12: 3842300",
+    "90/100-12"
+   ],
+   "part_numbers": [
+    "3842300"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-pirelli-scorpion-mx32-mid-soft-rear-14",
+   "variants": [
+    "90/100-14: 3842400"
+   ],
+   "part_numbers": [
+    "3842400"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-pirelli-scorpion-mx32-mid-soft-rear-16",
+   "variants": [
+    "90/100-16: 4238300"
+   ],
+   "part_numbers": [
+    "4238300"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-pirelli-scorpion-mx32-mid-soft-rear-19",
+   "variants": [
+    "100/90-19: 2588400",
+    "110/90-19: 2588500",
+    "120/80-19",
+    "120/90-19"
+   ],
+   "part_numbers": [
+    "2588400",
+    "2588500"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-pirelli-scorpion-mx32-mid-hard-front-21",
+   "variants": [
+    "80/100-21: 3556300"
+   ],
+   "part_numbers": [
+    "3556300"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-pirelli-scorpion-mx32-mid-hard-rear-19",
+   "variants": [
+    "100/90-19: 3107400",
+    "110/90-19: 3842700",
+    "120/80-19"
+   ],
+   "part_numbers": [
+    "3107400",
+    "3842700"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-pirelli-scorpion-mx-soft-rear-12",
+   "variants": [
+    "80/100-12: 3659100"
+   ],
+   "part_numbers": [
+    "3659100"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-pirelli-scorpion-mx-soft-rear-19",
+   "variants": [
+    "100/90-19: 2901500",
+    "110/90-19: 3256900",
+    "120/80-19"
+   ],
+   "part_numbers": [
+    "2901500",
+    "3256900"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-pirelli-scorpion-mx-extra-x-front-21",
+   "variants": [
+    "80/100-21: 2588600"
+   ],
+   "part_numbers": [
+    "2588600"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-pirelli-scorpion-mx-extra-x-rear-19",
+   "variants": [
+    "100/90-19: 2588700",
+    "110/90-19: 2588800",
+    "120/90-19"
+   ],
+   "part_numbers": [
+    "2588700",
+    "2588800"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-bridgestone-battlecross-x10-front-21",
+   "variants": [
+    "80/100-21: 7209"
+   ],
+   "part_numbers": [
+    "7209"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-bridgestone-battlecross-x10-rear-19",
+   "variants": [
+    "100/90-19: 7210",
+    "110/90-19: 7211"
+   ],
+   "part_numbers": [
+    "7210",
+    "7211"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-bridgestone-battlecross-x20-front-21",
+   "variants": [
+    "80/100-21: 4593",
+    "90/100-21: 7202"
+   ],
+   "part_numbers": [
+    "4593",
+    "7202"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-bridgestone-battlecross-x20-rear-18",
+   "variants": [
+    "110/100-18: 4594"
+   ],
+   "part_numbers": [
+    "4594"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-bridgestone-battlecross-x20-rear-19",
+   "variants": [
+    "100/90-19: 4595",
+    "110/90-19: 4596",
+    "120/80-19: 7203"
+   ],
+   "part_numbers": [
+    "4595",
+    "4596",
+    "7203"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-bridgestone-battlecross-x31-front-21",
+   "variants": [
+    "80/100-21: 13847",
+    "90/100-21: 13848"
+   ],
+   "part_numbers": [
+    "13847",
+    "13848"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-bridgestone-battlecross-x31-rear-18",
+   "variants": [
+    "110/100-18: 13851"
+   ],
+   "part_numbers": [
+    "13851"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-bridgestone-battlecross-x31-rear-19",
+   "variants": [
+    "100/90-19: 13852",
+    "110/90-19: 13849",
+    "120/80-19: 13850"
+   ],
+   "part_numbers": [
+    "13849",
+    "13850",
+    "13852"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-bridgestone-battlecross-x40-front-21",
+   "variants": [
+    "80/100-21: 3091",
+    "90/100-21: 7204"
+   ],
+   "part_numbers": [
+    "3091",
+    "7204"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-bridgestone-battlecross-x40-rear-18",
+   "variants": [
+    "110/100-18: 3093"
+   ],
+   "part_numbers": [
+    "3093"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-bridgestone-battlecross-x40-rear-19",
+   "variants": [
+    "100/90-19: 3097",
+    "110/90-19: 3099",
+    "120/80-19: 7205"
+   ],
+   "part_numbers": [
+    "3097",
+    "3099",
+    "7205"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-washougal-iii-front-21",
+   "variants": [
+    "80/100-21: 04710207"
+   ],
+   "part_numbers": [
+    "04710207"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-washougal-ii-front-10",
+   "variants": [
+    "2.50-10: 047751032C0S2"
+   ],
+   "part_numbers": [
+    "047751032C0S2"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-washougal-ii-front-12",
+   "variants": [
+    "2.50-12: 047751232C0S2"
+   ],
+   "part_numbers": [
+    "047751232C0S2"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-washougal-ii-front-14",
+   "variants": [
+    "60/100-14: 047751401C0S2"
+   ],
+   "part_numbers": [
+    "047751401C0S2"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-washougal-ii-front-17",
+   "variants": [
+    "70/100-17: 047751702C0S2"
+   ],
+   "part_numbers": [
+    "047751702C0S2"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-washougal-ii-front-19",
+   "variants": [
+    "70/100-19: 047751902C0S2"
+   ],
+   "part_numbers": [
+    "047751902C0S2"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-washougal-ii-front-21",
+   "variants": [
+    "80/100-21: 047752130C0P",
+    "90/100-21: 047752140C0P"
+   ],
+   "part_numbers": [
+    "047752130C0P",
+    "047752140C0P"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-washougal-ii-rear-10",
+   "variants": [
+    "80/100-10: 047861003C0S2"
+   ],
+   "part_numbers": [
+    "047861003C0S2"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-washougal-ii-rear-12",
+   "variants": [
+    "80/100-12: 047861230C0S2"
+   ],
+   "part_numbers": [
+    "047861230C0S2"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-washougal-ii-rear-14",
+   "variants": [
+    "90/100-14: 047861440C0S2"
+   ],
+   "part_numbers": [
+    "047861440C0S2"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-washougal-ii-rear-16",
+   "variants": [
+    "90/100-16: 047861640C0S2"
+   ],
+   "part_numbers": [
+    "047861640C0S2"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-washougal-ii-rear-18",
+   "variants": [
+    "110/100-18: 047861811C0",
+    "120/100-18: 047861813C0"
+   ],
+   "part_numbers": [
+    "047861811C0",
+    "047861813C0"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-washougal-ii-rear-19",
+   "variants": [
+    "100/90-19",
+    "110/80-19: 047861923C0",
+    "110/90-19: 047861910C0",
+    "120/80-19: 047861979C0"
+   ],
+   "part_numbers": [
+    "047861910C0",
+    "047861923C0",
+    "047861979C0"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-millville-ii-front-14",
+   "variants": [
+    "60/100-14: 047851401B0"
+   ],
+   "part_numbers": [
+    "047851401B0"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-millville-ii-front-17",
+   "variants": [
+    "70/100-17: 047851702B0"
+   ],
+   "part_numbers": [
+    "047851702B0"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-millville-ii-front-19",
+   "variants": [
+    "70/100-19: 047851902B0"
+   ],
+   "part_numbers": [
+    "047851902B0"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-millville-ii-front-21",
+   "variants": [
+    "80/100-21: 047852130B0",
+    "90/100-21: 047852104B0"
+   ],
+   "part_numbers": [
+    "047852104B0",
+    "047852130B0"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-millville-ii-rear-12",
+   "variants": [
+    "80/100-12: 047851203B0"
+   ],
+   "part_numbers": [
+    "047851203B0"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-millville-ii-rear-14",
+   "variants": [
+    "90/100-14: 047851404B0"
+   ],
+   "part_numbers": [
+    "047851404B0"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-millville-ii-rear-16",
+   "variants": [
+    "90/100-16: 047851604B0"
+   ],
+   "part_numbers": [
+    "047851604B0"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-millville-ii-rear-18",
+   "variants": [
+    "110/100-18: 047851811B0",
+    "120/100-18: 047851813B0"
+   ],
+   "part_numbers": [
+    "047851811B0",
+    "047851813B0"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-millville-ii-rear-19",
+   "variants": [
+    "100/90-19: 047851906B0",
+    "110/80-19: 047851923B0",
+    "110/90-19: 047851910B0",
+    "120/80-19: 047851975B0"
+   ],
+   "part_numbers": [
+    "047851906B0",
+    "047851910B0",
+    "047851923B0",
+    "047851975B0"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-southwick-ii-front-21",
+   "variants": [
+    "80/100-21: 047802103B0"
+   ],
+   "part_numbers": [
+    "047802103B0"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-southwick-ii-rear-18",
+   "variants": [
+    "100/100-18: 047801807B0",
+    "110/100-18: 047801811B0"
+   ],
+   "part_numbers": [
+    "047801807B0",
+    "047801811B0"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-southwick-ii-rear-19",
+   "variants": [
+    "100/90-19: 047801905B0",
+    "110/90-19: 047801903B0"
+   ],
+   "part_numbers": [
+    "047801903B0",
+    "047801905B0"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-sand-mad-rear-19",
+   "variants": [
+    "100/90-19: 047821905B1",
+    "110/90-19: 047821910B0"
+   ],
+   "part_numbers": [
+    "047821905B1",
+    "047821910B0"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-triple-rear-18",
+   "variants": [
+    "110/100-18",
+    "120/100-18: 047811813B0"
+   ],
+   "part_numbers": [
+    "047811813B0"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-kenda-triple-rear-19",
+   "variants": [
+    "100/90-19: 047811906B0",
+    "110/80-19: 047811923B0",
+    "110/90-19",
+    "120/80-19"
+   ],
+   "part_numbers": [
+    "047811906B0",
+    "047811923B0"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-irc-vx40-front-21",
+   "variants": [
+    "80/100-21: T10570",
+    "90/90-21: T10571"
+   ],
+   "part_numbers": [
+    "T10570",
+    "T10571"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-irc-vx40-rear-18",
+   "variants": [
+    "110/100-18: T10572",
+    "120/90-18: T10573"
+   ],
+   "part_numbers": [
+    "T10572",
+    "T10573"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  },
+  {
+   "id": "tire-irc-vx40-rear-19",
+   "variants": [
+    "110/90-19: T10574",
+    "120/80-19: T10575"
+   ],
+   "part_numbers": [
+    "T10574",
+    "T10575"
+   ],
+   "note": "part number per size from the MotoSport catalogue (same maker, model, position and size), 2026-12-02"
+  }
+ ]
+}

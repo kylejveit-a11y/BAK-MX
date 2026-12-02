@@ -396,11 +396,11 @@ export function wheelsFor(bike?:TireBike|null):Wheels|null{
  if(!bike?.model)return null;
  if(/\b(50 SX|TC 50|MC 50|PW50|CRF50)\b/i.test(m))return {front:['10','12'],rear:['10'],why:'50cc'};
  if(/\b(65 SX|TC 65|MC 65|KX65|YZ65)\b/i.test(m))return {front:['14'],rear:['12'],why:'65cc'};
- if(/19\/16|\bLW\b|big wheel|KX112|KX 112/i.test(m))return {front:['19'],rear:['16'],why:'big-wheel 85/112'};
+ if(/19\/16|\bLW\b|YZ85 ?LW|CRF150R ?B\b|big wheel|KX112|KX 112/i.test(m))return {front:['19'],rear:['16'],why:'big-wheel 85/112'};
  if(/17\/14|small wheel/i.test(m))return {front:['17'],rear:['14'],why:'small-wheel 85'};
  if(/\b(85 SX|TC 85|MC 85|KX85|YZ85|RM85|CRF150R|CRF125F)\b/i.test(m))return {front:['17','19'],rear:['14','16'],why:'85 or 150 (small and big wheel)'};
  // Cross-country and enduro models run an 18-inch rear.
- if(/\b(XC-?W|XCF-?W|XC(?!-F)\b|TE \d|FE \d|FX \d|TX \d|EX \d|EC \d|WR\d|YZ\d{3}F?X\b|CRF\d{3}RX|KX\d{3}X\b|TF \d{3}-E)\b/i.test(m)||/\bXC-F\b/i.test(m))return {front:['21'],rear:['18'],why:'cross-country / enduro (18-inch rear)'};
+ if(/\b(XC-?W|XCF-?W|XC(?!-F)\b|TE \d|FE \d|FX \d|TX \d|EX \d|EC \d|WR\d|YZ\d{3}F?X\b|CRF\d{3}R?X|KX\d{3}X\b|TF \d{3}-E)\b/i.test(m)||/\bXC-F\b/i.test(m))return {front:['21'],rear:['18'],why:'cross-country / enduro (18-inch rear)'};
  return {front:['21'],rear:['19'],why:'full-size motocross'};
 }
 function wheelsFromText(text:string):Wheels|null{
