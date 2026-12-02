@@ -1,0 +1,6 @@
+-- "Near me" for riders and posts. Applied to the BAK MX project on 2026-12-02.
+-- public.rider_areas (user_id, lat, lng): a rider's riding area, set only when they choose to and kept rounded to a
+-- tenth of a degree. Only the owner can read or change their row.
+-- public.riders_within(p_miles): riders whose area is within p_miles of the caller's, distance rounded to ten miles.
+-- public.find_riders_near(...): find_riders with an optional distance limit and the rounded distance.
+-- The full statements are in the project's migration history under the name rider_areas_near_me.

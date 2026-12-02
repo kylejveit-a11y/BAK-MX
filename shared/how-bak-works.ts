@@ -53,7 +53,7 @@ export const HOW_BAK_WORKS:HowSection[]=[
   'What to eat and drink, and when. Enter your weight, height and age once and BAK lays out the day before, race morning, between motos and after, timed to your gate drops.',
   'Nervous stomach on race day? Turn that on and the plan goes easier. Parents can set one up for a child rider. It shows on Home on race day and practice day.']},
  {id:'community',title:'Community and Events',lines:[
-  'Community is riders’ builds, setup questions and ride plans. Find riders (at the top of Community) searches riders by name, town, class or bike; follow a rider from the list or their profile, and the Following filter shows only posts from riders you follow. Events are ride days and races near you; filter by level, bike size and riding to find your crew, and say you’re going so they show on Home.']},
+  'Community is riders’ builds, setup questions and ride plans. Find riders (at the top of Community) searches riders by name, town, class or bike; follow a rider from the list or their profile, and the Following filter shows only posts from riders you follow. Near me (on the Community feed and in Find riders) shows riders and posts within 25, 50, 100 or 250 miles; it works once you set your riding area, which is saved as a rounded spot a few miles across, never your exact location, and can be removed any time. Events are ride days and races near you; filter by level, bike size and riding to find your crew, and say you’re going so they show on Home.']},
  {id:'messages',title:'Messages',lines:[
   'Message a rider from their post or an event. New messages show on Home.']},
  {id:'widgets',title:'Widgets and Siri',lines:[

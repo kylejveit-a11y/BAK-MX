@@ -30,7 +30,10 @@ in your chats like any typed question, and we keep when each voice conversation 
 monthly talk time. In workshop mode, spoken commands such as "next" or "repeat" are turned into text by your phone's own
 speech recognition (Apple or Google).
 
-**Location.** If you allow it, the app uses your location to put the tracks and riding areas nearest you first. When you turn
+**Location.** If you allow it, the app uses your location to put the tracks and riding areas nearest you first. If you turn on
+Near me, the app uses your location once to save a riding area: a spot rounded to a few miles across, never your exact
+position. It is used to show you riders and posts within the distance you pick, and to let riders near you find you. Other
+riders see only a rounded distance, such as "about 30 miles away". You can update or remove your riding area any time. When you turn
 on Ride safety, the app saves where you were last seen and shares it by link with the people you choose, on iPhone including
 while the phone is in your pocket, until you tap I'm back or the timer ends. That position is erased shortly after the ride ends.
 When you tap Start recording, the app saves that ride's route and lap times to your account, on iPhone including while the

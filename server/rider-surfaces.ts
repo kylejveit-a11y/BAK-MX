@@ -15,6 +15,7 @@ import {HttpError,readJson,uuid} from './validation.ts';
 import {termPatterns,storeLinks,findAftermarket,positionOf,isPartSystem,factorySystemPatterns,browseSystem,shopSystem,partsOverview,type FoundPart,type ShopSort} from '../shared/parts-hunter.ts';
 import {decodeFamily,familyOf,type CatalogPart} from '../shared/parts-picker.ts';
 import {withCatalog,partnerSource} from './store-catalog.ts';
+import {NEAR_RADII,NEAR_DEFAULT,roundArea} from '../shared/rider-types.ts';
 import {loadFamily,chatPartCards} from './part-options.ts';
 import {objectionable} from './content-rules.ts';
 import {exactBikeScope} from '../shared/bike-identity.ts';
@@ -93,6 +94,10 @@ async function learnFromResult(owner:string,result:string,what:string|null|undef
  const note=resultNote(result,what??'');if(!note)return;
  const kept=cleanNotes([note],1);if(kept.length)await saveRiderNotes(adminDb(),owner,kept,'rider',{bike_id:bikeId}).then(()=>{},()=>{});
 }
+/** Near me. The distances a rider can pick, and what happens when they have not set an area. */
+const NO_AREA='Set your riding area to see riders and posts near you.';
+const nearMiles=(v:string|null)=>{const n=Number(v);return (NEAR_RADII as readonly number[]).includes(n)?n:null;};
+const hasArea=async(db:Db,owner:string)=>!!(checked(await db.from('rider_areas').select('user_id').eq('user_id',owner).maybeSingle()));
 export async function handleRiderSurfaces(req:Request,url:URL,path:string,method:string,db:Db,owner:string):Promise<Response|null>{
  const q=(name:string)=>url.searchParams.get(name);
  const id=(name:string)=>uuid.parse(q(name));
@@ -118,9 +123,21 @@ export async function handleRiderSurfaces(req:Request,url:URL,path:string,method
  }
  // ---- Find riders, and following
  if(path==='/api/riders'&&method==='GET'){
-  const {data,error}=await db.rpc('find_riders',{p_q:(q('q')??'').trim().slice(0,60),p_make:(q('make')??'').trim().slice(0,30),p_following:q('following')==='1',p_limit:40});
+  const near=nearMiles(q('near'));
+  if(near&&!(await hasArea(db,owner)))throw new HttpError(409,NO_AREA);
+  const {data,error}=await db.rpc('find_riders_near',{p_q:(q('q')??'').trim().slice(0,60),p_make:(q('make')??'').trim().slice(0,30),p_following:q('following')==='1',p_near_miles:near,p_limit:40});
   if(error)throw new HttpError(500,'Rider search is not available right now. Try again.');
-  return json(await withAvatars(((data??[]) as Row[]).map(r=>({...r,followers:Number(r.followers)||0,following:r.following===true}))));
+  return json(await withAvatars(((data??[]) as Row[]).map(r=>({...r,followers:Number(r.followers)||0,following:r.following===true,miles:typeof r.miles==='number'?r.miles:null}))));
+ }
+ // ---- Riding area, for Near me. The phone's position is rounded here and only the rounded spot is kept.
+ if(path==='/api/riding-area'){
+  if(method==='GET')return json({set:await hasArea(db,owner),radii:NEAR_RADII,default_miles:NEAR_DEFAULT});
+  if(method==='PUT'){
+   const at=z.object({lat:z.number().min(-90).max(90),lng:z.number().min(-180).max(180)}).strict().parse(await readJson(req));
+   checked(await db.from('rider_areas').upsert({user_id:owner,...roundArea(at.lat,at.lng),updated_at:new Date().toISOString()}));
+   return json({set:true});
+  }
+  if(method==='DELETE'){checked(await db.from('rider_areas').delete().eq('user_id',owner));return json({set:false});}
  }
  if(path==='/api/follows'&&(method==='PUT'||method==='DELETE')){
   const rider=id('user_id');
@@ -172,6 +189,14 @@ export async function handleRiderSurfaces(req:Request,url:URL,path:string,method
    let query=db.from('posts').select('id,user_id,category,body,bike_label,created_at,photo_ids,video_id').is('removed_at',null).order('created_at',{ascending:false}).limit(PAGE);
    const category=q('category');if(category)query=query.eq('category',z.enum(POST_CATEGORIES).parse(category));
    const before=q('before');if(before)query=query.lt('created_at',instant.parse(before));
+   const near=nearMiles(q('near'));
+   if(near){
+    if(!(await hasArea(db,owner)))throw new HttpError(409,NO_AREA);
+    const {data}=await db.rpc('riders_within',{p_miles:near});
+    const close=((data??[]) as Row[]).map(r=>r.user_id);
+    if(!close.length)return json([]);
+    query=query.in('user_id',close);
+   }
    if(q('scope')==='following'){
     const mine=((checked(await db.from('follows').select('followed_id').eq('follower_id',owner).limit(2000))??[]) as Row[]).map(r=>r.followed_id);
     if(!mine.length)return json([]);

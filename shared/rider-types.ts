@@ -9,7 +9,13 @@ export type PostComment={id:string;post_id:string;user_id:string;body:string;cre
 /** A rider in a likes or going list; me marks the signed-in rider. */
 export type ListedRider=RiderRef&{me?:boolean};
 /** A rider in Find riders: the profile line, the bikes they show on their profile, and whether you follow them. */
-export type FoundRider=RiderRef&{bikes:string;following:boolean;followers:number};
+export type FoundRider=RiderRef&{bikes:string;following:boolean;followers:number;/** rounded to ten miles; null when either rider has set no riding area */miles?:number|null};
+/** Near me: the distances a rider can pick, in miles. 50 covers a day trip to a track; wider is there because riders are still few. */
+export const NEAR_RADII=[25,50,100,250] as const,NEAR_DEFAULT=50;
+/** A riding area is kept as a spot rounded to a tenth of a degree (several miles across), never the exact position. */
+export const roundArea=(lat:number,lng:number)=>({lat:Math.round(lat*10)/10,lng:Math.round(lng*10)/10});
+/** How far away, said loosely: a rounded distance is all one rider ever learns about another's area. */
+export const milesAway=(miles:number|null|undefined)=>miles==null?'':miles<15?'Nearby':`About ${miles} miles away`;
 export const RIDER_SEARCH_MAKES=['Honda','Kawasaki','KTM','Husqvarna','GasGas','Yamaha','Suzuki','Triumph'] as const;
 export type EventType='ride_day'|'race'|'practice'|'clinic'|'meetup';
 export type RideEvent={id:string;user_id:string;title:string;event_type:EventType;starts_at:string;ends_at:string|null;location_name:string;description:string;created_at:string;canceled_at:string|null;host:RiderRef;mine:boolean;going_count:number;interested_count:number;my_rsvp:'going'|'interested'|null;my_rsvp_public?:boolean;going_riders?:ListedRider[];skill_level?:string;bike_size?:string;discipline?:string};

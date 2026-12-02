@@ -8,7 +8,7 @@ import {addPhotos,uploadClip,CLIP_MAX_SECONDS,type Clip,type Photo} from './phot
 import {PhotoEditor} from './PhotoEditor';
 import {garageModelInfo} from '../shared/garage-models';
 import {adjusters,beforeYouTune,symptomGuides,mechanicalMimics,talkingToYourTuner,workOrder} from '../shared/setup-knowledge';
-import {COMMUNITY_RULES,EVENT_TYPE_LABELS,POST_CATEGORY_LABELS,SETUP_FIELDS,SETUP_RESULT_LABELS,riderName,eventHostLine,setupDifferences,type EventType,yearRanges,type Part,type PartAssembly,type PartCatalog,type PartFit,type Post,type PostCategory,type PostComment,type ListedRider,type FoundRider,RIDER_SEARCH_MAKES,type Profile,type RideEvent,type RiderRef,type SetupLog,type SetupResult,type ThreadMessage,type ThreadSummary} from '../shared/rider-types';
+import {COMMUNITY_RULES,EVENT_TYPE_LABELS,POST_CATEGORY_LABELS,SETUP_FIELDS,SETUP_RESULT_LABELS,riderName,eventHostLine,setupDifferences,type EventType,yearRanges,type Part,type PartAssembly,type PartCatalog,type PartFit,type Post,type PostCategory,type PostComment,type ListedRider,type FoundRider,RIDER_SEARCH_MAKES,NEAR_RADII,NEAR_DEFAULT,milesAway,type Profile,type RideEvent,type RiderRef,type SetupLog,type SetupResult,type ThreadMessage,type ThreadSummary} from '../shared/rider-types';
 import './rider.css';
 import {TrackReportCard} from './TrackReport';
 
@@ -176,8 +176,10 @@ export function Community({signedIn,bike,onSignIn,onMessage,draft,onDraftUsed}:{
  const [seed,setSeed]=useState<{category:PostCategory;body:string;photoIds?:string[]}|null>(null);
  useEffect(()=>{if(draft){setSeed({category:draft.category,body:draft.body,photoIds:draft.photoIds});setComposing(true);onDraftUsed?.();}},[draft?.id]);
  const [scope,setScope]=useState<'all'|'following'>('all'),[finding,setFinding]=useState(false);
- async function load(){const run=++live.current;setLoading(true);try{const params=[filter?'category='+filter:'',scope==='following'?'scope=following':''].filter(Boolean).join('&');const data=await api<Post[]>('/posts'+(params?'?'+params:''));if(run===live.current){setPosts(data);setError('');}}catch(e){if(run===live.current)setError(errorText(e));}finally{if(run===live.current)setLoading(false);}}
- useEffect(()=>{if(signedIn&&profile)void load();},[signedIn,profile?.user_id,filter,scope]);
+ const [near,setNear]=useState(0);const area=useRidingArea();
+ const toggleNear=async()=>{if(near){setNear(0);return;}const why=await area.ensure();if(!why)setNear(NEAR_DEFAULT);else if(why!=='cancel')setError(why);};
+ async function load(){const run=++live.current;setLoading(true);try{const params=[filter?'category='+filter:'',scope==='following'?'scope=following':'',near?'near='+near:''].filter(Boolean).join('&');const data=await api<Post[]>('/posts'+(params?'?'+params:''));if(run===live.current){setPosts(data);setError('');}}catch(e){if(run===live.current)setError(errorText(e));}finally{if(run===live.current)setLoading(false);}}
+ useEffect(()=>{if(signedIn&&profile)void load();},[signedIn,profile?.user_id,filter,scope,near]);
  async function toggleLike(p:Post){
   setPosts(old=>old.map(x=>x.id===p.id?{...x,liked:!p.liked,like_count:p.like_count+(p.liked?-1:1)}:x));
   try{await api('/likes?post_id='+p.id,p.liked?'DELETE':'PUT');}catch(e){setError(errorText(e));void load();}
@@ -190,7 +192,8 @@ export function Community({signedIn,bike,onSignIn,onMessage,draft,onDraftUsed}:{
   <div className="rd-feedhead">
    {!composing&&<button type="button" className="rd-start" onClick={()=>setComposing(true)}><Avatar rider={profile} size={38}/><span>What’s on the bike?</span><Plus size={18} aria-hidden="true"/></button>}
    <button type="button" className="rd-find" onClick={()=>setFinding(true)}><span><b>Find riders</b><small>Search by name, town, class or bike, and follow them</small></span><span aria-hidden="true">›</span></button>
-   <div className="rd-filters" role="tablist" aria-label="Post filters"><button type="button" role="tab" aria-selected={scope==='following'} className={'rd-filter'+(scope==='following'?' on':'')} onClick={()=>setScope(v=>v==='following'?'all':'following')}>Following</button>{FILTERS.map(f=><button type="button" role="tab" key={f.label} aria-selected={filter===f.value} className={'rd-filter'+(filter===f.value?' on':'')} onClick={()=>setFilter(f.value)}>{f.label}</button>)}</div>
+   <div className="rd-filters" role="tablist" aria-label="Post filters"><button type="button" role="tab" aria-selected={scope==='following'} className={'rd-filter'+(scope==='following'?' on':'')} onClick={()=>setScope(v=>v==='following'?'all':'following')}>Following</button><button type="button" role="tab" aria-selected={!!near} className={'rd-filter'+(near?' on':'')} onClick={()=>void toggleNear()}>Near me</button>{FILTERS.map(f=><button type="button" role="tab" key={f.label} aria-selected={filter===f.value} className={'rd-filter'+(filter===f.value?' on':'')} onClick={()=>setFilter(f.value)}>{f.label}</button>)}</div>
+   {!!near&&<NearBar miles={near} onMiles={setNear} onUpdate={()=>void area.update().then(why=>{if(why)setError(why);else void load();})} onRemove={()=>void area.remove().then(ok=>{if(ok)setNear(0);})}/>}
   </div>
   {composing&&<Composer profile={profile} bike={bike} seed={seed} onClose={()=>{setComposing(false);setSeed(null);}} onPosted={()=>{setComposing(false);setSeed(null);void load();}}/>}
   {error&&<div className="error" role="alert">{error}<button className="icon-button" aria-label="Dismiss" onClick={()=>setError('')}><X size={16}/></button></div>}
@@ -584,6 +587,23 @@ export function SetupGuide({onAsk,bike}:{onAsk?:(text:string)=>void;bike?:Bike})
 
 /* ------------------------------------------------------------------ Rider profile */
 type PublicProfile={profile:Profile;posts:{id:string;category:PostCategory;body:string;bike_label:string;created_at:string;photos?:Photo[];video?:Post["video"]}[];bikes?:PublicBike[];mine:boolean;followers?:number;following_count?:number;following?:boolean};
+/** Riding area, for Near me. Asks first, uses the browser's location once, and the server keeps only a rounded spot. */
+function useRidingArea(){
+ const [set,setSet]=useState<boolean|null>(null);
+ useEffect(()=>{let live=true;api<{set:boolean}>('/riding-area').then(r=>{if(live)setSet(r.set);}).catch(()=>{});return()=>{live=false};},[]);
+ const save=()=>new Promise<string>(resolve=>{
+  if(!navigator.geolocation){resolve('This browser can’t share a location.');return;}
+  navigator.geolocation.getCurrentPosition(p=>{api('/riding-area','PUT',{lat:p.coords.latitude,lng:p.coords.longitude}).then(()=>{setSet(true);resolve('');}).catch(e=>resolve(errorText(e)));},()=>resolve('Location is off for this site. Allow it in your browser to use Near me.'),{maximumAge:600000,timeout:15000});
+ });
+ /** '' when an area is saved; otherwise the reason it is not. */
+ const ensure=async()=>{if(set)return '';if(!confirm('Set your riding area?\n\nBAK MX uses your location once and saves a rounded area a few miles across, never your exact spot. Riders near you can then find you, and you can find them. You can remove it any time.'))return 'cancel';return save();};
+ const remove=async()=>{try{await api('/riding-area','DELETE');setSet(false);return true;}catch{return false;}};
+ return {set,ensure,update:save,remove};
+}
+function NearBar({miles,onMiles,onUpdate,onRemove}:{miles:number;onMiles:(n:number)=>void;onUpdate:()=>void;onRemove:()=>void}){
+ return <div className="rd-near"><div className="rd-filters" aria-label="Distance"><span className="subtle">Within</span>{NEAR_RADII.map(n=><button type="button" key={n} aria-pressed={miles===n} className={'rd-filter'+(miles===n?' on':'')} onClick={()=>onMiles(n)}>{n} mi</button>)}</div>
+  <p className="subtle">Measured from your riding area, a rounded spot a few miles across. <button type="button" className="rd-near-link" onClick={onUpdate}>Update</button> <button type="button" className="rd-near-link" onClick={()=>{if(confirm('Remove your riding area? Near me turns off, and riders near you will no longer find you by distance.'))onRemove();}}>Remove</button></p></div>;
+}
 /** Follow or unfollow one rider. Changes at once and puts itself back if the save fails. */
 function FollowButton({riderId,following,onChange,onError}:{riderId:string;following:boolean;onChange:(on:boolean)=>void;onError:(text:string)=>void}){
  const [busy,setBusy]=useState(false);
@@ -593,19 +613,22 @@ function FollowButton({riderId,following,onChange,onError}:{riderId:string;follo
 /** Find riders: search by name, handle, town, class or bike, narrow by make, follow from the list. */
 function FindRiders({onClose,onRider}:{onClose:()=>void;onRider:(id:string)=>void}){
  const [text,setText]=useState(''),[make,setMake]=useState(''),[mine,setMine]=useState(false),[riders,setRiders]=useState<FoundRider[]|null>(null),[error,setError]=useState('');
+ const [near,setNear]=useState(0);const area=useRidingArea();
+ const toggleNear=async()=>{if(near){setNear(0);return;}const why=await area.ensure();if(!why)setNear(NEAR_DEFAULT);else if(why!=='cancel')setError(why);};
  const run=useRef(0);
- useEffect(()=>{const me=++run.current;const t=setTimeout(()=>{api<FoundRider[]>(`/riders?q=${encodeURIComponent(text.trim())}&make=${encodeURIComponent(make)}${mine?'&following=1':''}`).then(r=>{if(me===run.current){setRiders(r);setError('');}}).catch(e=>{if(me===run.current)setError(errorText(e));});},text?320:0);return()=>clearTimeout(t);},[text,make,mine]);
+ useEffect(()=>{const me=++run.current;const t=setTimeout(()=>{api<FoundRider[]>(`/riders?q=${encodeURIComponent(text.trim())}&make=${encodeURIComponent(make)}${mine?'&following=1':''}${near?'&near='+near:''}`).then(r=>{if(me===run.current){setRiders(r);setError('');}}).catch(e=>{if(me===run.current)setError(errorText(e));});},text?320:0);return()=>clearTimeout(t);},[text,make,mine,near]);
  useEffect(()=>{const key=(e:KeyboardEvent)=>{if(e.key==='Escape')onClose();};document.addEventListener('keydown',key);return()=>document.removeEventListener('keydown',key);},[onClose]);
  const set=(id:string,on:boolean)=>setRiders(old=>old?old.map(r=>r.user_id===id?{...r,following:on,followers:Math.max(0,r.followers+(on?1:-1))}:r):old);
  return <div className="modal-backdrop" onClick={e=>{if(e.target===e.currentTarget)onClose();}}><section className="modal wide rd-findriders" role="dialog" aria-modal="true" aria-label="Find riders"><button className="icon-button modal-close" onClick={onClose} aria-label="Close"><X/></button>
   <h2>Find riders</h2>
   <label className="rd-find-search"><span>Search</span><input autoFocus value={text} onChange={e=>setText(e.target.value)} maxLength={60} placeholder="Name, @handle, town, class or bike"/></label>
-  <div className="rd-filters" aria-label="Narrow riders"><button type="button" aria-pressed={mine} className={'rd-filter'+(mine?' on':'')} onClick={()=>setMine(v=>!v)}>Following</button><button type="button" aria-pressed={!make} className={'rd-filter'+(!make?' on':'')} onClick={()=>setMake('')}>Any bike</button>{RIDER_SEARCH_MAKES.map(m=><button type="button" key={m} aria-pressed={make===m} className={'rd-filter'+(make===m?' on':'')} onClick={()=>setMake(make===m?'':m)}>{m}</button>)}</div>
+  <div className="rd-filters" aria-label="Narrow riders"><button type="button" aria-pressed={mine} className={'rd-filter'+(mine?' on':'')} onClick={()=>setMine(v=>!v)}>Following</button><button type="button" aria-pressed={!!near} className={'rd-filter'+(near?' on':'')} onClick={()=>void toggleNear()}>Near me</button><button type="button" aria-pressed={!make} className={'rd-filter'+(!make?' on':'')} onClick={()=>setMake('')}>Any bike</button>{RIDER_SEARCH_MAKES.map(m=><button type="button" key={m} aria-pressed={make===m} className={'rd-filter'+(make===m?' on':'')} onClick={()=>setMake(make===m?'':m)}>{m}</button>)}</div>
+  {!!near&&<NearBar miles={near} onMiles={setNear} onUpdate={()=>void area.update().then(why=>{if(why)setError(why);})} onRemove={()=>void area.remove().then(ok=>{if(ok)setNear(0);})}/>}
   {error&&<div className="error" role="alert">{error}</div>}
   {!riders&&!error&&<p className="subtle">Finding riders…</p>}
-  {riders&&!riders.length&&<p className="subtle rd-find-empty">{mine?'You’re not following anyone yet. Turn off Following to see every rider.':'No riders match. Try a shorter search, or a different bike.'}</p>}
+  {riders&&!riders.length&&<p className="subtle rd-find-empty">{near?`No riders within ${near} miles yet. Riders show up here once they set their riding area too. Try a wider distance.`:mine?'You’re not following anyone yet. Turn off Following to see every rider.':'No riders match. Try a shorter search, or a different bike.'}</p>}
   <ul className="rd-found">{riders?.map(r=><li key={r.user_id}>
-   <button type="button" className="rd-found-who" onClick={()=>onRider(r.user_id)} aria-label={`View ${riderName(r)}’s profile`}><Avatar rider={r} size={46}/><span><b>{riderName(r)}{r.race_number?`  #${r.race_number}`:''}</b><small>@{r.handle}{r.location?' · '+r.location:''}{r.riding_class?' · '+r.riding_class:''}</small>{r.bikes&&<small className="rd-found-bikes">{r.bikes}</small>}</span></button>
+   <button type="button" className="rd-found-who" onClick={()=>onRider(r.user_id)} aria-label={`View ${riderName(r)}’s profile`}><Avatar rider={r} size={46}/><span><b>{riderName(r)}{r.race_number?`  #${r.race_number}`:''}</b><small>@{r.handle}{r.location?' · '+r.location:''}{r.riding_class?' · '+r.riding_class:''}</small>{r.bikes&&<small className="rd-found-bikes">{r.bikes}</small>}{r.miles!=null&&<small className="rd-found-near">{milesAway(r.miles)}</small>}</span></button>
    <FollowButton riderId={r.user_id} following={r.following} onChange={on=>set(r.user_id,on)} onError={setError}/>
   </li>)}</ul>
  </section></div>;

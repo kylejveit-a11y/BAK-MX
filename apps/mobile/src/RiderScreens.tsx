@@ -1,6 +1,7 @@
 import {BIKE_LABELS,BIKE_SIZES,DISCIPLINES,DISCIPLINE_LABELS,NO_FILTER,SKILL_LABELS,SKILL_LEVELS,crewTags,filterCount,type BikeSize,type CrewFilter,type Discipline,type SkillLevel} from '../../../shared/crew';
 import {CopyText} from './copy';
 import {readProgress} from './localProgress';
+import {useRidingArea} from './ridingArea';
 import {PageSheet} from './PageSheet';
 import {garageModelInfo} from '../../../shared/garage-models';
 import {PublicGarage,type PublicBike} from './GarageSharing';
@@ -27,7 +28,7 @@ import {DateField,rideDays,recentDays} from './DateSheet';
 import {AttachedPhotos,PostPhotos} from './PhotoUI';
 import {addPhotos,pickImages,pickAndUploadClip,uploadPhoto,type Clip,type Photo} from './photos';
 import type {Bike} from '../../../shared/types';
-import {COMMUNITY_RULES,EVENT_TYPE_LABELS,POST_CATEGORY_LABELS,SETUP_FIELDS,SETUP_RESULT_LABELS,riderName,eventHostLine,setupDifferences,type Part,type PartAssembly,type PartCatalog,type Post,type PostCategory,type PostComment,type ListedRider,type FoundRider,RIDER_SEARCH_MAKES,type Profile,type RideEvent,type RiderRef,type SetupLog,type SetupResult,type ThreadMessage,type ThreadSummary} from '../../../shared/rider-types';
+import {COMMUNITY_RULES,EVENT_TYPE_LABELS,POST_CATEGORY_LABELS,SETUP_FIELDS,SETUP_RESULT_LABELS,riderName,eventHostLine,setupDifferences,type Part,type PartAssembly,type PartCatalog,type Post,type PostCategory,type PostComment,type ListedRider,type FoundRider,RIDER_SEARCH_MAKES,NEAR_RADII,NEAR_DEFAULT,milesAway,type Profile,type RideEvent,type RiderRef,type SetupLog,type SetupResult,type ThreadMessage,type ThreadSummary} from '../../../shared/rider-types';
 import {setupLogsWithPending} from './HomeBlocks';
 import {api,apiQueued} from './api';
 import {enablePushAfterReminder} from './push';
@@ -182,7 +183,9 @@ export function CommunityScreen({bike,onMessage,draft,draftToken}:{bike?:Bike;on
  useEffect(()=>{if(draftToken&&draft)setComposing(true);},[draftToken]);
  const run=useRef(0);
  const [scope,setScope]=useState<'all'|'following'>('all'),[finding,setFinding]=useState(false);
- const load=useCallback(async()=>{const mine=++run.current;setLoading(true);try{const params=[filter?'category='+filter:'',scope==='following'?'scope=following':''].filter(Boolean).join('&');const data=await api<Post[]>('/api/posts'+(params?'?'+params:''));if(mine===run.current){setPosts(data);setNotice('');}}catch(e){if(mine===run.current)setNotice(errorText(e));}finally{if(mine===run.current)setLoading(false);}},[filter,scope]);
+ const [near,setNear]=useState(0);const area=useRidingArea(true);
+ const toggleNear=async()=>{if(near){setNear(0);return;}if(await area.ensure())setNear(NEAR_DEFAULT);};
+ const load=useCallback(async()=>{const mine=++run.current;setLoading(true);try{const params=[filter?'category='+filter:'',scope==='following'?'scope=following':'',near?'near='+near:''].filter(Boolean).join('&');const data=await api<Post[]>('/api/posts'+(params?'?'+params:''));if(mine===run.current){setPosts(data);setNotice('');}}catch(e){if(mine===run.current)setNotice(errorText(e));}finally{if(mine===run.current)setLoading(false);}},[filter,scope,near]);
  useFocusEffect(useCallback(()=>{if(profile!==undefined)void load();},[load,profile===undefined,profile?.user_id]));
  async function like(p:Post){hSelect();setPosts(old=>old.map(x=>x.id===p.id?{...x,liked:!p.liked,like_count:p.like_count+(p.liked?-1:1)}:x));try{await api('/api/likes?post_id='+p.id,p.liked?'DELETE':'PUT');}catch(e){setNotice(errorText(e));void load();}}
  async function report(p:Post){if(!reason.trim())return;try{await api('/api/reports','POST',{target_type:'post',target_id:p.id,reason});setReporting('');setReason('');setNotice('Report received. We review reports and remove posts that break the rules.');}catch(e){setNotice(errorText(e));}}
@@ -208,12 +211,13 @@ export function CommunityScreen({bike,onMessage,draft,draftToken}:{bike?:Bike;on
     <Icon name="search" size={18} color={colors.accent}/><View style={{flex:1}}><Text style={{color:colors.text,fontSize:15,fontWeight:'700'}}>Find riders</Text><Text style={{color:'#adb5c1',fontSize:12.5}}>Search by name, town, class or bike, and follow them</Text></View><Icon name="chevronRight" size={16} color="#adb5c1"/>
    </Pressable>
    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:8}} style={{flexGrow:0,marginHorizontal:-20}}>
-    <View style={{width:12}}/><PickChip small label="Following" on={scope==='following'} onPress={()=>setScope(v=>v==='following'?'all':'following')}/>{FILTERS.map(f=>{const on=filter===f.value;return <PickChip key={f.label} small label={f.label} on={on} onPress={()=>setFilter(f.value)}/>;})}<View style={{width:12}}/>
+    <View style={{width:12}}/><PickChip small label="Following" on={scope==='following'} onPress={()=>setScope(v=>v==='following'?'all':'following')}/><PickChip small label="Near me" on={!!near} onPress={()=>void toggleNear()}/>{FILTERS.map(f=>{const on=filter===f.value;return <PickChip key={f.label} small label={f.label} on={on} onPress={()=>setFilter(f.value)}/>;})}<View style={{width:12}}/>
    </ScrollView>
   </View>
+  {!!near&&<NearBar miles={near} onMiles={setNear} onUpdate={()=>void area.update().then(ok=>{if(ok)void load();})} onRemove={()=>void area.remove().then(ok=>{if(ok)setNear(0);})}/>}
   <Notice text={notice}/>
   {loading&&!posts.length&&<SkeletonList kind="post"/>}
-  {!loading&&!posts.length&&<View style={{paddingVertical:40,alignItems:'center',gap:10}}><Icon name="riders" size={40} color="#7d8593" bg="#060609"/><Text style={{color:colors.text,fontSize:18,fontWeight:'800'}}>{scope==='following'?'No posts from riders you follow':'Nothing here yet'}</Text><Text style={{color:'#adb5c1',fontSize:14,textAlign:'center'}}>{scope==='following'?'Follow riders to see their posts here.':'Be the first to post a build, a setup question or a ride plan.'}</Text>{scope==='following'&&<LinkActionLite title="Find riders" onPress={()=>setFinding(true)}/>}</View>}
+  {!loading&&!posts.length&&<View style={{paddingVertical:40,alignItems:'center',gap:10}}><Icon name="riders" size={40} color="#7d8593" bg="#060609"/><Text style={{color:colors.text,fontSize:18,fontWeight:'800'}}>{near?`No posts within ${near} miles yet`:scope==='following'?'No posts from riders you follow':'Nothing here yet'}</Text><Text style={{color:'#adb5c1',fontSize:14,textAlign:'center'}}>{near?'Riders show up here once they set their riding area too.':scope==='following'?'Follow riders to see their posts here.':'Be the first to post a build, a setup question or a ride plan.'}</Text>{!!near&&near<250&&<LinkActionLite title={`Widen to ${NEAR_RADII[NEAR_RADII.indexOf(near as typeof NEAR_RADII[number])+1]} miles`} onPress={()=>setNear(NEAR_RADII[NEAR_RADII.indexOf(near as typeof NEAR_RADII[number])+1])}/>}{scope==='following'&&<LinkActionLite title="Find riders" onPress={()=>setFinding(true)}/>}</View>}
   <View style={{marginHorizontal:-20}}>{posts.map(p=><PostView key={p.id} p={p} open={open===p.id} onOpen={()=>setOpen(open===p.id?'':p.id)} onLike={()=>join('To like posts,',()=>void like(p))} onMore={()=>more(p)} canWrite={!!profile} onJoin={why=>setJoinWhy(why)} onRider={()=>setViewing(p.user_id)} onRiderId={setViewing} onLikers={path=>setLikers({title:'Liked by',path})} onCount={n=>setPosts(old=>old.map(x=>x.id===p.id?{...x,comment_count:n}:x))}
    report={reporting===p.id?<View style={{gap:10,paddingHorizontal:20}}><Field label="What’s wrong with this post?" value={reason} onChangeText={setReason} multiline maxLength={1000} autoCapitalize="sentences"/><View style={{flexDirection:'row',gap:22}}><LinkActionLite title="Send report" onPress={()=>void report(p)}/><LinkActionLite muted title="Cancel" onPress={()=>setReporting('')}/></View></View>:null}/>)}</View>
   <RiderListSheet list={likers} onClose={()=>setLikers(null)} onRider={id=>{setLikers(null);setViewing(id);}}/>
@@ -604,6 +608,13 @@ export function RiderProfileView({riderId,from='Community',onBack,onMessage}:{ri
  </Page>;
 }
 
+/** Near me is on: pick how far, and manage the riding area it measures from. */
+function NearBar({miles,onMiles,onUpdate,onRemove}:{miles:number;onMiles:(n:number)=>void;onUpdate:()=>void;onRemove:()=>void}){
+ return <View style={{gap:8}}>
+  <View style={{flexDirection:'row',flexWrap:'wrap',gap:8,alignItems:'center'}}><Text style={{color:'#adb5c1',fontSize:12.5,fontWeight:'600'}}>Within</Text>{NEAR_RADII.map(n=><PickChip key={n} small radio label={`${n} mi`} on={miles===n} onPress={()=>onMiles(n)}/>)}</View>
+  <View style={{flexDirection:'row',gap:20,alignItems:'center'}}><Text style={{flex:1,color:'#adb5c1',fontSize:12.5,lineHeight:17}}>Measured from your riding area, a rounded spot a few miles across.</Text><LinkActionLite title="Update" onPress={onUpdate}/><LinkActionLite muted title="Remove" onPress={()=>Alert.alert('Remove your riding area?','Near me turns off, and riders near you will no longer find you by distance.',[{text:'Cancel',style:'cancel'},{text:'Remove',style:'destructive',onPress:onRemove}])}/></View>
+ </View>;
+}
 /** Follow or unfollow one rider. Changes at once and puts itself back if the save fails. */
 function FollowButton({riderId,following,onChange,onError,small=false}:{riderId:string;following:boolean;onChange:(on:boolean)=>void;onError:(text:string)=>void;small?:boolean}){
  const [busy,setBusy]=useState(false);
@@ -615,10 +626,12 @@ function FollowButton({riderId,following,onChange,onError,small=false}:{riderId:
 function FindRidersSheet({visible,onClose,onRider}:{visible:boolean;onClose:()=>void;onRider:(id:string)=>void}){
  const insets=useSafeAreaInsets();
  const [text,setText]=useState(''),[make,setMake]=useState(''),[mine,setMine]=useState(false),[riders,setRiders]=useState<FoundRider[]|null>(null),[notice,setNotice]=useState('');
+ const [near,setNear]=useState(0);const area=useRidingArea(visible);
+ const toggleNear=async()=>{if(near){setNear(0);return;}if(await area.ensure())setNear(NEAR_DEFAULT);};
  const run=useRef(0);
  useEffect(()=>{if(!visible)return;const me=++run.current;
-  const t=setTimeout(()=>{api<FoundRider[]>(`/api/riders?q=${encodeURIComponent(text.trim())}&make=${encodeURIComponent(make)}${mine?'&following=1':''}`).then(r=>{if(me===run.current){setRiders(r);setNotice('');}}).catch(e=>{if(me===run.current)setNotice(errorText(e));});},text?320:0);
-  return()=>clearTimeout(t);},[visible,text,make,mine]);
+  const t=setTimeout(()=>{api<FoundRider[]>(`/api/riders?q=${encodeURIComponent(text.trim())}&make=${encodeURIComponent(make)}${mine?'&following=1':''}${near?'&near='+near:''}`).then(r=>{if(me===run.current){setRiders(r);setNotice('');}}).catch(e=>{if(me===run.current)setNotice(errorText(e));});},text?320:0);
+  return()=>clearTimeout(t);},[visible,text,make,mine,near]);
  const set=(id:string,on:boolean)=>setRiders(old=>old?old.map(r=>r.user_id===id?{...r,following:on,followers:Math.max(0,r.followers+(on?1:-1))}:r):old);
  return <PageSheet visible={visible} animationType="slide" onRequestClose={onClose}>
   <View style={{flex:1,backgroundColor:colors.bg}}>
@@ -629,11 +642,12 @@ function FindRidersSheet({visible,onClose,onRider}:{visible:boolean;onClose:()=>
    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{padding:20,gap:14,paddingBottom:insets.bottom+24}}>
     <Field label="Search" value={text} onChangeText={setText} placeholder="Name, @handle, town, class or bike" autoCapitalize="none" autoCorrect={false} maxLength={60}/>
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:8}} style={{flexGrow:0,marginHorizontal:-20}}>
-     <View style={{width:12}}/><PickChip small label="Following" on={mine} onPress={()=>setMine(v=>!v)}/><PickChip small label="Any bike" on={!make} onPress={()=>setMake('')}/>{RIDER_SEARCH_MAKES.map(m=><PickChip key={m} small label={m} on={make===m} onPress={()=>setMake(make===m?'':m)}/>)}<View style={{width:12}}/>
+     <View style={{width:12}}/><PickChip small label="Following" on={mine} onPress={()=>setMine(v=>!v)}/><PickChip small label="Near me" on={!!near} onPress={()=>void toggleNear()}/><PickChip small label="Any bike" on={!make} onPress={()=>setMake('')}/>{RIDER_SEARCH_MAKES.map(m=><PickChip key={m} small label={m} on={make===m} onPress={()=>setMake(make===m?'':m)}/>)}<View style={{width:12}}/>
     </ScrollView>
+    {!!near&&<NearBar miles={near} onMiles={setNear} onUpdate={()=>void area.update()} onRemove={()=>void area.remove().then(ok=>{if(ok)setNear(0);})}/>}
     <Notice text={notice}/>
     {!riders&&!notice&&<Copy>Finding riders…</Copy>}
-    {riders&&!riders.length&&<View style={{paddingVertical:28,alignItems:'center',gap:8}}><Icon name="riders" size={36} color="#7d8593" bg="#060609"/><Text style={{color:colors.text,fontSize:16.5,fontWeight:'800'}}>{mine?'You’re not following anyone yet':'No riders match'}</Text><Text style={{color:'#adb5c1',fontSize:14,textAlign:'center'}}>{mine?'Turn off Following to see every rider.':'Try a shorter search, or a different bike.'}</Text></View>}
+    {riders&&!riders.length&&<View style={{paddingVertical:28,alignItems:'center',gap:8}}><Icon name="riders" size={36} color="#7d8593" bg="#060609"/><Text style={{color:colors.text,fontSize:16.5,fontWeight:'800'}}>{near?`No riders within ${near} miles yet`:mine?'You’re not following anyone yet':'No riders match'}</Text><Text style={{color:'#adb5c1',fontSize:14,textAlign:'center'}}>{near?'Riders show up here once they set their riding area too. Try a wider distance.':mine?'Turn off Following to see every rider.':'Try a shorter search, or a different bike.'}</Text></View>}
     {riders?.map(r=><View key={r.user_id} style={{flexDirection:'row',alignItems:'center',gap:12}}>
      <Pressable accessibilityRole="button" accessibilityLabel={`View ${riderName(r)}’s profile`} onPress={()=>onRider(r.user_id)} style={({pressed})=>({flex:1,flexDirection:'row',alignItems:'center',gap:12,opacity:pressed?0.7:1})}>
       <Avatar name={riderName(r)} uri={r.avatar_url} size={46}/>
@@ -641,6 +655,7 @@ function FindRidersSheet({visible,onClose,onRider}:{visible:boolean;onClose:()=>
        <Text numberOfLines={1} style={{color:colors.text,fontSize:15.5,fontWeight:'800'}}>{riderName(r)}{r.race_number?`  #${r.race_number}`:''}</Text>
        <Text numberOfLines={1} style={{color:'#adb5c1',fontSize:13}}>@{r.handle}{r.location?' · '+r.location:''}{r.riding_class?' · '+r.riding_class:''}</Text>
        {!!r.bikes&&<Text numberOfLines={1} style={{color:'#c7ced9',fontSize:13}}>{r.bikes}</Text>}
+       {r.miles!=null&&<Text numberOfLines={1} style={{color:'#a9c6f7',fontSize:12.5,fontWeight:'600'}}>{milesAway(r.miles)}</Text>}
       </View>
      </Pressable>
      <FollowButton small riderId={r.user_id} following={r.following} onChange={on=>set(r.user_id,on)} onError={setNotice}/>

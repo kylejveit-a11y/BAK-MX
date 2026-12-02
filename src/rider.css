@@ -303,3 +303,6 @@
 .rd-found-who span{min-width:0;display:grid;gap:1px}.rd-found-who b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rd-found-who small{color:#adb5c1;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rd-found-who small.rd-found-bikes{color:#c7ced9}
 .rd-find-empty{padding:18px 0;text-align:center}
+.rd-near{display:grid;gap:6px}.rd-near .rd-filters{align-items:center}.rd-near p{margin:0;font-size:12.5px}
+.rd-near-link{color:var(--accent,#2f7df6);font-weight:700;font-size:12.5px;margin-left:8px}
+.rd-found-who small.rd-found-near{color:#a9c6f7;font-weight:600;font-size:12.5px}
