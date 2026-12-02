@@ -84,7 +84,8 @@ the law requires it or to protect riders and the service.
 **Store links.** Parts pages link to stores that sell the part. Some of those links go through the store's partner
 address, so the store knows the visit came from BAK MX, and BAK MX may earn a commission if you buy. You pay the same
 price. The link carries only the page you are opening: we do not send the store your name, email, bike or any account
-information. Once you are on a store's site, its own privacy policy applies.
+information. We count taps on store buttons (which store and which part) so we know what riders use; the count does not
+record who tapped. Once you are on a store's site, its own privacy policy applies.
 
 ## Your choices and rights
 

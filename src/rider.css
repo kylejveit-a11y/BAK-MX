@@ -288,3 +288,18 @@
 @media (max-width:560px){.pe-compare.two{grid-template-columns:1fr}}
 .pe-consent{display:grid;gap:6px;padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:12px}.pe-consent p{margin:0}
 .post-photos a{position:relative}.post-edited{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.62);color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:7px}
+
+/* Find riders and following */
+.rd-find{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:12px 14px;border:1px solid #2f3540;border-radius:14px;color:inherit}
+.rd-find b{display:block;font-size:15px}.rd-find small{display:block;color:#adb5c1;font-size:12.5px;margin-top:1px}
+.rd-follow{flex:none;min-width:104px;padding:8px 16px;border-radius:11px;border:1px solid var(--accent,#3b82f6);background:var(--accent,#3b82f6);color:#fff;font-size:13.5px;font-weight:800}
+.rd-follow.on{background:transparent;border-color:#3a4150;color:inherit}
+.rd-findriders{display:grid;gap:14px;align-content:start}
+.rd-find-search{display:grid;gap:6px}.rd-find-search span{color:#adb5c1;font-size:12.5px;font-weight:600}
+.rd-find-search input{width:100%;padding:11px 14px;border-radius:12px;border:1px solid #2f3540;background:transparent;color:inherit;font-size:15px}
+.rd-found{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.rd-found li{display:flex;align-items:center;gap:12px}
+.rd-found-who{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;color:inherit}
+.rd-found-who span{min-width:0;display:grid;gap:1px}.rd-found-who b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd-found-who small{color:#adb5c1;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rd-found-who small.rd-found-bikes{color:#c7ced9}
+.rd-find-empty{padding:18px 0;text-align:center}

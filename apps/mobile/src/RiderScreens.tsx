@@ -27,7 +27,7 @@ import {DateField,rideDays,recentDays} from './DateSheet';
 import {AttachedPhotos,PostPhotos} from './PhotoUI';
 import {addPhotos,pickImages,pickAndUploadClip,uploadPhoto,type Clip,type Photo} from './photos';
 import type {Bike} from '../../../shared/types';
-import {COMMUNITY_RULES,EVENT_TYPE_LABELS,POST_CATEGORY_LABELS,SETUP_FIELDS,SETUP_RESULT_LABELS,riderName,eventHostLine,setupDifferences,type Part,type PartAssembly,type PartCatalog,type Post,type PostCategory,type PostComment,type ListedRider,type Profile,type RideEvent,type RiderRef,type SetupLog,type SetupResult,type ThreadMessage,type ThreadSummary} from '../../../shared/rider-types';
+import {COMMUNITY_RULES,EVENT_TYPE_LABELS,POST_CATEGORY_LABELS,SETUP_FIELDS,SETUP_RESULT_LABELS,riderName,eventHostLine,setupDifferences,type Part,type PartAssembly,type PartCatalog,type Post,type PostCategory,type PostComment,type ListedRider,type FoundRider,RIDER_SEARCH_MAKES,type Profile,type RideEvent,type RiderRef,type SetupLog,type SetupResult,type ThreadMessage,type ThreadSummary} from '../../../shared/rider-types';
 import {setupLogsWithPending} from './HomeBlocks';
 import {api,apiQueued} from './api';
 import {enablePushAfterReminder} from './push';
@@ -181,7 +181,8 @@ export function CommunityScreen({bike,onMessage,draft,draftToken}:{bike?:Bike;on
  // A post Ask BAK drafted opens in the composer; the rider still checks it and taps Post.
  useEffect(()=>{if(draftToken&&draft)setComposing(true);},[draftToken]);
  const run=useRef(0);
- const load=useCallback(async()=>{const mine=++run.current;setLoading(true);try{const data=await api<Post[]>('/api/posts'+(filter?'?category='+filter:''));if(mine===run.current){setPosts(data);setNotice('');}}catch(e){if(mine===run.current)setNotice(errorText(e));}finally{if(mine===run.current)setLoading(false);}},[filter]);
+ const [scope,setScope]=useState<'all'|'following'>('all'),[finding,setFinding]=useState(false);
+ const load=useCallback(async()=>{const mine=++run.current;setLoading(true);try{const params=[filter?'category='+filter:'',scope==='following'?'scope=following':''].filter(Boolean).join('&');const data=await api<Post[]>('/api/posts'+(params?'?'+params:''));if(mine===run.current){setPosts(data);setNotice('');}}catch(e){if(mine===run.current)setNotice(errorText(e));}finally{if(mine===run.current)setLoading(false);}},[filter,scope]);
  useFocusEffect(useCallback(()=>{if(profile!==undefined)void load();},[load,profile===undefined,profile?.user_id]));
  async function like(p:Post){hSelect();setPosts(old=>old.map(x=>x.id===p.id?{...x,liked:!p.liked,like_count:p.like_count+(p.liked?-1:1)}:x));try{await api('/api/likes?post_id='+p.id,p.liked?'DELETE':'PUT');}catch(e){setNotice(errorText(e));void load();}}
  async function report(p:Post){if(!reason.trim())return;try{await api('/api/reports','POST',{target_type:'post',target_id:p.id,reason});setReporting('');setReason('');setNotice('Report received. We review reports and remove posts that break the rules.');}catch(e){setNotice(errorText(e));}}
@@ -203,16 +204,20 @@ export function CommunityScreen({bike,onMessage,draft,draftToken}:{bike?:Bike;on
     {profile?<Avatar name={riderName(profile)} uri={profile.avatar_url} size={38}/>:<Avatar name="?" size={38}/>}
     <View style={{flex:1,borderWidth:1,borderColor:'#2f3540',borderRadius:22,paddingHorizontal:16,paddingVertical:11}}><Text style={{color:'#adb5c1',fontSize:15}}>What’s on the bike?</Text></View>
    </Pressable>
+   <Pressable accessibilityRole="button" accessibilityLabel="Find riders to follow" onPress={()=>setFinding(true)} style={({pressed})=>({flexDirection:'row',alignItems:'center',gap:10,opacity:pressed?0.7:1,borderWidth:1,borderColor:'#2f3540',borderRadius:14,paddingHorizontal:14,paddingVertical:12})}>
+    <Icon name="search" size={18} color={colors.accent}/><View style={{flex:1}}><Text style={{color:colors.text,fontSize:15,fontWeight:'700'}}>Find riders</Text><Text style={{color:'#adb5c1',fontSize:12.5}}>Search by name, town, class or bike, and follow them</Text></View><Icon name="chevronRight" size={16} color="#adb5c1"/>
+   </Pressable>
    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:8}} style={{flexGrow:0,marginHorizontal:-20}}>
-    <View style={{width:12}}/>{FILTERS.map(f=>{const on=filter===f.value;return <PickChip key={f.label} small label={f.label} on={on} onPress={()=>setFilter(f.value)}/>;})}<View style={{width:12}}/>
+    <View style={{width:12}}/><PickChip small label="Following" on={scope==='following'} onPress={()=>setScope(v=>v==='following'?'all':'following')}/>{FILTERS.map(f=>{const on=filter===f.value;return <PickChip key={f.label} small label={f.label} on={on} onPress={()=>setFilter(f.value)}/>;})}<View style={{width:12}}/>
    </ScrollView>
   </View>
   <Notice text={notice}/>
   {loading&&!posts.length&&<SkeletonList kind="post"/>}
-  {!loading&&!posts.length&&<View style={{paddingVertical:40,alignItems:'center',gap:10}}><Icon name="riders" size={40} color="#7d8593" bg="#060609"/><Text style={{color:colors.text,fontSize:18,fontWeight:'800'}}>Nothing here yet</Text><Text style={{color:'#adb5c1',fontSize:14,textAlign:'center'}}>Be the first to post a build, a setup question or a ride plan.</Text></View>}
+  {!loading&&!posts.length&&<View style={{paddingVertical:40,alignItems:'center',gap:10}}><Icon name="riders" size={40} color="#7d8593" bg="#060609"/><Text style={{color:colors.text,fontSize:18,fontWeight:'800'}}>{scope==='following'?'No posts from riders you follow':'Nothing here yet'}</Text><Text style={{color:'#adb5c1',fontSize:14,textAlign:'center'}}>{scope==='following'?'Follow riders to see their posts here.':'Be the first to post a build, a setup question or a ride plan.'}</Text>{scope==='following'&&<LinkActionLite title="Find riders" onPress={()=>setFinding(true)}/>}</View>}
   <View style={{marginHorizontal:-20}}>{posts.map(p=><PostView key={p.id} p={p} open={open===p.id} onOpen={()=>setOpen(open===p.id?'':p.id)} onLike={()=>join('To like posts,',()=>void like(p))} onMore={()=>more(p)} canWrite={!!profile} onJoin={why=>setJoinWhy(why)} onRider={()=>setViewing(p.user_id)} onRiderId={setViewing} onLikers={path=>setLikers({title:'Liked by',path})} onCount={n=>setPosts(old=>old.map(x=>x.id===p.id?{...x,comment_count:n}:x))}
    report={reporting===p.id?<View style={{gap:10,paddingHorizontal:20}}><Field label="What’s wrong with this post?" value={reason} onChangeText={setReason} multiline maxLength={1000} autoCapitalize="sentences"/><View style={{flexDirection:'row',gap:22}}><LinkActionLite title="Send report" onPress={()=>void report(p)}/><LinkActionLite muted title="Cancel" onPress={()=>setReporting('')}/></View></View>:null}/>)}</View>
   <RiderListSheet list={likers} onClose={()=>setLikers(null)} onRider={id=>{setLikers(null);setViewing(id);}}/>
+  <FindRidersSheet visible={finding} onClose={()=>{setFinding(false);if(scope==='following')void load();}} onRider={id=>{setFinding(false);setViewing(id);}}/>
   <JoinSheet visible={!!joinWhy} why={joinWhy} onClose={()=>setJoinWhy('')} onSaved={setProfile}/>
   {profile&&<ComposeSheet key={draftToken??'new'} visible={composing} profile={profile} bike={bike} seed={draftToken?draft:undefined} onClose={()=>setComposing(false)} onPosted={()=>{setComposing(false);void load();}}/>}
  </Page>;
@@ -577,7 +582,7 @@ export function SetupGuideCard({onAsk,bike}:{onAsk?:(text:string)=>void;bike?:Bi
 
 /* ------------------------------------------------------------------ Rider profile */
 export function RiderProfileView({riderId,from='Community',onBack,onMessage}:{riderId:string;from?:string;onBack:()=>void;onMessage:(r:RiderRef)=>void}){
- const [data,setData]=useState<{profile:Profile;posts:{id:string;category:PostCategory;body:string;bike_label:string;created_at:string;photos?:Photo[];video?:Post['video']}[];bikes?:PublicBike[];mine:boolean}|null>(null),[notice,setNotice]=useState('');
+ const [data,setData]=useState<{profile:Profile;posts:{id:string;category:PostCategory;body:string;bike_label:string;created_at:string;photos?:Photo[];video?:Post['video']}[];bikes?:PublicBike[];mine:boolean;followers?:number;following_count?:number;following?:boolean}|null>(null),[notice,setNotice]=useState('');
  useEffect(()=>{let live=true;setData(null);setNotice('');api<NonNullable<typeof data>>('/api/profiles?id='+riderId).then(d=>{if(live)setData(d);}).catch(e=>{if(live)setNotice(errorText(e));});return()=>{live=false;};},[riderId]);
  return <Page title=""><BackLink title={from} onPress={onBack}/><Notice text={notice}/>
   {!data&&!notice&&<Copy>Loading rider…</Copy>}
@@ -588,6 +593,8 @@ export function RiderProfileView({riderId,from='Community',onBack,onMessage}:{ri
     <Text style={{color:'#adb5c1',fontSize:14}}>@{data.profile.handle}{data.profile.location?' · '+data.profile.location:''}{data.profile.riding_class?' · '+data.profile.riding_class:''}</Text>
     {!!data.profile.bio&&<CopyText style={{color:colors.text,fontSize:15.5,lineHeight:23,textAlign:'center'}}>{data.profile.bio}</CopyText>}
     <Text style={{color:'#9aa2ae',fontSize:12.5}}>Riding with BAK MX since {new Date(data.profile.created_at).toLocaleDateString([],{month:'long',year:'numeric'})}</Text>
+    <Text style={{color:'#adb5c1',fontSize:13.5}}><Text style={{color:colors.text,fontWeight:'800'}}>{data.followers??0}</Text> {data.followers===1?'follower':'followers'} · <Text style={{color:colors.text,fontWeight:'800'}}>{data.following_count??0}</Text> following</Text>
+    {!data.mine&&<FollowButton riderId={data.profile.user_id} following={!!data.following} onChange={on=>setData(d=>d?{...d,following:on,followers:Math.max(0,(d.followers??0)+(on?1:-1))}:d)} onError={setNotice}/>}
     {!data.mine&&<RiderActions rider={data.profile} target={{type:'profile',id:data.profile.user_id}} onMessage={onMessage} onBlocked={onBack}/>}
    </View>
    <PublicGarage bikes={data.bikes??[]} raceNumber={data.profile.race_number}/>
@@ -595,6 +602,52 @@ export function RiderProfileView({riderId,from='Community',onBack,onMessage}:{ri
    <View style={{marginHorizontal:-20}}>{data.posts.map(p=><View key={p.id} style={{paddingVertical:16,gap:10,borderTopWidth:StyleSheet.hairlineWidth,borderTopColor:'#262b34'}}><Text style={{color:'#adb5c1',fontSize:12.5,paddingHorizontal:20}}><Text style={{color:colors.text,fontWeight:'700'}}>{POST_CATEGORY_LABELS[p.category]}</Text>{p.bike_label?' · '+p.bike_label:''} · {ago(p.created_at)}</Text><CopyText style={{color:colors.text,fontSize:16,lineHeight:24,paddingHorizontal:20}}>{p.body}</CopyText>{p.video&&<PostClip video={p.video}/>}{!!p.photos?.length&&<PostPhotos photos={p.photos}/>}</View>)}</View>
   </>}
  </Page>;
+}
+
+/** Follow or unfollow one rider. Changes at once and puts itself back if the save fails. */
+function FollowButton({riderId,following,onChange,onError,small=false}:{riderId:string;following:boolean;onChange:(on:boolean)=>void;onError:(text:string)=>void;small?:boolean}){
+ const [busy,setBusy]=useState(false);
+ async function toggle(){if(busy)return;setBusy(true);const next=!following;hSelect();onChange(next);try{await api('/api/follows?user_id='+riderId,next?'PUT':'DELETE');}catch(e){onChange(!next);onError(errorText(e));}finally{setBusy(false);}}
+ return <Pressable accessibilityRole="button" accessibilityState={{selected:following}} accessibilityLabel={following?'Following. Tap to unfollow':'Follow'} hitSlop={6} onPress={()=>void toggle()} style={({pressed})=>({opacity:pressed?0.75:1,minWidth:small?96:140,alignItems:'center',borderRadius:11,paddingHorizontal:small?14:22,paddingVertical:small?8:11,borderWidth:1,borderColor:following?'#3a4150':colors.accent,backgroundColor:following?'transparent':colors.accent})}>
+  <Text style={{color:following?colors.text:'#fff',fontSize:small?13.5:15,fontWeight:'800'}}>{following?'Following':'Follow'}</Text></Pressable>;
+}
+/** Find riders: search by name, handle, town, class or bike, narrow by make, follow from the list. */
+function FindRidersSheet({visible,onClose,onRider}:{visible:boolean;onClose:()=>void;onRider:(id:string)=>void}){
+ const insets=useSafeAreaInsets();
+ const [text,setText]=useState(''),[make,setMake]=useState(''),[mine,setMine]=useState(false),[riders,setRiders]=useState<FoundRider[]|null>(null),[notice,setNotice]=useState('');
+ const run=useRef(0);
+ useEffect(()=>{if(!visible)return;const me=++run.current;
+  const t=setTimeout(()=>{api<FoundRider[]>(`/api/riders?q=${encodeURIComponent(text.trim())}&make=${encodeURIComponent(make)}${mine?'&following=1':''}`).then(r=>{if(me===run.current){setRiders(r);setNotice('');}}).catch(e=>{if(me===run.current)setNotice(errorText(e));});},text?320:0);
+  return()=>clearTimeout(t);},[visible,text,make,mine]);
+ const set=(id:string,on:boolean)=>setRiders(old=>old?old.map(r=>r.user_id===id?{...r,following:on,followers:Math.max(0,r.followers+(on?1:-1))}:r):old);
+ return <PageSheet visible={visible} animationType="slide" onRequestClose={onClose}>
+  <View style={{flex:1,backgroundColor:colors.bg}}>
+   <View style={{flexDirection:'row',alignItems:'center',paddingHorizontal:16,paddingTop:Platform.OS==='ios'?14:insets.top+10,paddingBottom:12,borderBottomWidth:StyleSheet.hairlineWidth,borderBottomColor:'#262b34'}}>
+    <View style={{flex:1}}/><Text style={{color:colors.text,fontSize:17,fontWeight:'800'}}>Find riders</Text>
+    <View style={{flex:1,alignItems:'flex-end'}}><Pressable accessibilityRole="button" hitSlop={10} onPress={onClose}><Text style={{color:'#b2b9c4',fontSize:16}}>Done</Text></Pressable></View>
+   </View>
+   <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{padding:20,gap:14,paddingBottom:insets.bottom+24}}>
+    <Field label="Search" value={text} onChangeText={setText} placeholder="Name, @handle, town, class or bike" autoCapitalize="none" autoCorrect={false} maxLength={60}/>
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:8}} style={{flexGrow:0,marginHorizontal:-20}}>
+     <View style={{width:12}}/><PickChip small label="Following" on={mine} onPress={()=>setMine(v=>!v)}/><PickChip small label="Any bike" on={!make} onPress={()=>setMake('')}/>{RIDER_SEARCH_MAKES.map(m=><PickChip key={m} small label={m} on={make===m} onPress={()=>setMake(make===m?'':m)}/>)}<View style={{width:12}}/>
+    </ScrollView>
+    <Notice text={notice}/>
+    {!riders&&!notice&&<Copy>Finding riders…</Copy>}
+    {riders&&!riders.length&&<View style={{paddingVertical:28,alignItems:'center',gap:8}}><Icon name="riders" size={36} color="#7d8593" bg="#060609"/><Text style={{color:colors.text,fontSize:16.5,fontWeight:'800'}}>{mine?'You’re not following anyone yet':'No riders match'}</Text><Text style={{color:'#adb5c1',fontSize:14,textAlign:'center'}}>{mine?'Turn off Following to see every rider.':'Try a shorter search, or a different bike.'}</Text></View>}
+    {riders?.map(r=><View key={r.user_id} style={{flexDirection:'row',alignItems:'center',gap:12}}>
+     <Pressable accessibilityRole="button" accessibilityLabel={`View ${riderName(r)}’s profile`} onPress={()=>onRider(r.user_id)} style={({pressed})=>({flex:1,flexDirection:'row',alignItems:'center',gap:12,opacity:pressed?0.7:1})}>
+      <Avatar name={riderName(r)} uri={r.avatar_url} size={46}/>
+      <View style={{flex:1,gap:1}}>
+       <Text numberOfLines={1} style={{color:colors.text,fontSize:15.5,fontWeight:'800'}}>{riderName(r)}{r.race_number?`  #${r.race_number}`:''}</Text>
+       <Text numberOfLines={1} style={{color:'#adb5c1',fontSize:13}}>@{r.handle}{r.location?' · '+r.location:''}{r.riding_class?' · '+r.riding_class:''}</Text>
+       {!!r.bikes&&<Text numberOfLines={1} style={{color:'#c7ced9',fontSize:13}}>{r.bikes}</Text>}
+      </View>
+     </Pressable>
+     <FollowButton small riderId={r.user_id} following={r.following} onChange={on=>set(r.user_id,on)} onError={setNotice}/>
+    </View>)}
+   </ScrollView>
+  </View>
+ </PageSheet>;
 }
 
 /** Gray placeholder cards that gently pulse while the feed or events load, instead of a line of text. */

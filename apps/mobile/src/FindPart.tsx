@@ -13,7 +13,7 @@ import {Pressable} from './Touch';
 import {RaisedFace,raisedLift,well} from './Raised';
 import {copyText} from './copy';
 import type {Bike} from '../../../shared/types';
-import {PARTNER_NOTE,partnerUrl,setPartners,type PartnerSource} from '../../../shared/store-partner';
+import {PARTNER_NOTE,partnerUrl,setPartners,isPartnerUrl,type PartnerSource} from '../../../shared/store-partner';
 import {chatParts,type FoundPart,type StoreLink} from '../../../shared/parts-hunter';
 
 type Found={query:string;system?:string;types?:{label:string;count:number}[];factory:FoundPart[];aftermarket:FoundPart[];has_factory_list:boolean;has_aftermarket_list:boolean};
@@ -46,11 +46,14 @@ function Tag({text,accent=false}:{text:string;accent?:boolean}){return <View sty
 const money=(n:number)=>'$'+(Number.isInteger(n)?String(n):n.toFixed(2));
 const firstNumber=(p:{part_number:string})=>p.part_number.split(/\s+/)[0]??'';
 /** Store buttons right on the card, cheapest first, with the price each store showed when BAK last checked. */
-function Buy({stores}:{stores:StoreLink[]}){
+type TapPart={kind?:string;brand?:string;part_number?:string};
+/** Count the tap (no rider identity is kept). Never holds up opening the store. */
+function countTap(s:StoreLink,part?:TapPart){const url=partnerUrl(s.url,SOURCE);void api('/api/store-taps','POST',{store:s.store,source:SOURCE,paying:isPartnerUrl(url),kind:part?.kind==='factory'||part?.kind==='aftermarket'?part.kind:'',brand:(part?.brand??'').slice(0,80),part_number:(part?.part_number??'').slice(0,80)}).catch(()=>{});}
+function Buy({stores,part}:{stores:StoreLink[];part?:TapPart}){
  useEffect(loadPartners,[]);
  if(!stores.length)return <View style={[{borderRadius:12,padding:13},well]}><Text style={{color:SOFT,fontSize:13.5,lineHeight:19}}>No store on file can look this one up yet. Copy the part number for your dealer.</Text></View>;
  const sorted=[...stores].sort((x,y)=>Number(x.in_stock===false)-Number(y.in_stock===false)||(x.price??1e9)-(y.price??1e9));
- return <View style={{gap:8}}>{sorted.map((s,i)=><Pressable key={s.store} haptic="tap" accessibilityRole="link" accessibilityLabel={`Open this part at ${s.store}${s.price?`, ${money(s.price)} when last checked`:''}${s.in_stock===false?', out of stock':''}`} onPress={()=>{void Linking.openURL(partnerUrl(s.url,SOURCE)).catch(()=>{});}}
+ return <View style={{gap:8}}>{sorted.map((s,i)=><Pressable key={s.store} haptic="tap" accessibilityRole="link" accessibilityLabel={`Open this part at ${s.store}${s.price?`, ${money(s.price)} when last checked`:''}${s.in_stock===false?', out of stock':''}`} onPress={()=>{countTap(s,part);void Linking.openURL(partnerUrl(s.url,SOURCE)).catch(()=>{});}}
   style={({pressed})=>[{minHeight:44,paddingHorizontal:14,borderRadius:12,flexDirection:'row',alignItems:'center',gap:10},raisedLift,{shadowRadius:6,shadowOffset:{width:0,height:3}},pressed&&{transform:[{translateY:1}]}]}>
   {({pressed})=><><RaisedFace radius={12} pressed={pressed} tint={i===0?'blue':undefined}/><View style={{flex:1}}><Text style={{color:'#f2f4f7',fontSize:14.5,fontWeight:'700'}}>{s.how==='listing'?s.store:`Search ${s.store}`}</Text>{s.in_stock!==undefined&&<Text style={{color:s.in_stock?'#d5deee':'#ffb4a8',fontSize:11.5,fontWeight:'600'}}>{s.in_stock?'In stock':'Out of stock'}</Text>}</View>{!!s.was&&<Text style={{color:'#d5deee',fontSize:12.5,textDecorationLine:'line-through'}}>{money(s.was)}</Text>}{!!s.price&&<Text style={{color:'#fff',fontSize:15,fontWeight:'800'}}>{money(s.price)}</Text>}<Icon name="arrowRight" size={15} color="#d5deee" weight={2.1}/></>}</Pressable>)}</View>;
 }
@@ -72,7 +75,7 @@ function ProductCard({p,saved,onSave,busy}:{p:FoundPart;saved:boolean;onSave:()=
   {(!!p.position||(!!p.type&&p.type!=='Small parts and accessories'))&&<View style={{flexDirection:'row',flexWrap:'wrap',gap:6}}>{!!p.type&&p.type!=='Small parts and accessories'&&<Tag text={p.type}/>}{!!p.position&&<Tag text={p.position==='front'?'Front':'Rear'}/>}</View>}
   {p.variant?<Text style={{color:'#c3cad6',fontSize:14,lineHeight:20}}><Text style={{color:colors.text,fontWeight:'800'}}>{p.variant.name}. </Text>{p.variant.plain}</Text>:!!p.note&&<Text numberOfLines={3} style={{color:'#b4bac6',fontSize:14,lineHeight:20}}>{p.note}</Text>}
   {!!p.options&&<Text style={{color:SOFT,fontSize:12.5,lineHeight:18}}>Comes in: {p.options.slice(0,4).join(', ')}{p.options.length>4?` and ${p.options.length-4} more`:''}</Text>}
-  <Buy stores={p.stores}/>
+  <Buy stores={p.stores} part={p}/>
   <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:12,borderTopWidth:StyleSheet.hairlineWidth,borderTopColor:'rgba(255,255,255,0.1)',paddingTop:10}}>{n?<CopyNumber n={n} more={more}/>:<View/>}<SaveLink saved={saved} busy={busy} onSave={onSave}/></View>
  </View>;
 }
@@ -81,7 +84,7 @@ function FactoryCard({p,saved,onSave,busy}:{p:FoundPart;saved:boolean;onSave:()=
  return <View style={[{borderRadius:14,padding:14,gap:10},well]}>
   <View style={{gap:4}}><Text style={{color:colors.text,fontSize:15.5,fontWeight:'700'}}>{tidy(p.name)}</Text>
    {(!!p.where||!!p.position)&&<Text style={{color:SOFT,fontSize:12.5}}>{[p.where&&`Shown in the ${tidy(p.where)} diagram`,p.position&&(p.position==='front'?'Front':'Rear')].filter(Boolean).join(' · ')}</Text>}</View>
-  <Buy stores={p.stores}/>
+  <Buy stores={p.stores} part={p}/>
   <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:12}}><CopyNumber n={p.part_number}/><SaveLink saved={saved} busy={busy} onSave={onSave}/></View>
  </View>;
 }
@@ -204,7 +207,7 @@ export function MyPartsList({bike}:{bike?:Bike}){
   {saved.map(s=><View key={s.id} style={[{borderRadius:16,padding:15,gap:10},raisedLift]}><RaisedFace radius={16}/>
    <Text numberOfLines={1} style={{color:'#a9c6f7',fontSize:13,fontWeight:'800'}}>{s.kind==='factory'?`${s.brand} factory part`:s.brand}</Text>
    <Text style={{color:colors.text,fontSize:16.5,lineHeight:22,fontWeight:'700'}}>{s.kind==='factory'?tidy(s.name):s.name}</Text>
-   <Buy stores={s.stores}/>
+   <Buy stores={s.stores} part={s}/>
    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:12,borderTopWidth:StyleSheet.hairlineWidth,borderTopColor:'rgba(255,255,255,0.1)',paddingTop:10}}>{s.part_number?<CopyNumber n={firstNumber(s)}/>:<View/>}
     <Pressable accessibilityRole="button" accessibilityLabel={`Remove ${s.name} from my list`} disabled={busy} onPress={()=>void remove(s)} hitSlop={10}><Text style={{color:SOFT,fontSize:14,fontWeight:'800'}}>Remove</Text></Pressable></View>
   </View>)}
@@ -226,7 +229,7 @@ export function PartOfferLine({bikeId,query,msg='',answer='',onOpen}:{bikeId:str
    return <View key={keyOf(p)} style={[{borderRadius:14,padding:13,gap:8},raisedLift]}><RaisedFace radius={14}/>
     <View style={{flexDirection:'row',alignItems:'center',gap:12}}><StorePhoto uri={p.image} size={60}/><View style={{flex:1,gap:2}}><Text numberOfLines={1} style={{color:'#a9c6f7',fontSize:12.5,fontWeight:'800',letterSpacing:0.2}}>{p.kind==='factory'?`${p.brand} factory part`:p.brand}</Text>
      <Text numberOfLines={2} style={{color:colors.text,fontSize:15,lineHeight:20,fontWeight:'700'}}>{tidy(p.name)}</Text></View></View>
-    {best?<Buy stores={[best]}/>:!!n&&<CopyNumber n={n}/>}
+    {best?<Buy stores={[best]} part={p}/>:!!n&&<CopyNumber n={n}/>}
    </View>;})}
   <LinkAction muted title={!msg&&total>shown.length?`See all ${total} parts that fit`:'Open the parts finder'} onPress={()=>onOpen(query||found.query)}/>
   <Text style={{color:SOFT,fontSize:12,lineHeight:17}}>Prices are what each store showed when BAK last checked. Check the fit for your year on the store’s page before you order. {PARTNER_NOTE}</Text>

@@ -8,7 +8,7 @@ import {ArrowUpRight,Check,ChevronRight,Search} from 'lucide-react';
 import './parts-shop.css';
 import {api} from './client';
 import type {Bike} from '../shared/types';
-import {PARTNER_NOTE,partnerUrl,setPartners} from '../shared/store-partner';
+import {PARTNER_NOTE,partnerUrl,setPartners,isPartnerUrl} from '../shared/store-partner';
 import {chatParts,type FoundPart,type StoreLink} from '../shared/parts-hunter';
 
 type Found={query:string;factory:FoundPart[];aftermarket:FoundPart[];has_factory_list:boolean;has_aftermarket_list:boolean};
@@ -30,11 +30,14 @@ const money=(n:number)=>'$'+(Number.isInteger(n)?String(n):n.toFixed(2));
 const tidy=(name:string)=>name===name.toUpperCase()&&/[A-Z]/.test(name)?name.toLowerCase().replace(/(^|[\s,(/-])([a-z])/g,(_,a,b)=>a+b.toUpperCase()).replace(/\bRr\b\.?/g,'Rear').replace(/\bFr\b\.?/g,'Front').replace(/\bAssy\b\.?/gi,'Assembly').replace(/\bCpl\b\.?/gi,'Complete'):name;
 const firstNumber=(p:{part_number:string})=>p.part_number.split(/\s+/)[0]??'';
 /** Store buttons right on the card: cheapest first, price on the button when one is on file. */
-function Buy({stores}:{stores:StoreLink[]}){
+type TapPart={kind?:string;brand?:string;part_number?:string};
+/** Count the tap (no rider identity is kept). Never holds up opening the store. */
+function countTap(s:StoreLink,part?:TapPart){const url=partnerUrl(s.url,'web');void api('/store-taps','POST',{store:s.store,source:'web',paying:isPartnerUrl(url),kind:part?.kind==='factory'||part?.kind==='aftermarket'?part.kind:'',brand:(part?.brand??'').slice(0,80),part_number:(part?.part_number??'').slice(0,80)}).catch(()=>{});}
+function Buy({stores,part}:{stores:StoreLink[];part?:TapPart}){
  useEffect(loadPartners,[]);
  if(!stores.length)return <p className="ps-nostore">No store on file can look this one up yet. Copy the part number for your dealer.</p>;
  const sorted=[...stores].sort((a,b)=>Number(a.in_stock===false)-Number(b.in_stock===false)||(a.price??1e9)-(b.price??1e9));
- return <div className="ps-buy">{sorted.map((s,i)=><a key={s.store} className={i===0?'first':''} href={partnerUrl(s.url,'web')} target="_blank" rel="noreferrer" aria-label={`Open this part at ${s.store}${s.price?`, ${money(s.price)} when last checked`:''}${s.in_stock===false?', out of stock':''}`}><span>{s.how==='listing'?s.store:`Search ${s.store}`}{s.in_stock===true&&<small className="ps-stock">In stock</small>}{s.in_stock===false&&<small className="ps-stock out">Out of stock</small>}</span>{s.was?<s className="ps-was">{money(s.was)}</s>:null}{s.price?<b>{money(s.price)}</b>:null}<ArrowUpRight size={14} aria-hidden/></a>)}</div>;
+ return <div className="ps-buy">{sorted.map((s,i)=><a key={s.store} className={i===0?'first':''} href={partnerUrl(s.url,'web')} onClick={()=>countTap(s,part)} target="_blank" rel="noreferrer" aria-label={`Open this part at ${s.store}${s.price?`, ${money(s.price)} when last checked`:''}${s.in_stock===false?', out of stock':''}`}><span>{s.how==='listing'?s.store:`Search ${s.store}`}{s.in_stock===true&&<small className="ps-stock">In stock</small>}{s.in_stock===false&&<small className="ps-stock out">Out of stock</small>}</span>{s.was?<s className="ps-was">{money(s.was)}</s>:null}{s.price?<b>{money(s.price)}</b>:null}<ArrowUpRight size={14} aria-hidden/></a>)}</div>;
 }
 function Copy({text}:{text:string}){const [done,setDone]=useState(false);return <button type="button" className="ps-copy" onClick={()=>{void navigator.clipboard?.writeText(text).then(()=>{setDone(true);setTimeout(()=>setDone(false),1400);}).catch(()=>{});}}>{done?'Copied':'Copy'}</button>;}
 function Product({p,saved,onSave,busy}:{p:FoundPart;saved:boolean;onSave:()=>void;busy:boolean}){
@@ -47,13 +50,13 @@ function Product({p,saved,onSave,busy}:{p:FoundPart;saved:boolean;onSave:()=>voi
   {p.variant&&<p className="ps-kind"><b>{p.variant.name}.</b> {p.variant.plain}</p>}
   {p.note&&!p.variant&&<p className="ps-note">{p.note}</p>}
   {p.options&&<p className="ps-opts">Comes in: {p.options.slice(0,4).join(', ')}{p.options.length>4?` and ${p.options.length-4} more`:''}</p>}
-  <Buy stores={p.stores}/>
+  <Buy stores={p.stores} part={p}/>
   <div className="ps-card-foot">{n?<span className="ps-pn">Part no. {n}{more?' and others':''} <Copy text={n}/></span>:<span/>}<button type="button" className="ps-save" disabled={saved||busy} onClick={onSave}>{saved?<><Check size={14} aria-hidden/> On my list</>:'Save'}</button></div>
  </article>;
 }
 function FactoryRow({p,saved,onSave,busy}:{p:FoundPart;saved:boolean;onSave:()=>void;busy:boolean}){
  return <li className="ps-frow"><div><b>{tidy(p.name)}</b><small>{[p.where&&`Shown in the ${tidy(p.where)} diagram`,p.position&&(p.position==='front'?'Front':'Rear')].filter(Boolean).join(' · ')}</small><span className="ps-pn">Part no. {p.part_number} <Copy text={p.part_number}/></span></div>
-  <div className="ps-frow-act"><Buy stores={p.stores}/><button type="button" className="ps-save" disabled={saved||busy} onClick={onSave}>{saved?<><Check size={14} aria-hidden/> On my list</>:'Save'}</button></div></li>;
+  <div className="ps-frow-act"><Buy stores={p.stores} part={p}/><button type="button" className="ps-save" disabled={saved||busy} onClick={onSave}>{saved?<><Check size={14} aria-hidden/> On my list</>:'Save'}</button></div></li>;
 }
 
 type Overview={systems:{key:string;label:string;hint:string;count:number;types:string[]}[];has_aftermarket_list:boolean};
@@ -137,7 +140,7 @@ export function FindPart({bike}:{bike?:Bike}){
 
   {!!saved.length&&<div className="ps-saved"><h3 className="ps-sub">My list ({saved.length})</h3>
    <ul>{saved.map(s=><li key={s.id} className="ps-frow"><div><b>{s.kind==='aftermarket'?`${s.brand} ${s.name}`:tidy(s.name)}</b>{!!s.part_number&&<span className="ps-pn">Part no. {firstNumber(s)} <Copy text={firstNumber(s)}/></span>}</div>
-    <div className="ps-frow-act"><Buy stores={s.stores}/><button type="button" className="ps-save" disabled={busy} onClick={()=>void remove(s)}>Remove</button></div></li>)}</ul></div>}
+    <div className="ps-frow-act"><Buy stores={s.stores} part={s}/><button type="button" className="ps-save" disabled={busy} onClick={()=>void remove(s)}>Remove</button></div></li>)}</ul></div>}
   <label className="ps-offer">
    <span><b>Suggest parts in Ask BAK</b><small>One small line, at most once a chat, when an answer says a part needs replacing.</small></span>
    <input type="checkbox" role="switch" checked={offerOn} onChange={e=>{setOfferOn(e.target.checked);try{localStorage.setItem(OFFER_KEY,e.target.checked?'on':'off');}catch{}}} aria-label="Suggest parts in Ask BAK"/>
@@ -159,7 +162,7 @@ export function PartOfferLine({bikeId,query,msg='',answer=''}:{bikeId:string;que
   {shown.map(p=>{const stores=[...p.stores].sort((a,b)=>Number(a.in_stock===false)-Number(b.in_stock===false)||(a.how==='listing'?0:1)-(b.how==='listing'?0:1)||(a.price??1e9)-(b.price??1e9));
    return <div key={`${p.kind}|${p.brand}|${p.name}`} style={{border:'1px solid rgba(255,255,255,0.12)',borderRadius:12,padding:12,display:'grid',gap:6}}>
     <div style={{display:'flex',gap:12,alignItems:'center'}}>{p.image&&<img src={p.image} alt="" loading="lazy" referrerPolicy="no-referrer" style={{width:60,height:60,borderRadius:10,background:'#fff',objectFit:'contain',flex:'none'}} onError={e=>{e.currentTarget.style.display='none';}}/>}<div><div style={{fontSize:12.5,fontWeight:800,opacity:0.75}}>{p.kind==='factory'?`${p.brand} factory part`:p.brand}</div><div style={{fontWeight:700}}>{tidy(p.name)}</div></div></div>
-    {stores[0]?<Buy stores={[stores[0]]}/>:null}
+    {stores[0]?<Buy stores={[stores[0]]} part={p}/>:null}
    </div>;})}
   <p style={{margin:0}}><button type="button" style={{...linkBtn,fontWeight:600,opacity:0.8,textDecoration:'underline'}} onClick={()=>openFindPart(query||found.query)}>{!msg&&total>shown.length?`See all ${total} parts that fit`:'Open the parts finder'}</button></p>
   <p style={{margin:0,fontSize:12,opacity:0.6}}>Prices are what each store showed when BAK last checked. Check the fit for your year on the store’s page before you order. {PARTNER_NOTE}</p>

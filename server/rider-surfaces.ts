@@ -110,13 +110,37 @@ export async function handleRiderSurfaces(req:Request,url:URL,path:string,method
    return json((await withAvatars([result.data as Row]))[0]);
   }
  }
+ // ---- A tap on a store button, counted with no rider identity: which store, from where, for which part
+ if(path==='/api/store-taps'&&method==='POST'){
+  const t=z.object({store:z.string().trim().min(1).max(60),source:z.enum(['web','ios','android']),paying:z.boolean().optional(),kind:z.enum(['factory','aftermarket','']).optional(),brand:z.string().trim().max(80).optional(),part_number:z.string().trim().max(80).optional()}).strict().parse(await readJson(req));
+  await adminDb().from('store_taps').insert({store:t.store,source:t.source,paying:t.paying===true,kind:t.kind??'',brand:t.brand??'',part_number:t.part_number??''}).then(()=>{},()=>{});
+  return json({ok:true});
+ }
+ // ---- Find riders, and following
+ if(path==='/api/riders'&&method==='GET'){
+  const {data,error}=await db.rpc('find_riders',{p_q:(q('q')??'').trim().slice(0,60),p_make:(q('make')??'').trim().slice(0,30),p_following:q('following')==='1',p_limit:40});
+  if(error)throw new HttpError(500,'Rider search is not available right now. Try again.');
+  return json(await withAvatars(((data??[]) as Row[]).map(r=>({...r,followers:Number(r.followers)||0,following:r.following===true}))));
+ }
+ if(path==='/api/follows'&&(method==='PUT'||method==='DELETE')){
+  const rider=id('user_id');
+  if(method==='PUT'){
+   if(rider===owner)throw new HttpError(400,'You cannot follow yourself.');
+   const result=await db.from('follows').insert({follower_id:owner,followed_id:rider});
+   if(result.error&&result.error.code!=='23505')saveFailed(result.error,'');
+   return json({following:true});
+  }
+  checked(await db.from('follows').delete().eq('follower_id',owner).eq('followed_id',rider));
+  return json({following:false});
+ }
  if(path==='/api/profiles'&&method==='GET'){
   const rider=id('id');
   const found=checked(await db.from('profiles').select('user_id,handle,display_name,bio,location,riding_class,race_number,created_at,avatar_photo_id').eq('user_id',rider).maybeSingle()) as Row|null;const profile=found?(await withAvatars([found]))[0]:null;
   if(!profile)throw new HttpError(404,'Rider not found');
   const posts=(checked(await db.from('posts').select('id,category,body,bike_label,created_at,photo_ids,video_id').eq('user_id',rider).is('removed_at',null).order('created_at',{ascending:false}).limit(20))??[]) as Row[];
   const [plinks,vlinks,edited]=await Promise.all([photoLinks(posts.flatMap(p=>p.photo_ids??[])),videoLinks(posts.map(p=>p.video_id??'').filter(Boolean)),editedPhotos(posts.flatMap(p=>p.photo_ids??[]))]);
-  return json({profile,posts:posts.map(({photo_ids,video_id,...p})=>({...p,photos:pick(plinks,photo_ids).map(ph=>edited.has(ph.id)?{...ph,edited:true}:ph),video:video_id?vlinks.get(video_id)??null:null})),bikes:await publicGarage(db,rider,owner),mine:rider===owner});
+  const state=((await db.rpc('follow_state',{p_user:rider})).data as Row[]|null)?.[0];
+  return json({profile,posts:posts.map(({photo_ids,video_id,...p})=>({...p,photos:pick(plinks,photo_ids).map(ph=>edited.has(ph.id)?{...ph,edited:true}:ph),video:video_id?vlinks.get(video_id)??null:null})),bikes:await publicGarage(db,rider,owner),mine:rider===owner,followers:Number(state?.followers)||0,following_count:Number(state?.following)||0,following:state?.i_follow===true});
  }
 
  // ---- Service plan: the maker's own schedule for this exact bike, as reminder suggestions
@@ -148,6 +172,11 @@ export async function handleRiderSurfaces(req:Request,url:URL,path:string,method
    let query=db.from('posts').select('id,user_id,category,body,bike_label,created_at,photo_ids,video_id').is('removed_at',null).order('created_at',{ascending:false}).limit(PAGE);
    const category=q('category');if(category)query=query.eq('category',z.enum(POST_CATEGORIES).parse(category));
    const before=q('before');if(before)query=query.lt('created_at',instant.parse(before));
+   if(q('scope')==='following'){
+    const mine=((checked(await db.from('follows').select('followed_id').eq('follower_id',owner).limit(2000))??[]) as Row[]).map(r=>r.followed_id);
+    if(!mine.length)return json([]);
+    query=query.in('user_id',mine);
+   }
    const posts=(checked(await query)??[]) as Row[];
    const ids=posts.map(p=>p.id);
    const [profiles,likes,comments]=await Promise.all([
@@ -395,6 +424,8 @@ export async function handleRiderSurfaces(req:Request,url:URL,path:string,method
    const blocked=id('user_id');if(blocked===owner)throw new HttpError(400,'You cannot block yourself.');
    const result=await db.from('user_blocks').insert({blocker_id:owner,blocked_id:blocked});
    if(result.error&&result.error.code!=='23505')saveFailed(result.error,'');
+   // Blocking ends following in both directions (the other rider's follow is not ours to remove without the server's own access).
+   await adminDb().from('follows').delete().or(`and(follower_id.eq.${owner},followed_id.eq.${blocked}),and(follower_id.eq.${blocked},followed_id.eq.${owner})`).then(()=>{},()=>{});
    return json({blocked:true});
   }
   if(method==='DELETE'){checked(await db.from('user_blocks').delete().eq('blocker_id',owner).eq('blocked_id',id('user_id')));return json({blocked:false});}

@@ -32,10 +32,12 @@ export function safe(value:unknown):unknown{
  return typeof value==='string'?scrub(value):value;
 }
 /** Test access, behind the evaluation token: look at what the catalogue holds before anything is built on it. */
-const probe=z.object({op:z.enum(['catalogs','catalog','items','search','sync','status']),catalog_id:z.string().regex(/^\d{1,12}$/).optional(),query:z.string().max(300).optional(),page:z.number().int().min(1).max(100000).optional(),page_size:z.number().int().min(1).max(100).optional(),after:z.string().max(300).optional()}).strict();
+const probe=z.object({op:z.enum(['catalogs','catalog','items','search','sync','status','links','taps']),catalog_id:z.string().regex(/^\d{1,12}$/).optional(),query:z.string().max(300).optional(),page:z.number().int().min(1).max(100000).optional(),page_size:z.number().int().min(1).max(100).optional(),after:z.string().max(300).optional()}).strict();
 export async function handleEvalCatalog(req:Request):Promise<Response>{
  await evalToken(req);
  const p=probe.parse(await readJson(req));
+ if(p.op==='links'){const {runLinkCheck}=await import('./link-check.ts');return json(await runLinkCheck());}
+ if(p.op==='taps')return json(checked(await adminDb().from('store_taps').select('store,source,paying,at').order('at',{ascending:false}).limit(50)));
  if(p.op==='sync')return json(await syncStoreCatalog(true));
  if(p.op==='status')return json(checked(await adminDb().from('store_catalog_sync').select('*').eq('store',STORE).maybeSingle()));
  if(p.op==='catalogs')return json(safe(await catalogGet('/Catalogs')));

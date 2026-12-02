@@ -8,7 +8,7 @@ import {addPhotos,uploadClip,CLIP_MAX_SECONDS,type Clip,type Photo} from './phot
 import {PhotoEditor} from './PhotoEditor';
 import {garageModelInfo} from '../shared/garage-models';
 import {adjusters,beforeYouTune,symptomGuides,mechanicalMimics,talkingToYourTuner,workOrder} from '../shared/setup-knowledge';
-import {COMMUNITY_RULES,EVENT_TYPE_LABELS,POST_CATEGORY_LABELS,SETUP_FIELDS,SETUP_RESULT_LABELS,riderName,eventHostLine,setupDifferences,type EventType,yearRanges,type Part,type PartAssembly,type PartCatalog,type PartFit,type Post,type PostCategory,type PostComment,type ListedRider,type Profile,type RideEvent,type RiderRef,type SetupLog,type SetupResult,type ThreadMessage,type ThreadSummary} from '../shared/rider-types';
+import {COMMUNITY_RULES,EVENT_TYPE_LABELS,POST_CATEGORY_LABELS,SETUP_FIELDS,SETUP_RESULT_LABELS,riderName,eventHostLine,setupDifferences,type EventType,yearRanges,type Part,type PartAssembly,type PartCatalog,type PartFit,type Post,type PostCategory,type PostComment,type ListedRider,type FoundRider,RIDER_SEARCH_MAKES,type Profile,type RideEvent,type RiderRef,type SetupLog,type SetupResult,type ThreadMessage,type ThreadSummary} from '../shared/rider-types';
 import './rider.css';
 import {TrackReportCard} from './TrackReport';
 
@@ -175,8 +175,9 @@ export function Community({signedIn,bike,onSignIn,onMessage,draft,onDraftUsed}:{
  // A post Ask BAK drafted opens in the composer; the rider still checks it and taps Post.
  const [seed,setSeed]=useState<{category:PostCategory;body:string;photoIds?:string[]}|null>(null);
  useEffect(()=>{if(draft){setSeed({category:draft.category,body:draft.body,photoIds:draft.photoIds});setComposing(true);onDraftUsed?.();}},[draft?.id]);
- async function load(){const run=++live.current;setLoading(true);try{const data=await api<Post[]>('/posts'+(filter?'?category='+filter:''));if(run===live.current){setPosts(data);setError('');}}catch(e){if(run===live.current)setError(errorText(e));}finally{if(run===live.current)setLoading(false);}}
- useEffect(()=>{if(signedIn&&profile)void load();},[signedIn,profile?.user_id,filter]);
+ const [scope,setScope]=useState<'all'|'following'>('all'),[finding,setFinding]=useState(false);
+ async function load(){const run=++live.current;setLoading(true);try{const params=[filter?'category='+filter:'',scope==='following'?'scope=following':''].filter(Boolean).join('&');const data=await api<Post[]>('/posts'+(params?'?'+params:''));if(run===live.current){setPosts(data);setError('');}}catch(e){if(run===live.current)setError(errorText(e));}finally{if(run===live.current)setLoading(false);}}
+ useEffect(()=>{if(signedIn&&profile)void load();},[signedIn,profile?.user_id,filter,scope]);
  async function toggleLike(p:Post){
   setPosts(old=>old.map(x=>x.id===p.id?{...x,liked:!p.liked,like_count:p.like_count+(p.liked?-1:1)}:x));
   try{await api('/likes?post_id='+p.id,p.liked?'DELETE':'PUT');}catch(e){setError(errorText(e));void load();}
@@ -188,10 +189,12 @@ export function Community({signedIn,bike,onSignIn,onMessage,draft,onDraftUsed}:{
  return <>
   <div className="rd-feedhead">
    {!composing&&<button type="button" className="rd-start" onClick={()=>setComposing(true)}><Avatar rider={profile} size={38}/><span>What’s on the bike?</span><Plus size={18} aria-hidden="true"/></button>}
-   <div className="rd-filters" role="tablist" aria-label="Post filters">{FILTERS.map(f=><button type="button" role="tab" key={f.label} aria-selected={filter===f.value} className={'rd-filter'+(filter===f.value?' on':'')} onClick={()=>setFilter(f.value)}>{f.label}</button>)}</div>
+   <button type="button" className="rd-find" onClick={()=>setFinding(true)}><span><b>Find riders</b><small>Search by name, town, class or bike, and follow them</small></span><span aria-hidden="true">›</span></button>
+   <div className="rd-filters" role="tablist" aria-label="Post filters"><button type="button" role="tab" aria-selected={scope==='following'} className={'rd-filter'+(scope==='following'?' on':'')} onClick={()=>setScope(v=>v==='following'?'all':'following')}>Following</button>{FILTERS.map(f=><button type="button" role="tab" key={f.label} aria-selected={filter===f.value} className={'rd-filter'+(filter===f.value?' on':'')} onClick={()=>setFilter(f.value)}>{f.label}</button>)}</div>
   </div>
   {composing&&<Composer profile={profile} bike={bike} seed={seed} onClose={()=>{setComposing(false);setSeed(null);}} onPosted={()=>{setComposing(false);setSeed(null);void load();}}/>}
   {error&&<div className="error" role="alert">{error}<button className="icon-button" aria-label="Dismiss" onClick={()=>setError('')}><X size={16}/></button></div>}
+  {finding&&<FindRiders onClose={()=>{setFinding(false);if(scope==='following')void load();}} onRider={id=>{setFinding(false);setViewing(id);}}/>}
   {viewing&&<RiderProfile riderId={viewing} onClose={()=>setViewing('')} onMessage={onMessage}/>}
   {loading&&!posts.length&&<SkeletonList kind="post"/>}
   {!loading&&!posts.length&&<Gate icon={<Users size={26}/>} title="Nothing here yet.">Be the first to post a build, a setup question or a ride plan.</Gate>}
@@ -580,7 +583,34 @@ export function SetupGuide({onAsk,bike}:{onAsk?:(text:string)=>void;bike?:Bike})
 }
 
 /* ------------------------------------------------------------------ Rider profile */
-type PublicProfile={profile:Profile;posts:{id:string;category:PostCategory;body:string;bike_label:string;created_at:string;photos?:Photo[];video?:Post["video"]}[];bikes?:PublicBike[];mine:boolean};
+type PublicProfile={profile:Profile;posts:{id:string;category:PostCategory;body:string;bike_label:string;created_at:string;photos?:Photo[];video?:Post["video"]}[];bikes?:PublicBike[];mine:boolean;followers?:number;following_count?:number;following?:boolean};
+/** Follow or unfollow one rider. Changes at once and puts itself back if the save fails. */
+function FollowButton({riderId,following,onChange,onError}:{riderId:string;following:boolean;onChange:(on:boolean)=>void;onError:(text:string)=>void}){
+ const [busy,setBusy]=useState(false);
+ async function toggle(){if(busy)return;setBusy(true);const next=!following;onChange(next);try{await api('/follows?user_id='+riderId,next?'PUT':'DELETE');}catch(e){onChange(!next);onError(errorText(e));}finally{setBusy(false);}}
+ return <button type="button" className={'rd-follow'+(following?' on':'')} aria-pressed={following} onClick={()=>void toggle()}>{following?'Following':'Follow'}</button>;
+}
+/** Find riders: search by name, handle, town, class or bike, narrow by make, follow from the list. */
+function FindRiders({onClose,onRider}:{onClose:()=>void;onRider:(id:string)=>void}){
+ const [text,setText]=useState(''),[make,setMake]=useState(''),[mine,setMine]=useState(false),[riders,setRiders]=useState<FoundRider[]|null>(null),[error,setError]=useState('');
+ const run=useRef(0);
+ useEffect(()=>{const me=++run.current;const t=setTimeout(()=>{api<FoundRider[]>(`/riders?q=${encodeURIComponent(text.trim())}&make=${encodeURIComponent(make)}${mine?'&following=1':''}`).then(r=>{if(me===run.current){setRiders(r);setError('');}}).catch(e=>{if(me===run.current)setError(errorText(e));});},text?320:0);return()=>clearTimeout(t);},[text,make,mine]);
+ useEffect(()=>{const key=(e:KeyboardEvent)=>{if(e.key==='Escape')onClose();};document.addEventListener('keydown',key);return()=>document.removeEventListener('keydown',key);},[onClose]);
+ const set=(id:string,on:boolean)=>setRiders(old=>old?old.map(r=>r.user_id===id?{...r,following:on,followers:Math.max(0,r.followers+(on?1:-1))}:r):old);
+ return <div className="modal-backdrop" onClick={e=>{if(e.target===e.currentTarget)onClose();}}><section className="modal wide rd-findriders" role="dialog" aria-modal="true" aria-label="Find riders"><button className="icon-button modal-close" onClick={onClose} aria-label="Close"><X/></button>
+  <h2>Find riders</h2>
+  <label className="rd-find-search"><span>Search</span><input autoFocus value={text} onChange={e=>setText(e.target.value)} maxLength={60} placeholder="Name, @handle, town, class or bike"/></label>
+  <div className="rd-filters" aria-label="Narrow riders"><button type="button" aria-pressed={mine} className={'rd-filter'+(mine?' on':'')} onClick={()=>setMine(v=>!v)}>Following</button><button type="button" aria-pressed={!make} className={'rd-filter'+(!make?' on':'')} onClick={()=>setMake('')}>Any bike</button>{RIDER_SEARCH_MAKES.map(m=><button type="button" key={m} aria-pressed={make===m} className={'rd-filter'+(make===m?' on':'')} onClick={()=>setMake(make===m?'':m)}>{m}</button>)}</div>
+  {error&&<div className="error" role="alert">{error}</div>}
+  {!riders&&!error&&<p className="subtle">Finding riders…</p>}
+  {riders&&!riders.length&&<p className="subtle rd-find-empty">{mine?'You’re not following anyone yet. Turn off Following to see every rider.':'No riders match. Try a shorter search, or a different bike.'}</p>}
+  <ul className="rd-found">{riders?.map(r=><li key={r.user_id}>
+   <button type="button" className="rd-found-who" onClick={()=>onRider(r.user_id)} aria-label={`View ${riderName(r)}’s profile`}><Avatar rider={r} size={46}/><span><b>{riderName(r)}{r.race_number?`  #${r.race_number}`:''}</b><small>@{r.handle}{r.location?' · '+r.location:''}{r.riding_class?' · '+r.riding_class:''}</small>{r.bikes&&<small className="rd-found-bikes">{r.bikes}</small>}</span></button>
+   <FollowButton riderId={r.user_id} following={r.following} onChange={on=>set(r.user_id,on)} onError={setError}/>
+  </li>)}</ul>
+ </section></div>;
+}
+
 export function RiderProfile({riderId,onClose,onMessage}:{riderId:string;onClose:()=>void;onMessage:(r:RiderRef)=>void}){
  const [data,setData]=useState<PublicProfile|null>(null),[error,setError]=useState('');
  useEffect(()=>{let live=true;setData(null);setError('');api<PublicProfile>('/profiles?id='+riderId).then(d=>{if(live)setData(d);}).catch(e=>{if(live)setError(errorText(e));});return()=>{live=false};},[riderId]);
@@ -595,6 +625,8 @@ export function RiderProfile({riderId,onClose,onMessage}:{riderId:string;onClose
     <p className="subtle">@{data.profile.handle}{data.profile.location?' · '+data.profile.location:''}{data.profile.riding_class?' · '+data.profile.riding_class:''}</p>
     {data.profile.bio&&<p className="plain-message rd-bio">{data.profile.bio}</p>}
     <p className="subtle">Riding with BAK MX since {new Date(data.profile.created_at).toLocaleDateString([],{month:'long',year:'numeric'})}</p>
+    <p className="subtle"><b>{data.followers??0}</b> {data.followers===1?'follower':'followers'} · <b>{data.following_count??0}</b> following</p>
+    {!data.mine&&<FollowButton riderId={data.profile.user_id} following={!!data.following} onChange={on=>setData(d=>d?{...d,following:on,followers:Math.max(0,(d.followers??0)+(on?1:-1))}:d)} onError={setError}/>}
     {!data.mine&&<RiderActions rider={data.profile} target={{type:'profile',id:data.profile.user_id}} onMessage={r=>{onClose();onMessage(r);}} onBlocked={onClose}/>}
    </header>
    <PublicGarage bikes={data.bikes??[]}/>

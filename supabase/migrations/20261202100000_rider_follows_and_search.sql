@@ -1,0 +1,7 @@
+-- Following riders, and finding riders to follow. Applied to the BAK MX project on 2026-12-02.
+-- public.follows (follower_id, followed_id): a rider reads rows they are part of, adds and removes only their own follows,
+-- and cannot follow a rider blocked in either direction.
+-- public.find_riders(p_q, p_make, p_following, p_limit): riders matching a search, built only from what a profile already
+-- shows (profile fields and bikes marked "show on profile"); never the caller, never a blocked rider.
+-- public.follow_state(p_user): follower and following counts for one rider and whether the caller follows them.
+-- The full statements are in the project's migration history under the name rider_follows_and_search.
