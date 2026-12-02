@@ -9,3 +9,6 @@
 
 -- 2026-11-30 (Kyle): extended 5 days. Runs through Dec 5, 2026 Eastern, then switches itself off the same way.
 -- Migration history: launch_promo_extend_to_dec_5 (bakmx_promo_open cutoff and the welcome message date).
+
+-- 2026-12-02 (Kyle): ended early, ahead of the first paid marketing push. bakmx_promo_open() now cuts off at
+-- Dec 2, 2026 15:50 Eastern. Riders who already earned Pro keep it. Migration history: launch_promo_end_dec_2.
