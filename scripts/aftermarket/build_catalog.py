@@ -18,6 +18,7 @@ roster=[tuple(r) for r in json.load(open(os.path.join(root,'roster-all.json'))) 
 # desert tire stays on the cross-country / off-road models (same split as shared/tire-knowledge.ts wheelsFor); every other
 # hidden listing (adventure, trials, street tires, repair kits) shows on no bike. Research pages still list them.
 HIDDEN=json.load(open(os.path.join(root,'hidden-listings.json'))) if os.path.exists(os.path.join(root,'hidden-listings.json')) else {}
+PINS=json.load(open(os.path.join(root,'store-pages.json'))).get('pages',{}) if os.path.exists(os.path.join(root,'store-pages.json')) else {}
 OFFROAD_MODEL=re.compile(r'XC-W|XCF-W|^TE |^FE |^EC |^WR|CRF\d{3}X$|\bXC(?!-?W)|\b(?:FX|TX|EX) \d|YZ\d{3}F?X\b|CRF\d{3}RX\b|KX\d{3}X\b|TF \d{3}-E\b')
 hidden_on=lambda i,model:i in HIDDEN and not (OFFROAD_MODEL.search(model) and re.search(r'enduro|cross-country|desert',HIDDEN[i],re.I))
 ENDURO=re.compile(r'\b(EXC|XC-W|XCW|XCF-W|TE|FE|EC|EC-F|ECF|out of scope|enduro)\b',re.I)
@@ -482,6 +483,10 @@ if APP_OUT:
                 # Colours the maker lists for this product (only verified ones): the build sheet asks which one is fitted.
                 cl=[];[cl.append([short(c.get('name'),30),str(c.get('finish') or '')[:12]]) for c in (p.get('colors') or []) if isinstance(c,dict) and c.get('status')=='VERIFIED' and c.get('name') and all(short(c.get('name'),30).lower()!=x[0].lower() for x in cl)]
                 if cl and not it.get('cl'): it['cl']=cl[:12]
+            # a store page pinned by hand comes first, and replaces a catalogue PDF that is no product page
+            pin=PINS.get(str(p.get('id') or ''))
+            if pin and all(c!='ms' for c,_,_ in it['u']):
+                it['u']=[('ms',pin,'')]+[u for u in it['u'] if not re.search(r'\.pdf($|\?)|wsimg\.com',u[1],re.I)][:1]
             code,base=SELL.get(src,('rs',''))
             w=(p.get('where_to_buy') or [{}])[0]
             if not w.get('url') and p.get('price') and not re.search(r'dirtbiketest|magazine|forum',str(p.get('fitment_source_url') or ''),re.I):
