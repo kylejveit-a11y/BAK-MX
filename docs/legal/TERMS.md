@@ -1,6 +1,6 @@
 # BAK MX Terms of Use
 
-Effective date: November 2, 2026
+Effective date: December 2, 2026
 
 These terms are between you and Kyle Veit, Tarpon Springs, Florida, USA, who operates BAK MX ("BAK MX", "we", "us"). By using
 the BAK MX app or bakmx.com you agree to them.
@@ -43,7 +43,10 @@ your password secure. You can delete your account at any time in the app.
 
 On iPhone, plans and credits are sold through Apple: payment is charged to your Apple ID, subscriptions renew automatically
 unless cancelled at least 24 hours before the end of the period, and you manage or cancel them in your Apple ID subscription
-settings. Refunds for App Store purchases are handled by Apple under its policies. On the web, plans and credits are billed by
+settings. Refunds for App Store purchases are handled by Apple under its policies. On Android, plans and credits are sold
+through Google Play: payment is charged to your Google Play account, subscriptions renew automatically unless cancelled at
+least 24 hours before the end of the period, and you manage or cancel them in Google Play under Payments and subscriptions.
+Refunds for Google Play purchases are handled by Google under its policies. On the web, plans and credits are billed by
 Stripe; manage or cancel in the account screen. Prices are shown before purchase.
 
 **Web refunds.** Web purchases are non-refundable except where the law requires otherwise. We may grant a refund in certain

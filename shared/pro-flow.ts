@@ -48,9 +48,13 @@ export const PREMIUM_LINE=`${DEFAULT_DAILY.premium} Ask BAK questions a day for 
 
 /** The subscription disclosure near the buttons (Apple 3.1.2). The price and period come from the store product, never from here. */
 export const RENEWAL_DISCLOSURE='Payment is charged to your App Store account when you confirm the purchase. The subscription renews automatically at the price and period shown unless you cancel at least 24 hours before the current period ends. Manage or cancel any time in your App Store subscriptions.';
+/** The same disclosure, naming the store the phone actually buys from. */
+export type AppStore='apple'|'google';
+export const renewalDisclosure=(store:AppStore)=>store==='google'?'Payment is charged to your Google Play account when you confirm the purchase. The subscription renews automatically at the price and period shown unless you cancel at least 24 hours before the current period ends. Manage or cancel any time in Google Play, under Payments and subscriptions.':RENEWAL_DISCLOSURE;
 export const TERMS_URL='https://bakmx.com/terms',PRIVACY_URL='https://bakmx.com/privacy';
 /** When the store offers could not load: no number is ever made up. */
 export const PRICE_IN_STORE='Price shown in the App Store';
+export const priceInStore=(store:AppStore)=>store==='google'?'Price shown in Google Play':PRICE_IN_STORE;
 
 const short=(d:Date)=>d.toLocaleDateString(undefined,{month:'short',day:'numeric'});
 /** The Account › Ask BAK plan row in one line. `renewsAt` is the store's expiry date when the phone knows it. */

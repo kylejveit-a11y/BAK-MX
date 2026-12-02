@@ -1,12 +1,12 @@
 // The page a visitor sees before signing in: what BAK MX is, shown with real app screens and real figures.
-// Deliberately light on sign-up prompts (Kyle, 2026-11-28): one App Store link at the top, one at the bottom.
+// Deliberately light on sign-up prompts (Kyle, 2026-11-28): one App Store and one Google Play link at the top, one of each at the bottom.
 import {useMemo} from 'react';
 import {ArrowDown,ArrowRight,Check} from 'lucide-react';
 import {SupportPicker,useSupport} from './BikeSupport';
 import {planComparison} from '../shared/pro-flow';
 import './landing.css';
 
-const APP_STORE='https://apps.apple.com/app/id6825128988';
+const APP_STORE='https://apps.apple.com/app/id6825128988',GOOGLE_PLAY='https://play.google.com/store/apps/details?id=com.bakmx.app';
 type Props={onSignIn:()=>void;onSignUp:()=>void;onBikes:()=>void};
 
 function Phone({shot,alt,className=''}:{shot:string;alt:string;className?:string}){
@@ -38,8 +38,8 @@ export function Landing({onSignIn,onSignUp,onBikes}:Props){
   <section className="lp-hero">
    <h1>You just ride.<br/>Let BAK handle the rest.</h1>
    <p>Setup help for your exact bike, places to ride, lap times and a service log. Made for motocross riders who do their own wrenching.</p>
-   <div className="lp-hero-actions"><a className="lp-btn solid" href={APP_STORE} target="_blank" rel="noopener">Download on the App Store</a><a className="lp-btn" href="#what">See what it does <ArrowDown size={15} aria-hidden/></a></div>
-   <small>Free to start. Android is in testing.</small>
+   <div className="lp-hero-actions"><a className="lp-btn solid" href={APP_STORE} target="_blank" rel="noopener">Download on the App Store</a><a className="lp-btn solid" href={GOOGLE_PLAY} target="_blank" rel="noopener">Get it on Google Play</a><a className="lp-btn" href="#what">See what it does <ArrowDown size={15} aria-hidden/></a></div>
+   <small>Free to start. On iPhone and Android.</small>
    <div className="lp-hero-phones" aria-hidden="true"><Phone shot="ride" alt="" className="side left"/><Phone shot="garage" alt="" className="mid"/><Phone shot="raceday" alt="" className="side right"/></div>
   </section>
 
@@ -86,13 +86,13 @@ export function Landing({onSignIn,onSignUp,onBikes}:Props){
     <thead><tr><th scope="col"><span className="sr-only">Feature</span></th><th scope="col">Free<small>$0</small></th><th scope="col">Premium<small>$7.99 a month<br/>$59.99 a year</small></th><th scope="col">Pro<small>$14.99 a month<br/>$119.99 a year</small></th></tr></thead>
     <tbody>{plans.map(r=><tr key={r.feature}><th scope="row">{r.feature}</th>{(['free','premium','pro'] as const).map(t=>{const v=r[t];return <td key={t}>{v==='Included'?<Check size={16} aria-label="Included"/>:v==='—'?<span aria-label="Not included">—</span>:v}</td>;})}</tr>)}</tbody>
    </table></div>
-   <p className="lp-note">Plans are bought in the app and billed by Apple. Cancel any time in your App Store settings.</p>
+   <p className="lp-note">Plans are bought in the app and billed by Apple or Google. Cancel any time in your App Store or Google Play subscriptions.</p>
   </section>
 
   <section className="lp-who"><h2>Who’s behind it.</h2><p>BAK MX is made by BAK Motorsports LLC, a small Florida company run by riders. Write to <a href="mailto:support@bakmx.com">support@bakmx.com</a> and a person answers.</p><p className="lp-indep">BAK MX is independent. It is not affiliated with, sponsored by or endorsed by any motorcycle manufacturer. Brand and model names are used only to say which bikes the app supports.</p></section>
 
   <section className="lp-end"><img src="/bak-mx-logo.png" alt="" width={1200} height={186}/><h2>See you at the track.</h2>
-   <div className="lp-hero-actions"><a className="lp-btn solid" href={APP_STORE} target="_blank" rel="noopener">Download on the App Store</a><button type="button" className="lp-btn" onClick={onSignUp}>Use it in your browser</button></div>
+   <div className="lp-hero-actions"><a className="lp-btn solid" href={APP_STORE} target="_blank" rel="noopener">Download on the App Store</a><a className="lp-btn solid" href={GOOGLE_PLAY} target="_blank" rel="noopener">Get it on Google Play</a><button type="button" className="lp-btn" onClick={onSignUp}>Use it in your browser</button></div>
   </section>
 
   <footer className="lp-foot"><nav aria-label="Footer"><button type="button" onClick={onBikes}>Supported bikes</button><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><button type="button" onClick={onSignIn}>Sign in</button></nav><small>© 2026 BAK Motorsports LLC. Not affiliated with any motorcycle manufacturer.</small></footer>

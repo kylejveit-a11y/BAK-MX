@@ -1,14 +1,15 @@
 // BAK Pro: the one screen that sells the paid side. Opened from the plan card, the used-up moment in chat, the Account
 // row and a quiet link in the empty chat. Honest by construction: every feature line comes from shared/pro-flow.ts
 // (which reads the plan gates), and every price is the store's own string. If the store offers do not load, the rider
-// sees "Price shown in the App Store" and a Retry, never a number we made up.
+// sees "Price shown in the App Store" (or "in Google Play") and a Retry, never a number we made up.
 import React,{useCallback,useEffect,useState} from 'react';
 import {DISPLAY} from './theme';
 import {ActivityIndicator,Linking,Platform,StyleSheet,Text,View} from 'react-native';
 import {useFocusEffect} from '@react-navigation/native';
 import type {PurchasesPackage} from 'react-native-purchases';
 import {TIER_LABEL,type Tier} from '../../../shared/plans';
-import {LAUNCH_OFFER,PREMIUM_LINE,PRICE_IN_STORE,PRIVACY_URL,PRO_EYEBROW,PRO_HEADLINE,PRO_SUBHEAD,RENEWAL_DISCLOSURE,TERMS_URL,planComparison,proValueRows,type UsageView} from '../../../shared/pro-flow';
+import {LAUNCH_OFFER,PREMIUM_LINE,priceInStore,PRIVACY_URL,PRO_EYEBROW,PRO_HEADLINE,PRO_SUBHEAD,renewalDisclosure,TERMS_URL,planComparison,proValueRows,type UsageView} from '../../../shared/pro-flow';
+const STORE=Platform.OS==='android'?'google' as const:'apple' as const;
 import {userErrorText} from '../../../shared/user-error';
 import {api} from './api';
 import {offerings,purchase,restore} from './billing';
@@ -95,8 +96,8 @@ export function ProScreen(){
     </View>}
    </>}
    {storeDown&&<View style={{gap:10}}>
-    <BuyButton title="BAK Pro" price={PRICE_IN_STORE} disabled onPress={()=>{}}/>
-    <Notice text={storeError||PRICE_IN_STORE}/>
+    <BuyButton title="BAK Pro" price={priceInStore(STORE)} disabled onPress={()=>{}}/>
+    <Notice text={storeError||priceInStore(STORE)}/>
     <LinkAction title="Retry" disabled={busy} onPress={()=>{setPackages(null);loadStore();}}/>
    </View>}
    <Notice text={notice}/>
@@ -104,7 +105,7 @@ export function ProScreen(){
 
   {/* Apple 3.1.2: price and period are on each button; renewal and cancellation terms, Terms of Use (EULA) and Privacy Policy sit with them. */}
   <View style={{gap:8}}>
-   <Text style={{color:'#9aa2ae',fontSize:12,lineHeight:17}}>{RENEWAL_DISCLOSURE}</Text>
+   <Text style={{color:'#9aa2ae',fontSize:12,lineHeight:17}}>{renewalDisclosure(STORE)}</Text>
    <View style={{flexDirection:'row',gap:22,flexWrap:'wrap'}}><LinkAction muted arrow={false} title="Terms of Use (EULA)" onPress={()=>open(TERMS_URL,setNotice)}/><LinkAction muted arrow={false} title="Privacy Policy" onPress={()=>open(PRIVACY_URL,setNotice)}/></View>
    <View style={{flexDirection:'row',gap:22,flexWrap:'wrap'}}><LinkAction muted arrow={false} disabled={busy} title="Restore purchases" onPress={()=>void task(restore,'Purchases restored.')}/><LinkAction muted arrow={false} title="Manage subscription" onPress={manage}/></View>
   </View>

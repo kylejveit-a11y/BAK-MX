@@ -7,7 +7,7 @@ import {INVITE,INVITE_CODE,inviteCodeFromText,normalizeInviteCode,type InviteSum
 const errorText=(e:unknown)=>e instanceof Error?e.message:'Something went wrong. Please try again.';
 const day=(iso:string|null)=>iso?new Date(iso).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'';
 const plan=(t:'premium'|'pro')=>t==='pro'?'Pro':'Premium';
-const APP_STORE='https://apps.apple.com/app/id6825128988';
+const APP_STORE='https://apps.apple.com/app/id6825128988',GOOGLE_PLAY='https://play.google.com/store/apps/details?id=com.bakmx.app';
 
 export function InvitePanel(){
  const [s,setS]=useState<InviteSummary|null>(null),[error,setError]=useState(''),[code,setCode]=useState(''),[busy,setBusy]=useState(false),[note,setNote]=useState('');
@@ -65,8 +65,8 @@ export function InvitePage({raw}:{raw:string}){
   </div>:<div style={{border:'1px solid #2a2f38',borderRadius:16,background:'#121418',padding:20,color:'#bcc3cd'}}>This invite link is missing its code. Ask your friend to send it again, or just get the app below.</div>}
   <div style={{display:'grid',gap:10,marginTop:20}}>
    <a style={btn} href={APP_STORE}>Get BAK MX for iPhone</a>
+   <a style={btn} href={GOOGLE_PLAY}>Get BAK MX for Android</a>
    <a style={quiet} href="/">Use BAK MX on the web</a>
   </div>
-  <p style={{color:'#8b93a0',fontSize:13,marginTop:16}}>On Android? The app is on its way to Google Play. Until then, bakmx.com works in your phone’s browser.</p>
  </main></div>;
 }
