@@ -485,8 +485,8 @@ if APP_OUT:
                 if cl and not it.get('cl'): it['cl']=cl[:12]
             # a store page pinned by hand comes first, and replaces a catalogue PDF that is no product page
             pin=PINS.get(str(p.get('id') or ''))
-            if pin and all(c!='ms' for c,_,_ in it['u']):
-                it['u']=[('ms',pin,'')]+[u for u in it['u'] if not re.search(r'\.pdf($|\?)|wsimg\.com',u[1],re.I)][:1]
+            if pin and all(pth!=pin for _,pth,_ in it['u']):
+                it['u']=[(('rs' if pin.startswith('http') else 'ms'),pin,'')]+[u for u in it['u'] if not re.search(r'\.pdf($|\?)|wsimg\.com',u[1],re.I)][:1]
             code,base=SELL.get(src,('rs',''))
             w=(p.get('where_to_buy') or [{}])[0]
             if not w.get('url') and p.get('price') and not re.search(r'dirtbiketest|magazine|forum',str(p.get('fitment_source_url') or ''),re.I):
