@@ -7,7 +7,7 @@ import {buildServicePlan,type PlanItem} from '../shared/service-plan.ts';
 import {exactBikeScope} from '../shared/bike-identity.ts';
 import type {Bike} from '../shared/types.ts';
 import {
- effectiveSettings,scheduledNotifications,messageNotification,replyNotification,shouldNotifyRider,validZone,
+ effectiveSettings,scheduledNotifications,messageNotification,replyNotification,followNotification,shouldNotifyRider,validZone,
  pushMessage,chunk,readTickets,deadFromReceipts,isExpoToken,EXPO_PUSH_URL,EXPO_RECEIPTS_URL,SERVICE_REPEAT_MS,
  type NewNotification,type NotificationKind,type StoredSettings,type BlockRow,type ServiceRow,
 } from '../shared/notifications.ts';
@@ -232,4 +232,9 @@ export async function notifyComment(commenter:string,comment:{id:string;post_id:
  const ctx=await riderContext(admin,commenter,post.user_id);
  if(!shouldNotifyRider('reply',commenter,post.user_id,ctx.settings,ctx.blocks))return;
  await deliver(admin,await store(admin,[replyNotification(post.user_id,ctx.actor,comment)]));
+}
+export async function notifyFollow(follower:string,followed:string){
+ const admin=adminDb(),ctx=await riderContext(admin,follower,followed);
+ if(!shouldNotifyRider('reply',follower,followed,ctx.settings,ctx.blocks))return;
+ await deliver(admin,await store(admin,[followNotification(followed,ctx.actor)]));
 }

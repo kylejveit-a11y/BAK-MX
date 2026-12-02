@@ -306,3 +306,15 @@
 .rd-near{display:grid;gap:6px}.rd-near .rd-filters{align-items:center}.rd-near p{margin:0;font-size:12.5px}
 .rd-near-link{color:var(--accent,#2f7df6);font-weight:700;font-size:12.5px;margin-left:8px}
 .rd-found-who small.rd-found-near{color:#a9c6f7;font-weight:600;font-size:12.5px}
+/* Admin: store-link taps */
+.tap-days{display:flex;align-items:flex-end;gap:3px;height:96px;margin-top:14px;border-bottom:1px solid var(--line)}
+.tap-days span{flex:1;height:100%;display:flex;align-items:flex-end}
+.tap-days i{display:flex;align-items:flex-end;width:100%;min-height:1px;background:#3a424f;border-radius:2px 2px 0 0}
+.tap-days b{display:block;width:100%;background:var(--bike-accent);border-radius:2px 2px 0 0}
+.tap-axis{display:flex;justify-content:space-between;font-size:12px;color:#8e97a5;margin-top:4px}
+.tap-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:14px}
+.tap-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px}
+.tap-cols .tap-table{margin-top:0}
+.tap-table th{text-align:left;font-weight:600;color:#8e97a5;font-size:12.5px;padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}
+.tap-table td{padding:7px 8px 7px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.tap-table th:not(:first-child),.tap-table td:not(:first-child){text-align:right;padding-right:0}

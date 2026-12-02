@@ -1,7 +1,7 @@
 // Pure parsing for Siri / Shortcuts links and notification taps (no React Native imports, so tests run in Node).
 import {parseNotificationLink} from '../../../shared/notification-links.ts';
 export type AppLink={screen:'ask';question:string}|{screen:'snap'}|{screen:'setup';note:string}|{screen:'trackReport'}|{screen:'service';bike?:string|null}
- |{screen:'ride';id:string|null;map:boolean}|{screen:'messages';with:string|null;handle:string;name:string}|{screen:'community';post:string|null}|{screen:'events';event:string|null};
+ |{screen:'ride';id:string|null;map:boolean}|{screen:'messages';with:string|null;handle:string;name:string}|{screen:'community';post:string|null;rider?:string}|{screen:'events';event:string|null};
 export const PENDING_LINK_KEY='bak.pendingLink';
 const MAX_AGE=10*60*1000,clip=(v:string|null)=>(v??'').trim().slice(0,2000);
 

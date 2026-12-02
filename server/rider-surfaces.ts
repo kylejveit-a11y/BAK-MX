@@ -21,7 +21,7 @@ import {objectionable} from './content-rules.ts';
 import {exactBikeScope} from '../shared/bike-identity.ts';
 import {trackDirectory} from './tracks.ts';
 import {buildServicePlan} from '../shared/service-plan.ts';
-import {inBackground,notifyDirectMessage,notifyComment} from './notifications.ts';
+import {inBackground,notifyDirectMessage,notifyComment,notifyFollow} from './notifications.ts';
 import type {Bike} from '../shared/types.ts';
 
 /** Profile, community, events, messages, moderation, feedback, setup log and parts catalog.
@@ -145,6 +145,7 @@ export async function handleRiderSurfaces(req:Request,url:URL,path:string,method
    if(rider===owner)throw new HttpError(400,'You cannot follow yourself.');
    const result=await db.from('follows').insert({follower_id:owner,followed_id:rider});
    if(result.error&&result.error.code!=='23505')saveFailed(result.error,'');
+   if(!result.error)inBackground(()=>notifyFollow(owner,rider));
    return json({following:true});
   }
   checked(await db.from('follows').delete().eq('follower_id',owner).eq('followed_id',rider));

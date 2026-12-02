@@ -151,7 +151,7 @@ export const APP_GUIDE:AppGuideEntry[]=[
  {screen:'Notifications',path:'Account → Notifications',purpose:'Which notifications BAK sends. Saved to your account; turning one on is when the phone asks permission.',how:['Flip a switch. If notifications are off for BAK MX on the phone, “Open Settings” takes you there.'],
   settings:[
    {name:'New messages',what_it_does:'When a rider sends you a message.'},
-   {name:'Comments on your posts',what_it_does:'When someone comments on your post.'},
+   {name:'Comments and new followers',what_it_does:'When someone comments on your post or starts following you.'},
    {name:'Event reminders',what_it_does:'The evening before and the morning of events you’re going to or interested in.'},
    {name:'Service due',what_it_does:'Within 3 hours or overdue, by the hours on your bike; once a week per job at most. Turns on when you set “Remind me when it’s due next” on a service.'}],
   words:/\bnotifications?\b|\breminders?\b|\bpush notifications?\b|\balerts?\b|\bservice due\b|\bevent reminders?\b/i},

@@ -1,3 +1,4 @@
+import type {TapSummary} from '../shared/store-taps';
 import {niceName} from '../shared/specs-view';
 import {PublicGarage,type PublicBike} from './GarageSharing';
 import {Fragment,useEffect,useRef,useState,type FormEvent,type ReactNode} from 'react';
@@ -168,10 +169,12 @@ function RiderActions({rider,target,onBlocked,onMessage,showMessage=true}:{rider
 
 /* ------------------------------------------------------------------ Community */
 const FILTERS:{value:PostCategory|'';label:string}[]=[{value:'',label:'All'},{value:'build',label:'Builds'},{value:'setup_question',label:'Setup questions'},{value:'ride_plan',label:'Ride plans'},{value:'general',label:'General'}];
-export function Community({signedIn,bike,onSignIn,onMessage,draft,onDraftUsed}:{signedIn:boolean;bike?:Bike;onSignIn:()=>void;onMessage:(r:RiderRef)=>void;draft?:{id:string;category:PostCategory;body:string;photoIds?:string[]}|null;onDraftUsed?:()=>void}){
+export function Community({signedIn,bike,onSignIn,onMessage,draft,onDraftUsed,showRider,onRiderShown}:{signedIn:boolean;bike?:Bike;onSignIn:()=>void;onMessage:(r:RiderRef)=>void;draft?:{id:string;category:PostCategory;body:string;photoIds?:string[]}|null;onDraftUsed?:()=>void;showRider?:string;onRiderShown?:()=>void}){
  const {profile,setProfile}=useProfile(signedIn);
  const [posts,setPosts]=useState<Post[]>([]),[filter,setFilter]=useState<PostCategory|''>(''),[loading,setLoading]=useState(false),[error,setError]=useState(''),[composing,setComposing]=useState(false),[openPost,setOpenPost]=useState(''),[viewing,setViewing]=useState('');
  const live=useRef(0);
+ // From a "started following you" notification: that rider's profile.
+ useEffect(()=>{if(showRider){setViewing(showRider);onRiderShown?.();}},[showRider]);
  // A post Ask BAK drafted opens in the composer; the rider still checks it and taps Post.
  const [seed,setSeed]=useState<{category:PostCategory;body:string;photoIds?:string[]}|null>(null);
  useEffect(()=>{if(draft){setSeed({category:draft.category,body:draft.body,photoIds:draft.photoIds});setComposing(true);onDraftUsed?.();}},[draft?.id]);
@@ -676,6 +679,28 @@ export function ReportQueue({signedIn}:{signedIn:boolean}){
    <p className="plain-message"><b>Reason:</b> {r.reason}</p>
    <p className="plain-message">{r.content?text(r.content)||'(no text)':'The reported item no longer exists.'}</p>
    <div className="button-row">{['post','comment','event'].includes(r.target_type)&&r.content&&<button className="button" disabled={busy===r.id} onClick={()=>resolve(r,'remove_content')}>Remove content</button>}<button className="button secondary" disabled={busy===r.id} onClick={()=>resolve(r,'dismiss')}>Dismiss</button></div></div>)}
+ </section>;
+}
+
+/* ------------------------------------------------------------------ Admin: store-link taps */
+const TAP_SOURCE:Record<string,string>={web:'Website',ios:'iPhone',android:'Android'};
+/** Shown only to administrators: how many store links riders tapped in the last 30 days, and which ones pay. */
+export function StoreTaps({signedIn}:{signedIn:boolean}){
+ const [data,setData]=useState<TapSummary|null>(null);
+ useEffect(()=>{let live=true;if(!signedIn){setData(null);return;}api<TapSummary>('/admin/store-taps').then(d=>{if(live)setData(d);}).catch(()=>{if(live)setData(null);});return()=>{live=false;};},[signedIn]);
+ if(!data)return null;
+ const peak=Math.max(1,...data.by_day.map(d=>d.total)),short=(day:string)=>new Date(day+'T12:00:00Z').toLocaleDateString(undefined,{month:'short',day:'numeric'});
+ return <section className="panel"><span className="eyebrow">Admin · Store links</span><h2>{data.total?`${data.total} store ${data.total===1?'tap':'taps'} in ${data.days} days`:`No store taps in the last ${data.days} days`}</h2>
+  <p className="subtle">A tap is a rider opening a store link from Find a part. {data.paying} went to a store that pays BAK MX, {data.total-data.paying} to one that does not. A tap is not a sale; sales show in the partner account.</p>
+  {!!data.total&&<>
+   <div className="tap-days" role="img" aria-label={`Taps per day, most ${peak} in a day`}>{data.by_day.map(d=><span key={d.day} title={`${short(d.day)}: ${d.total} (${d.paying} paying)`}><i style={{height:Math.round(d.total/peak*100)+'%'}}><b style={{height:d.total?Math.round(d.paying/d.total*100)+'%':'0'}}/></i></span>)}</div>
+   <div className="tap-axis"><span>{short(data.by_day[0].day)}</span><span>Today</span></div>
+   <div className="tap-cols">
+    <table className="tap-table"><thead><tr><th>Store</th><th>Taps</th><th>Paying</th></tr></thead><tbody>{data.by_store.map(s=><tr key={s.store}><td>{s.store}</td><td>{s.total}</td><td>{s.paying}</td></tr>)}</tbody></table>
+    <table className="tap-table"><thead><tr><th>From</th><th>Taps</th></tr></thead><tbody>{data.by_source.map(s=><tr key={s.source}><td>{TAP_SOURCE[s.source]??s.source}</td><td>{s.total}</td></tr>)}</tbody></table>
+   </div>
+   {!!data.top_parts.length&&<table className="tap-table"><thead><tr><th>Most tapped parts</th><th>Part number</th><th>Taps</th></tr></thead><tbody>{data.top_parts.map(p=><tr key={p.brand+p.part_number}><td>{p.brand||'Not recorded'}</td><td>{p.part_number}</td><td>{p.total}</td></tr>)}</tbody></table>}
+  </>}
  </section>;
 }
 

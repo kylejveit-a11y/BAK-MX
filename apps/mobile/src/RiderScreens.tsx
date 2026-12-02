@@ -176,11 +176,13 @@ async function sharePost(p:Post){
   await Share.share({message:caption});
  }catch{Alert.alert('Could not share','Try again in a moment.');}
 }
-export function CommunityScreen({bike,onMessage,draft,draftToken}:{bike?:Bike;onMessage:(r:RiderRef)=>void;draft?:{category:PostCategory;body:string;photoIds?:string[]};draftToken?:string}){
+export function CommunityScreen({bike,onMessage,draft,draftToken,showRider,showRiderToken}:{bike?:Bike;onMessage:(r:RiderRef)=>void;draft?:{category:PostCategory;body:string;photoIds?:string[]};draftToken?:string;showRider?:string;showRiderToken?:string}){
  const {profile,setProfile,profileError,reloadProfile}=useProfile();
  const [posts,setPosts]=useState<Post[]>([]),[filter,setFilter]=useState<PostCategory|''>(''),[notice,setNotice]=useState(''),[loading,setLoading]=useState(true),[composing,setComposing]=useState(false),[open,setOpen]=useState(''),[viewing,setViewing]=useState(''),[reporting,setReporting]=useState(''),[reason,setReason]=useState(''),[likers,setLikers]=useState<{title:string;path:string}|null>(null);
  // A post Ask BAK drafted opens in the composer; the rider still checks it and taps Post.
  useEffect(()=>{if(draftToken&&draft)setComposing(true);},[draftToken]);
+ // From a "started following you" notification: that rider's profile.
+ useEffect(()=>{if(!showRider||!showRiderToken||usedLinkTokens.has(showRiderToken))return;usedLinkTokens.add(showRiderToken);setViewing(showRider);},[showRiderToken]);
  const run=useRef(0);
  const [scope,setScope]=useState<'all'|'following'>('all'),[finding,setFinding]=useState(false);
  const [near,setNear]=useState(0);const area=useRidingArea(true);

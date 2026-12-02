@@ -2,7 +2,7 @@
 // service due by the hours on the bike, event reminders in the rider's own time zone, new messages and comments on
 // the rider's posts, blocks, the rider's on/off choices, and how Expo's push replies are read.
 import {serviceDueRows,type PlanItem} from './service-plan.ts';
-import {eventLink,messageLink,postLink,serviceLink} from './notification-links.ts';
+import {eventLink,messageLink,postLink,riderLink,serviceLink} from './notification-links.ts';
 
 export const NOTIFICATION_KINDS=['service_due','event_reminder','message','reply'] as const;
 export type NotificationKind=typeof NOTIFICATION_KINDS[number];
@@ -141,6 +141,11 @@ export function messageNotification(recipient:string,sender:RiderLike,message:{i
 }
 export function replyNotification(postOwner:string,commenter:RiderLike,comment:{id:string;post_id:string;body:string}):NewNotification{
  return {user_id:postOwner,kind:'reply',title:`${nameOf(commenter)} commented on your post`,body:clip(comment.body,140),link:postLink(comment.post_id),dedupe_key:`comment:${comment.id}`,subject:`post:${comment.post_id}`,data:{post_id:comment.post_id,comment_id:comment.id,commenter_id:commenter.user_id}};
+}
+/** A new follower. Stored under the same on/off choice as comments. The key is the follower, so unfollowing and
+ *  following again never notifies twice. */
+export function followNotification(followed:string,follower:RiderLike):NewNotification{
+ return {user_id:followed,kind:'reply',title:`${nameOf(follower)} started following you`,body:'Tap to see their profile.',link:riderLink(follower.user_id),dedupe_key:`follow:${follower.user_id}`,subject:`follower:${follower.user_id}`,data:{follower_id:follower.user_id}};
 }
 /** Whether a message or comment notification goes out: never to oneself, never across a block, and only when that kind is on. */
 export function shouldNotifyRider(kind:NotificationKind,actor:string,recipient:string,settings:NotificationSettings,blocks:BlockRow[]):boolean{

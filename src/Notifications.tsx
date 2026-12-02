@@ -38,7 +38,7 @@ export function NotificationBell({onOpen}:{onOpen:(link:NotificationLink)=>void}
    <div className="nb-head"><b>Notifications</b>{unread>0&&<button type="button" className="nb-mark" onClick={()=>void markRead()}>Mark all read</button>}</div>
    {error&&<p className="nb-empty" role="alert">{error}</p>}
    {!error&&list===null&&<p className="nb-empty" role="status">Loading…</p>}
-   {list&&!list.items.length&&<p className="nb-empty">Nothing yet. New messages, comments on your posts, event reminders and service due show here.</p>}
+   {list&&!list.items.length&&<p className="nb-empty">Nothing yet. New messages, comments on your posts, new followers, event reminders and service due show here.</p>}
    {list&&list.items.length>0&&<ul className="nb-list">{list.items.map(n=>{const Icon=ICONS[n.kind]??Bell;return <li key={n.id}>
     <button type="button" className={'nb-item'+(n.read_at?'':' nb-unread')} onClick={()=>pick(n)}>
      <span className="nb-icon"><Icon size={16}/></span>
@@ -52,7 +52,7 @@ export function NotificationBell({onOpen}:{onOpen:(link:NotificationLink)=>void}
 type Settings=NotificationSettings&{service_due_follows_reminders:boolean;time_zone:string|null};
 const ROWS:[keyof NotificationSettings,string,string][]=[
  ['messages','New messages','When a rider sends you a direct message'],
- ['replies','Comments on your posts','When someone comments on something you posted'],
+ ['replies','Comments and new followers','When someone comments on something you posted or starts following you'],
  ['events','Event reminders','The evening before and the morning of events you’re going to or interested in'],
  ['service_due','Service due','When a job is due within 3 hours or overdue, by the hours on your bike. At most once a week per job'],
 ];

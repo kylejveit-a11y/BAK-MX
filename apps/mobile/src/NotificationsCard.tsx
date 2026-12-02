@@ -10,7 +10,7 @@ import type {NotificationSettings} from '../../../shared/notifications';
 type Settings=NotificationSettings&{service_due_follows_reminders:boolean;time_zone:string|null};
 const ROWS:[keyof NotificationSettings,string,string][]=[
  ['messages','New messages','When a rider sends you a message'],
- ['replies','Comments on your posts','When someone comments on your post'],
+ ['replies','Comments and new followers','When someone comments on your post or starts following you'],
  ['events','Event reminders','The evening before and the morning of events you’re going to or interested in'],
  ['service_due','Service due','Within 3 hours or overdue, by the hours on your bike. Once a week per job at most'],
 ];

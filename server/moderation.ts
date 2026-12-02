@@ -1,16 +1,27 @@
 import {z} from 'zod';
 import {adminDb,checked} from './database.ts';
 import {HttpError,readJson,uuid} from './validation.ts';
+import {summarizeTaps,type TapRow} from '../shared/store-taps.ts';
 /** Report queue for administrators. Uses the service role after an explicit membership check;
  * every read and action is written to the admin access log. Removal hides content, it does not delete it. */
 const json=(data:unknown,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const TABLE={post:'posts',comment:'post_comments',event:'events',track_report:'track_reports'} as const;
 export const resolveSchema=z.object({report_id:uuid,action:z.enum(['dismiss','remove_content']),note:z.string().trim().max(500).default('')}).strict();
 export async function handleModeration(req:Request,path:string,method:string,owner:string):Promise<Response|null>{
- if(path!=='/api/admin/reports')return null;
+ if(path!=='/api/admin/reports'&&path!=='/api/admin/store-taps')return null;
  const admin=adminDb();
  const member=checked(await admin.from('admin_memberships').select('user_id').eq('user_id',owner).maybeSingle());
  if(!member)throw new HttpError(403,'Administrator access required');
+ // Store-link taps for the last 30 days. Taps carry no rider, so this reads no personal data.
+ if(path==='/api/admin/store-taps'){
+  if(method!=='GET')return null;
+  const now=new Date(),since=new Date(now.getTime()-30*86400_000).toISOString(),rows:TapRow[]=[];
+  for(let from=0;from<20000;from+=1000){
+   const part=(checked(await admin.from('store_taps').select('store,source,paying,brand,part_number,at').gte('at',since).order('at',{ascending:false}).range(from,from+999))??[]) as TapRow[];
+   rows.push(...part);if(part.length<1000)break;
+  }
+  return json(summarizeTaps(rows,now,30));
+ }
  if(method==='GET'){
   checked(await admin.from('admin_access_log').insert({user_id:owner,action:'read_content_reports'}));
   const reports=(checked(await admin.from('content_reports').select('*').is('resolved_at',null).order('created_at',{ascending:true}).limit(100))??[]) as Record<string,any>[];
