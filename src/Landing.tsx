@@ -1,6 +1,7 @@
 // The page a visitor sees before signing in: what BAK MX is, shown with real app screens and real figures.
 // Deliberately light on sign-up prompts (Kyle, 2026-11-28): one App Store and one Google Play link at the top, one of each at the bottom.
 import {useMemo} from 'react';
+import {SOCIAL_LINKS} from '../shared/social';
 import {ArrowDown,ArrowRight,Check} from 'lucide-react';
 import {SupportPicker,useSupport} from './BikeSupport';
 import {planComparison} from '../shared/pro-flow';
@@ -95,6 +96,6 @@ export function Landing({onSignIn,onSignUp,onBikes}:Props){
    <div className="lp-hero-actions"><a className="lp-btn solid" href={APP_STORE} target="_blank" rel="noopener">Download on the App Store</a><a className="lp-btn solid" href={GOOGLE_PLAY} target="_blank" rel="noopener">Get it on Google Play</a><button type="button" className="lp-btn" onClick={onSignUp}>Use it in your browser</button></div>
   </section>
 
-  <footer className="lp-foot"><nav aria-label="Footer"><button type="button" onClick={onBikes}>Supported bikes</button><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><button type="button" onClick={onSignIn}>Sign in</button></nav><small>© 2026 BAK Motorsports LLC. Not affiliated with any motorcycle manufacturer.</small></footer>
+  <footer className="lp-foot"><nav aria-label="Footer"><button type="button" onClick={onBikes}>Supported bikes</button><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>{SOCIAL_LINKS.map(s=><a key={s.label} href={s.url} target="_blank" rel="noopener">{s.label}</a>)}<button type="button" onClick={onSignIn}>Sign in</button></nav><small>© 2026 BAK Motorsports LLC. Not affiliated with any motorcycle manufacturer.</small></footer>
  </div>;
 }
