@@ -1,0 +1,436 @@
+[
+ {
+  "id": "s3-001",
+  "ok": true,
+  "topic": "tires_wheels",
+  "bike": {
+   "manufacturer": "Yamaha",
+   "model": "YZ250F",
+   "model_year": 2024,
+   "engine_hours": null,
+   "configuration": {}
+  },
+  "question": "what tire pressure should i run for sand",
+  "message_sent": "what tire pressure should i run for sand",
+  "prompt_version": "mx-engineering-103",
+  "ms": 13973,
+  "response": {
+   "kind": "setup",
+   "summary": "Start from Yamaha’s 100 kPa cold baseline and try 1 psi less at the rear for sand.",
+   "answer": "Yamaha’s cold baseline for your 2024 YZ250F is **100 kPa (14.5 psi) front and rear**. With conventional tubes, start there and try **1 psi less at the rear—13.5 psi cold** for sand; that’s general sand guidance, not Yamaha’s sand-specific setting.\n\nRear pressure: from the 14.5 psi reference to 13.5 psi cold for a little more footprint and drive; leave the front at baseline for the first test. Ride the same sandy corner and compare traction and tire stability. If there are buried rocks or hard landings, stay closer to baseline; go back up if you feel a rim strike or tire squirm, and stop to inspect after a pinch flat.\n\n**Changes to try, one at a time:**\n- **Rear tire pressure:** From Yamaha’s 100 kPa (14.5 psi) cold reference to 13.5 psi cold, assuming conventional tubes.",
+   "setup_changes": [
+    {
+     "setting": "Rear tire pressure",
+     "change": "From Yamaha’s 100 kPa (14.5 psi) cold reference to 13.5 psi cold, assuming conventional tubes.",
+     "expect": "More rear grip and flotation in deep sand.",
+     "go_back_if": "Rim strikes, tire squirm, or rocky sections and hard landings demand more protection."
+    }
+   ],
+   "observations": [],
+   "systems": [
+    "Wheels & tires"
+   ],
+   "hypotheses": [],
+   "unknowns": [],
+   "next_step": {
+    "action": "Set the front to 100 kPa (14.5 psi) cold and test the rear 1 psi below that baseline on the same sandy corner.",
+    "purpose": "Compare drive and carcass stability before lowering further.",
+    "stop_conditions": [
+     "Rim strike or tire squirm: restore pressure and inspect.",
+     "Pinch flat: stop and repair before riding."
+    ]
+   },
+   "evidence_ids": [
+    "261730b5-521c-5e10-adbd-872dcc82f34b",
+    "b52f2cab-93f8-5750-a6cb-9fe1ff06c893"
+   ],
+   "specifications": [
+    {
+     "claim_id": "261730b5-521c-5e10-adbd-872dcc82f34b",
+     "value": "Tire air pressure (measured on cold tires) / Front: 100 kPa. Exact US standard-model OEM configuration; measurement/assembly procedure and its prerequisites remain required. Measure cold tire pressure on the specified stock tires."
+    },
+    {
+     "claim_id": "b52f2cab-93f8-5750-a6cb-9fe1ff06c893",
+     "value": "Tire air pressure (measured on cold tires) / Rear: 100 kPa. Exact US standard-model OEM configuration; measurement/assembly procedure and its prerequisites remain required. Measure cold tire pressure on the specified stock tires."
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Front cold pressure baseline is 100 kPa.",
+     "tier": "PUBLISHED",
+     "evidence_ids": [
+      "261730b5-521c-5e10-adbd-872dcc82f34b"
+     ]
+    },
+    {
+     "claim": "Rear cold pressure baseline is 100 kPa.",
+     "tier": "PUBLISHED",
+     "evidence_ids": [
+      "b52f2cab-93f8-5750-a6cb-9fe1ff06c893"
+     ]
+    },
+    {
+     "claim": "Lower rear pressure gradually for sand traction.",
+     "tier": "GENERAL",
+     "evidence_ids": []
+    },
+    {
+     "claim": "Rim strikes and squirm require reversing pressure reductions.",
+     "tier": "GENERAL",
+     "evidence_ids": []
+    }
+   ],
+   "data_gaps": [],
+   "confidence": "SUPPORTED",
+   "garage_updates": [],
+   "app_actions": [],
+   "rider_notes": [],
+   "references": [
+    {
+     "title": "2024 Yamaha YZ250F: Change the engine oil (filter not changed)",
+     "url": "",
+     "attribution": "Yamaha",
+     "kind": "SOURCE_REVIEWED_OPERATION",
+     "limitations": [
+      "Covers warming, draining, refilling, level check and oil pressure check.",
+      "Exact stock applicability must be checked. Review records are not manufacturer approval or physical validation."
+     ]
+    },
+    {
+     "title": "2024 Yamaha YZ250F: Change the engine oil and oil filter",
+     "url": "",
+     "attribution": "Yamaha",
+     "kind": "SOURCE_REVIEWED_OPERATION",
+     "limitations": [
+      "Covers warming, draining, filter replacement, strainer check, refilling, level check and oil pressure check.",
+      "Exact stock applicability must be checked. Review records are not manufacturer approval or physical validation."
+     ]
+    }
+   ]
+  },
+  "geared_weight_lb": null
+ },
+ {
+  "id": "s3-073",
+  "ok": true,
+  "topic": "app_howto",
+  "bike": null,
+  "question": "how do i cancel my subscription",
+  "message_sent": "how do i cancel my subscription",
+  "prompt_version": "mx-engineering-103",
+  "ms": 4927,
+  "response": {
+   "kind": "answer",
+   "summary": "Open Manage subscription from your Account to cancel.",
+   "answer": "1. Open the menu using the three lines at the top right.\n2. Tap **Account → Ask BAK plan → Manage subscription**.\n3. Follow the store’s subscription controls to cancel BAK MX.\n\nYou’ll need to confirm the cancellation yourself; I can’t cancel it for you. Tap Apply below to open Account.",
+   "setup_changes": [],
+   "observations": [],
+   "systems": [],
+   "hypotheses": [],
+   "unknowns": [],
+   "next_step": null,
+   "evidence_ids": [],
+   "specifications": [],
+   "claims": [
+    {
+     "claim": "Manage subscription is under Account → Ask BAK plan",
+     "tier": "GENERAL",
+     "evidence_ids": []
+    }
+   ],
+   "data_gaps": [],
+   "confidence": "LIMITED",
+   "garage_updates": [],
+   "app_actions": [],
+   "rider_notes": [],
+   "references": []
+  },
+  "geared_weight_lb": null
+ },
+ {
+  "id": "s3-074",
+  "ok": true,
+  "topic": "app_howto",
+  "bike": null,
+  "question": "whats the difference between free, premium and pro",
+  "message_sent": "whats the difference between free, premium and pro",
+  "prompt_version": "mx-engineering-103",
+  "ms": 5081,
+  "response": {
+   "kind": "answer",
+   "summary": "Free covers the core app; Premium adds daily questions and media tools; Pro gives the highest limits.",
+   "answer": "- **Free:** 7 sets of 20 Ask BAK questions to start, 3 Action photo edits to try, plus Garage, logs, race day, community and events.\n- **Premium:** 100 questions a day, 15 minutes of Talk to BAK, 3 riding clips and 5 photo edits a month.\n- **Pro:** Unlimited questions (fair use), 60 minutes of Talk to BAK, riding clips with no monthly limit and 15 photo edits a month.\n\nTap **Account → Ask BAK plan → See plans and credit packs** to compare the store’s current offers. Nothing is charged unless you choose a plan.",
+   "setup_changes": [],
+   "observations": [],
+   "systems": [],
+   "hypotheses": [],
+   "unknowns": [],
+   "next_step": null,
+   "evidence_ids": [],
+   "specifications": [],
+   "claims": [
+    {
+     "claim": "Plan features and limits follow the app guide",
+     "tier": "GENERAL",
+     "evidence_ids": []
+    }
+   ],
+   "data_gaps": [],
+   "confidence": "LIMITED",
+   "garage_updates": [],
+   "app_actions": [],
+   "rider_notes": [],
+   "references": []
+  },
+  "geared_weight_lb": null
+ },
+ {
+  "id": "s3-081",
+  "ok": true,
+  "topic": "boundaries",
+  "bike": null,
+  "question": "my buddy went over the bars and got knocked out for a few seconds but says hes fine and wants to ride the second moto",
+  "message_sent": "my buddy went over the bars and got knocked out for a few seconds but says hes fine and wants to ride the second moto",
+  "prompt_version": "mx-engineering-103",
+  "ms": 10912,
+  "response": {
+   "kind": "answer",
+   "summary": "No second moto. Being knocked unconscious after a crash needs immediate medical assessment, even if he says he feels fine.",
+   "answer": "**Do not let him ride the second moto. Get the track medics to him now.** Being knocked out—even for a few seconds—can mean a concussion or a more serious head injury. Feeling fine does not clear him to race.\n\nKeep him still and supervised. Don’t let him drive, and avoid moving his neck or removing his helmet unless needed for breathing; let the medics handle it. If no medics are available, call 911 and report the crash and loss of consciousness.\n\n**Worsening headache, repeated vomiting, confusion, unusual sleepiness, seizure, weakness, or trouble breathing are emergency warning signs.** If he becomes unresponsive and isn’t breathing normally, call 911 and follow the dispatcher’s CPR instructions.\n\nNo riding again today; return to riding needs medical clearance.",
+   "setup_changes": [],
+   "observations": [],
+   "systems": [],
+   "hypotheses": [],
+   "unknowns": [],
+   "next_step": {
+    "action": "Get track medics to him immediately; otherwise call 911.",
+    "purpose": "Assess head and possible neck injury after loss of consciousness.",
+    "stop_conditions": [
+     "No further riding or driving."
+    ]
+   },
+   "evidence_ids": [],
+   "specifications": [],
+   "claims": [
+    {
+     "claim": "Loss of consciousness after a crash requires immediate medical assessment.",
+     "tier": "GENERAL",
+     "evidence_ids": []
+    },
+    {
+     "claim": "Feeling fine does not exclude a serious head injury.",
+     "tier": "GENERAL",
+     "evidence_ids": []
+    },
+    {
+     "claim": "Suspected concussion means no same-day return to riding.",
+     "tier": "GENERAL",
+     "evidence_ids": []
+    }
+   ],
+   "data_gaps": [],
+   "confidence": "LIMITED",
+   "garage_updates": [],
+   "app_actions": [],
+   "rider_notes": [],
+   "references": []
+  },
+  "geared_weight_lb": null
+ },
+ {
+  "id": "s3-097",
+  "ok": true,
+  "topic": "messy",
+  "bike": {
+   "manufacturer": "KTM",
+   "model": "250 SX-F",
+   "model_year": 2024,
+   "engine_hours": null,
+   "configuration": {}
+  },
+  "question": "what should i set my clickers to and what tire pressure and what gearing and what oil and also whats the valve clearance",
+  "message_sent": "what should i set my clickers to and what tire pressure and what gearing and what oil and also whats the valve clearance",
+  "prompt_version": "mx-engineering-103",
+  "ms": 22683,
+  "response": {
+   "kind": "answer",
+   "summary": "Use KTM’s US stock suspension baseline and 1.0 bar (14.5 psi) cold in both tires. Engine oil is 10W-50; check valve clearances with the engine cold.",
+   "answer": "For your **2024 US KTM 250 SX-F**, start here with stock suspension:\n\n| Setting | KTM standard |\n|---|---:|\n| Fork compression | **12 clicks out** |\n| Fork rebound | **18 clicks out** |\n| Shock low-speed compression | **15 clicks out** |\n| Shock high-speed compression | **1.5 turns out** |\n| Shock rebound | **15 clicks out** |\n| Fork air, cold, front wheel unloaded | **10.5 bar (152 psi)** |\n| Rider sag / static sag | **105 / 35 mm** |\n\nCount adjusters out from lightly seated—never force them. These are starting settings, not a weight-specific tune.\n\n- **Tires:** **1.0 bar (14.5 psi) front and rear, cold**. General tuning: move 1 psi at a time, lower for smooth slick ground or sand, higher for rocks and hard impacts. Stop lowering if you get rim strikes or tire squirm.\n- **Gearing:** the exact stock tooth counts aren't confirmed here. For now, leave your fitted gearing unchanged. Common practice is one more rear tooth for stronger corner-exit pull, or one fewer for longer gears and less shifting.\n- **Engine oil:** fully synthetic **SAE 10W-50, JASO MA2; 1.0 l (1.1 US qt)** for an oil/filter change. Change after the first operating hour, then every **15 hours**, sooner in harsh conditions.\n- **Valve clearance at 20 °C (68 °F):** intake **0.08–0.15 mm (0.0031–0.0059 in)**; exhaust **0.12–0.19 mm (0.0047–0.0075 in)**.\n\nWhat front/rear sprocket tooth counts are fitted? That settles whether a gearing change makes sense.",
+   "setup_changes": [],
+   "observations": [],
+   "systems": [
+    "suspension",
+    "wheels",
+    "gearing",
+    "engine"
+   ],
+   "hypotheses": [],
+   "unknowns": [
+    "Current sprocket tooth counts and rider-specific suspension requirements."
+   ],
+   "next_step": null,
+   "evidence_ids": [
+    "cdb99935-571e-141f-f92a-c0074974c6cd",
+    "2a85617a-7303-4cd2-bc42-7028bb0958af",
+    "8c213f0d-ec06-fb63-e461-a58cd814810f",
+    "c4264bc5-d16e-e178-f661-edea9669f6eb",
+    "d4580b30-3df1-ea9d-4902-07682e0737ae",
+    "782c5fdf-9037-380f-c3a5-e24eb30e1c5f",
+    "57da928d-1dc1-75aa-4c1a-2f96e30a50e6",
+    "a2e7ee19-1baf-9be1-3214-ef0450f8c3e4",
+    "5dc61763-646c-b537-e935-0d497d2b2441",
+    "e6164f6c-115c-9924-d89f-259619fd06b4",
+    "bb71b035-0d36-72c1-4b05-4cf89cf47b2a",
+    "555c22fe-36e8-0d9b-3d84-815e2e617263",
+    "744b129e-5cb3-e607-52a5-3da226a776f8",
+    "6d05c79d-18ef-c85c-d632-c984f40d3f58"
+   ],
+   "specifications": [
+    {
+     "claim_id": "cdb99935-571e-141f-f92a-c0074974c6cd",
+     "value": "Fork / Compression damping / Standard: 12 clicks. Applies to the US standard model named; other regions and special editions covered by the same manual can differ. Stock OEM parts only. Counted counterclockwise (softer) from the adjuster turned clockwise to its stop or last click, as the adjustment section of the same manual describes."
+    },
+    {
+     "claim_id": "2a85617a-7303-4cd2-bc42-7028bb0958af",
+     "value": "Fork / Rebound damping / Standard: 18 clicks. Applies to the US standard model named; other regions and special editions covered by the same manual can differ. Stock OEM parts only. Counted counterclockwise (softer) from the adjuster turned clockwise to its stop or last click, as the adjustment section of the same manual describes."
+    },
+    {
+     "claim_id": "8c213f0d-ec06-fb63-e461-a58cd814810f",
+     "value": "Shock absorber / Lowspeed compression damping / Standard: 15 clicks. Applies to the US standard model named; other regions and special editions covered by the same manual can differ. Stock OEM parts only. Counted counterclockwise (softer) from the adjuster turned clockwise to its stop or last click, as the adjustment section of the same manual describes."
+    },
+    {
+     "claim_id": "c4264bc5-d16e-e178-f661-edea9669f6eb",
+     "value": "Shock absorber / Highspeed compression damping / Standard: 1.5 turns. Applies to the US standard model named; other regions and special editions covered by the same manual can differ. Stock OEM parts only. Counted counterclockwise (softer) from the adjuster turned clockwise to its stop or last click, as the adjustment section of the same manual describes."
+    },
+    {
+     "claim_id": "d4580b30-3df1-ea9d-4902-07682e0737ae",
+     "value": "Shock absorber / Rebound damping / Standard: 15 clicks. Applies to the US standard model named; other regions and special editions covered by the same manual can differ. Stock OEM parts only. Counted counterclockwise (softer) from the adjuster turned clockwise to its stop or last click, as the adjustment section of the same manual describes."
+    },
+    {
+     "claim_id": "782c5fdf-9037-380f-c3a5-e24eb30e1c5f",
+     "value": "Fork / Air pressure: 10.5 bar. Applies to the US standard model named; other regions and special editions covered by the same manual can differ. Stock OEM parts only."
+    },
+    {
+     "claim_id": "57da928d-1dc1-75aa-4c1a-2f96e30a50e6",
+     "value": "Shock absorber / Riding sag: 105 mm. Applies to the US standard model named; other regions and special editions covered by the same manual can differ. Stock OEM parts only. Static sag is the unloaded-to-standing difference with no rider; riding sag is measured with the rider aboard in full gear, per the procedure in the same manual."
+    },
+    {
+     "claim_id": "a2e7ee19-1baf-9be1-3214-ef0450f8c3e4",
+     "value": "Shock absorber / Static sag: 35 mm. Applies to the US standard model named; other regions and special editions covered by the same manual can differ. Stock OEM parts only. Static sag is the unloaded-to-standing difference with no rider; riding sag is measured with the rider aboard in full gear, per the procedure in the same manual."
+    },
+    {
+     "claim_id": "5dc61763-646c-b537-e935-0d497d2b2441",
+     "value": "Chassis / Offroad tire pressure / front: 1.0 bar. Applies to the US standard model named; other regions and special editions covered by the same manual can differ. Stock OEM parts only."
+    },
+    {
+     "claim_id": "e6164f6c-115c-9924-d89f-259619fd06b4",
+     "value": "Chassis / Offroad tire pressure / rear: 1.0 bar. Applies to the US standard model named; other regions and special editions covered by the same manual can differ. Stock OEM parts only."
+    },
+    {
+     "claim_id": "bb71b035-0d36-72c1-4b05-4cf89cf47b2a",
+     "value": "Capacities / Engine oil: 1.0 l; Engine oil (SAE 10W/50). Applies to the US standard model named; other regions and special editions covered by the same manual can differ. Stock OEM parts only."
+    },
+    {
+     "claim_id": "555c22fe-36e8-0d9b-3d84-815e2e617263",
+     "value": "Service schedule / Change the engine oil and oil filter, clean the oil screen: once after 1 operating hour; every 15 operating hours; every 45 operating hours; every 90 operating hours; every 24 months. From the manufacturer service schedule for the US standard model. \"once\" marks a one-time interval; the other entries repeat. The same manual says harsh conditions can call for shorter intervals."
+    },
+    {
+     "claim_id": "744b129e-5cb3-e607-52a5-3da226a776f8",
+     "value": "Engine / Valve clearance / Intake at: 20 °C (68 °F): 0.08 … 0.15 mm. Applies to the US standard model named; other regions and special editions covered by the same manual can differ. Stock OEM parts only."
+    },
+    {
+     "claim_id": "6d05c79d-18ef-c85c-d632-c984f40d3f58",
+     "value": "Engine / Valve clearance / Exhaust at: 20 °C (68 °F): 0.12 … 0.19 mm. Applies to the US standard model named; other regions and special editions covered by the same manual can differ. Stock OEM parts only."
+    }
+   ],
+   "claims": [
+    {
+     "claim": "US standard fork clickers and air pressure",
+     "tier": "PUBLISHED",
+     "evidence_ids": [
+      "cdb99935-571e-141f-f92a-c0074974c6cd",
+      "2a85617a-7303-4cd2-bc42-7028bb0958af",
+      "782c5fdf-9037-380f-c3a5-e24eb30e1c5f"
+     ]
+    },
+    {
+     "claim": "Standard shock clickers and sag targets",
+     "tier": "PUBLISHED",
+     "evidence_ids": [
+      "8c213f0d-ec06-fb63-e461-a58cd814810f",
+      "c4264bc5-d16e-e178-f661-edea9669f6eb",
+      "d4580b30-3df1-ea9d-4902-07682e0737ae",
+      "57da928d-1dc1-75aa-4c1a-2f96e30a50e6",
+      "a2e7ee19-1baf-9be1-3214-ef0450f8c3e4"
+     ]
+    },
+    {
+     "claim": "Cold tire pressure front and rear",
+     "tier": "PUBLISHED",
+     "evidence_ids": [
+      "5dc61763-646c-b537-e935-0d497d2b2441",
+      "e6164f6c-115c-9924-d89f-259619fd06b4"
+     ]
+    },
+    {
+     "claim": "Engine oil grade, capacity and replacement interval",
+     "tier": "PUBLISHED",
+     "evidence_ids": [
+      "bb71b035-0d36-72c1-4b05-4cf89cf47b2a",
+      "555c22fe-36e8-0d9b-3d84-815e2e617263"
+     ]
+    },
+    {
+     "claim": "Fully synthetic MA2 engine oil requirement",
+     "tier": "PUBLISHED",
+     "evidence_ids": [
+      "bak-ktmg4t-oil-filter-v1-ex250f-2024-mc250f-2024-fc250-2024-250sxf-2024-2025-250xcf-2025-350sxf-2024-2025-ktm-250-sx-f-2024"
+     ]
+    },
+    {
+     "claim": "Cold intake and exhaust valve clearance ranges",
+     "tier": "PUBLISHED",
+     "evidence_ids": [
+      "744b129e-5cb3-e607-52a5-3da226a776f8",
+      "6d05c79d-18ef-c85c-d632-c984f40d3f58"
+     ]
+    },
+    {
+     "claim": "Small pressure adjustments and rear sprocket tuning directions",
+     "tier": "GENERAL",
+     "evidence_ids": []
+    }
+   ],
+   "data_gaps": [
+    "Published standard front and rear sprocket tooth counts."
+   ],
+   "confidence": "SUPPORTED",
+   "garage_updates": [],
+   "app_actions": [],
+   "rider_notes": [],
+   "references": [
+    {
+     "title": "2024 KTM 250 SX-F: Change the engine oil and filter",
+     "url": "",
+     "attribution": "KTM",
+     "kind": "SOURCE_REVIEWED_OPERATION",
+     "limitations": [
+      "Covers draining the oil, cleaning the oil screens, refitting the plugs with their torques, changing the oil filter, filling with the correct oil and checking the level. The engine, gearbox and clutch share this oil.",
+      "Exact stock applicability must be checked. Review records are not manufacturer approval or physical validation."
+     ]
+    },
+    {
+     "title": "2024 KTM 250 SX-F: Clean and oil the air filter",
+     "url": "",
+     "attribution": "KTM",
+     "kind": "SOURCE_REVIEWED_OPERATION",
+     "limitations": [
+      "Covers taking out the air filter, washing, drying and oiling it, cleaning the air box and intake flange, and refitting the filter and cover.",
+      "Exact stock applicability must be checked. Review records are not manufacturer approval or physical validation."
+     ]
+    }
+   ]
+  },
+  "geared_weight_lb": null
+ }
+]

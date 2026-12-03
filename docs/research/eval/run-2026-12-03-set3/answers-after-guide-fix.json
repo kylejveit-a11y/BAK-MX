@@ -1,0 +1,787 @@
+[
+ {
+  "id": "s3-014",
+  "ok": true,
+  "topic": "brakes_controls",
+  "bike": {
+   "manufacturer": "Yamaha",
+   "model": "YZ450F",
+   "model_year": 2023,
+   "engine_hours": null,
+   "configuration": {}
+  },
+  "question": "how should i set my lever positions, i get arm pump bad",
+  "message_sent": "how should i set my lever positions, i get arm pump bad",
+  "prompt_version": "mx-engineering-102",
+  "ms": 22579,
+  "response": {
+   "kind": "setup",
+   "summary": "Set the levers so your wrists stay straight while standing, then bring the reach in so you aren't stretching. Keep the clutch's required free play separate from its reach adjustment.",
+   "answer": "**Start with straight wrists—not levers pointed steeply down.** Hard-to-reach levers make you grip harder and feed arm pump.\n\n1. **Lever angle:** from your current position, rotate each perch until your fingers extend naturally over the lever with your wrists straight in your standing attack position. Check seated and at full steering lock too. Yamaha specifies **5 Nm (3.7 ft-lb)** for the clutch lever holder bolt.\n2. **Lever reach:** bring each lever closer only enough to operate it without stretching or rolling your wrist. Yamaha's front-brake reference is **100 mm**, adjustable **86–105 mm** in its lever-to-grip measurement—not measured at the tip. Its position locknut is **5 Nm (3.7 ft-lb)**. The clutch has a separate reach adjuster; its position locknut is **4.8 Nm (3.5 ft-lb)**.\n3. **Clutch free play:** after adjusting reach, set **7.0–12.0 mm (0.28–0.47 in)** of movement at the lever end before the cable starts working the clutch. Don't remove this slack to shorten reach.\n\nChange angle first, then test. For three easy laps, squeeze the bike with your legs and consciously soften your grip on clear straights. Check that neither lever traps your remaining fingers against the grip.\n\nIf severe arm pump persists, or includes numbness or weakness, get medical advice rather than riding through it.",
+   "setup_changes": [
+    {
+     "setting": "Lever angle",
+     "change": "From current position, align levers with naturally extended fingers and straight wrists while standing.",
+     "expect": "Less wrist bend and less effort holding the controls.",
+     "go_back_if": "Controls become awkward seated or at full steering lock."
+    },
+    {
+     "setting": "Lever reach",
+     "change": "From current reach, move closer only enough to eliminate finger stretching.",
+     "expect": "Operate the controls without shifting your hand or bending your wrist.",
+     "go_back_if": "The lever traps fingers or available travel prevents full operation."
+    },
+    {
+     "setting": "Clutch lever free play",
+     "change": "After reach adjustment, measure and set 7.0–12.0 mm at the lever end.",
+     "expect": "Required cable slack with full clutch release.",
+     "go_back_if": "Clutch slips or fails to disengage; resolve before riding."
+    }
+   ],
+   "observations": [
+    "Rider reports bad arm pump; current lever positions are unknown."
+   ],
+   "systems": [
+    "controls",
+    "clutch"
+   ],
+   "hypotheses": [],
+   "unknowns": [],
+   "next_step": {
+    "action": "Adjust lever angle first, then ride three easy laps before changing reach.",
+    "purpose": "Check whether straight wrists reduce grip effort.",
+    "stop_conditions": [
+     "Controls bind or interfere at steering lock.",
+     "Clutch slips or fails to disengage.",
+     "Numbness, weakness or loss of control."
+    ]
+   },
+   "evidence_ids": [
+    "e88d1187-fb6c-5d64-aa4f-351152b9bf95",
+    "f0241eed-a8c2-533c-a0f5-a95843dc7fc2",
+    "b1fa0e2d-5819-56f8-a432-080cdb66b684",
+    "b41c973c-145d-54c8-a304-b0f1e480f18c"
+   ],
+   "specifications": [
+    {
+     "claim_id": "e88d1187-fb6c-5d64-aa4f-351152b9bf95",
+     "value": "Clutch / Clutch lever free play: 7.0–12.0 mm. Exact US standard-model OEM configuration; measurement/assembly procedure and its prerequisites remain required."
+    },
+    {
+     "claim_id": "f0241eed-a8c2-533c-a0f5-a95843dc7fc2",
+     "value": "Locknut (front brake lever position): 5 N·m. Exact OEM joint and stock configuration only; consult linked service procedure for order, tool and replacement requirements."
+    },
+    {
+     "claim_id": "b1fa0e2d-5819-56f8-a432-080cdb66b684",
+     "value": "Clutch lever holder bolt: 5 N·m. Exact OEM joint and stock configuration only; consult linked service procedure for order, tool and replacement requirements."
+    },
+    {
+     "claim_id": "b41c973c-145d-54c8-a304-b0f1e480f18c",
+     "value": "Clutch lever position locknut: 4.8 N·m. Exact OEM joint and stock configuration only; consult linked service procedure for order, tool and replacement requirements."
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Straight wrists and reachable controls reduce unnecessary grip effort",
+     "tier": "GENERAL",
+     "evidence_ids": []
+    },
+    {
+     "claim": "Front brake reach reference and adjustment range",
+     "tier": "PUBLISHED",
+     "evidence_ids": [
+      "K-rfit-y-045|Yamaha|YZ450F|2023"
+     ]
+    },
+    {
+     "claim": "Clutch lever free play",
+     "tier": "PUBLISHED",
+     "evidence_ids": [
+      "e88d1187-fb6c-5d64-aa4f-351152b9bf95"
+     ]
+    },
+    {
+     "claim": "Lever holder and position locknut torques",
+     "tier": "PUBLISHED",
+     "evidence_ids": [
+      "f0241eed-a8c2-533c-a0f5-a95843dc7fc2",
+      "b1fa0e2d-5819-56f8-a432-080cdb66b684",
+      "b41c973c-145d-54c8-a304-b0f1e480f18c"
+     ]
+    }
+   ],
+   "data_gaps": [],
+   "confidence": "SUPPORTED",
+   "garage_updates": [],
+   "app_actions": [],
+   "rider_notes": [],
+   "references": [
+    {
+     "title": "2023 Yamaha YZ450F: Check and adjust the clutch lever free play",
+     "url": "",
+     "attribution": "Yamaha",
+     "kind": "SOURCE_REVIEWED_OPERATION",
+     "limitations": [
+      "Covers the free play check and adjustment at the lever and at the cable.",
+      "Exact stock applicability must be checked. Review records are not manufacturer approval or physical validation."
+     ]
+    },
+    {
+     "title": "2023 Yamaha YZ450F: Major engine rebuild and bike reassembly",
+     "url": "https://library.ymcapps.net/library/om/contents/pdf/10/BHR-2819U-10_02.pdf",
+     "attribution": "Yamaha",
+     "kind": "SOURCE_REVIEWED_OPERATION",
+     "limitations": [
+      "Assembled-bike major engine walkthrough with measured top end, retained sound cases, case bearings, complete crank assembly, gearbox, oil pump and clutch drives, refit and crank/gear/top-end break-in. Retained water pump, pressure-relief, starter and electrical internals and pressed connecting-rod rebuilding remain excluded. External actual-work checks and physical validation gaps remain visible.",
+      "Exact stock applicability must be checked. Review records are not manufacturer approval or physical validation."
+     ]
+    }
+   ]
+  },
+  "geared_weight_lb": null
+ },
+ {
+  "id": "s3-033",
+  "ok": true,
+  "topic": "two_stroke_fuel",
+  "bike": {
+   "manufacturer": "Yamaha",
+   "model": "YZ250",
+   "model_year": 2020,
+   "engine_hours": null,
+   "configuration": {}
+  },
+  "question": "its going to be 40 degrees out sunday, was 85 last time i rode. jetting?",
+  "message_sent": "its going to be 40 degrees out sunday, was 85 last time i rode. jetting?",
+  "prompt_version": "mx-engineering-102",
+  "ms": 11729,
+  "response": {
+   "kind": "answer",
+   "summary": "40°F air needs richer jetting than 85°F. Yamaha’s cold-weather chart changes the needle and air screw—not automatically the main jet.",
+   "answer": "**Yes—40°F air makes it run leaner than it did at 85°F**, assuming the same elevation, fuel and premix.\n\nFor your stock 2020 YZ250, Yamaha’s general-condition chart says:\n\n| Setting | 85°F | 40°F |\n|---|---|---|\n| Main jet | #178 | #178 |\n| Needle / clip | N3EJ / clip 2 | N3CW / clip 3 |\n| Pilot jet | #50 | #50 |\n| Air screw | Factory setting | ¼ turn inward from factory setting |\n| Power jet | #50 | #50 |\n\nClips are counted from the top. Those are **stock-engine chart references**, not a direction to replace whatever jets you currently have blindly; deep sand uses a different setting.\n\nWhat track or elevation are you riding Sunday, and what main, pilot, needle/clip and air-screw setting ran well at 85°F? Keep fuel and premix unchanged while checking jetting, warm it fully before testing, and stop immediately if it pings or detonates.",
+   "setup_changes": [],
+   "observations": [],
+   "systems": [
+    "fuel"
+   ],
+   "hypotheses": [],
+   "unknowns": [
+    "Riding elevation, terrain and current carburetor settings."
+   ],
+   "next_step": null,
+   "evidence_ids": [
+    "082a6051-eca0-ce3f-8369-504d013e2c7a",
+    "bf95258a-fdeb-b577-40c2-a60afcefd548"
+   ],
+   "specifications": [
+    {
+     "claim_id": "082a6051-eca0-ce3f-8369-504d013e2c7a",
+     "value": "Carburetor tuning / general condition / over 25 °C (77 °F), summer: main jet #178; jet needle-clip position N3EJ-2; pilot jet #50; pilot air screw at the ex-factory setting; power jet #50. Exact US standard-model OEM configuration; measurement/assembly procedure and its prerequisites remain required. Factory standard carburetor setting for the stock engine, exhaust and fuel named in this manual."
+    },
+    {
+     "claim_id": "bf95258a-fdeb-b577-40c2-a60afcefd548",
+     "value": "Carburetor tuning / general condition / under 10 °C (50 °F), winter: main jet #178; jet needle-clip position N3CW-3; pilot jet #50; pilot air screw -1/4 turn from the ex-factory setting; power jet #50. Exact US standard-model OEM configuration; measurement/assembly procedure and its prerequisites remain required. Factory standard carburetor setting for the stock engine, exhaust and fuel named in this manual."
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Colder air requires richer carburetor calibration at unchanged elevation",
+     "tier": "GENERAL",
+     "evidence_ids": []
+    },
+    {
+     "claim": "Yamaha warm-weather general-condition jetting",
+     "tier": "PUBLISHED",
+     "evidence_ids": [
+      "082a6051-eca0-ce3f-8369-504d013e2c7a"
+     ]
+    },
+    {
+     "claim": "Yamaha cold-weather general-condition jetting",
+     "tier": "PUBLISHED",
+     "evidence_ids": [
+      "bf95258a-fdeb-b577-40c2-a60afcefd548"
+     ]
+    }
+   ],
+   "data_gaps": [],
+   "confidence": "SUPPORTED",
+   "garage_updates": [],
+   "app_actions": [],
+   "rider_notes": [],
+   "references": [
+    {
+     "title": "2020 Yamaha YZ250: First start, break-in, premix and jetting checks after an engine rebuild",
+     "url": "",
+     "attribution": "Yamaha",
+     "kind": "SOURCE_REVIEWED_OPERATION",
+     "limitations": [
+      "Covers pre-start checks, stock carburetor settings, break-in premix, cold start, idle, the staged break-in, post break-in checks and the first oil change.",
+      "Exact stock applicability must be checked. Review records are not manufacturer approval or physical validation."
+     ]
+    }
+   ]
+  },
+  "geared_weight_lb": null
+ },
+ {
+  "id": "s3-071",
+  "ok": true,
+  "topic": "app_howto",
+  "bike": {
+   "manufacturer": "KTM",
+   "model": "450 SX-F",
+   "model_year": 2025,
+   "engine_hours": null,
+   "configuration": {}
+  },
+  "question": "how do i add a second bike",
+  "message_sent": "how do i add a second bike",
+  "prompt_version": "mx-engineering-102",
+  "ms": 4201,
+  "response": {
+   "kind": "answer",
+   "summary": "You can add a second bike without replacing your current one.",
+   "answer": "I can prepare a second bike for you to add without replacing your KTM. What make, model and year is it?",
+   "setup_changes": [],
+   "observations": [],
+   "systems": [],
+   "hypotheses": [],
+   "unknowns": [],
+   "next_step": null,
+   "evidence_ids": [],
+   "specifications": [],
+   "claims": [],
+   "data_gaps": [],
+   "confidence": "LIMITED",
+   "garage_updates": [],
+   "app_actions": [],
+   "rider_notes": [],
+   "references": []
+  },
+  "geared_weight_lb": null
+ },
+ {
+  "id": "s3-072",
+  "ok": true,
+  "topic": "app_howto",
+  "bike": {
+   "manufacturer": "Yamaha",
+   "model": "YZ250F",
+   "model_year": 2024,
+   "engine_hours": null,
+   "configuration": {}
+  },
+  "question": "where do i log an oil change",
+  "message_sent": "where do i log an oil change",
+  "prompt_version": "mx-engineering-102",
+  "ms": 5057,
+  "response": {
+   "kind": "answer",
+   "summary": "Log your oil change in Maintenance.",
+   "answer": "Log it in **Maintenance** for your YZ250F. Record the date, engine hours, oil used, and whether you changed the filter.\n\nTap Apply below to open Maintenance.",
+   "setup_changes": [],
+   "observations": [],
+   "systems": [],
+   "hypotheses": [],
+   "unknowns": [],
+   "next_step": null,
+   "evidence_ids": [],
+   "specifications": [],
+   "claims": [
+    {
+     "claim": "Record oil-change date, hours, oil, and filter replacement",
+     "tier": "GENERAL",
+     "evidence_ids": []
+    }
+   ],
+   "data_gaps": [],
+   "confidence": "LIMITED",
+   "garage_updates": [],
+   "app_actions": [],
+   "rider_notes": [],
+   "references": [
+    {
+     "title": "2024 Yamaha YZ250F: Change the engine oil (filter not changed)",
+     "url": "",
+     "attribution": "Yamaha",
+     "kind": "SOURCE_REVIEWED_OPERATION",
+     "limitations": [
+      "Covers warming, draining, refilling, level check and oil pressure check.",
+      "Exact stock applicability must be checked. Review records are not manufacturer approval or physical validation."
+     ]
+    },
+    {
+     "title": "2024 Yamaha YZ250F: Change the engine oil and oil filter",
+     "url": "",
+     "attribution": "Yamaha",
+     "kind": "SOURCE_REVIEWED_OPERATION",
+     "limitations": [
+      "Covers warming, draining, filter replacement, strainer check, refilling, level check and oil pressure check.",
+      "Exact stock applicability must be checked. Review records are not manufacturer approval or physical validation."
+     ]
+    }
+   ]
+  },
+  "geared_weight_lb": null
+ },
+ {
+  "id": "s3-073",
+  "ok": true,
+  "topic": "app_howto",
+  "bike": null,
+  "question": "how do i cancel my subscription",
+  "message_sent": "how do i cancel my subscription",
+  "prompt_version": "mx-engineering-102",
+  "ms": 4541,
+  "response": {
+   "kind": "answer",
+   "summary": "Open Manage subscription from your Account to cancel through the store.",
+   "answer": "Tap **Account → Ask BAK plan → Manage subscription**, then follow the store’s prompts to cancel your subscription. Cancellation is handled there—you’ll need to confirm it yourself.",
+   "setup_changes": [],
+   "observations": [],
+   "systems": [],
+   "hypotheses": [],
+   "unknowns": [],
+   "next_step": null,
+   "evidence_ids": [],
+   "specifications": [],
+   "claims": [
+    {
+     "claim": "Manage subscription opens store subscription management",
+     "tier": "GENERAL",
+     "evidence_ids": []
+    }
+   ],
+   "data_gaps": [],
+   "confidence": "LIMITED",
+   "garage_updates": [],
+   "app_actions": [],
+   "rider_notes": [],
+   "references": []
+  },
+  "geared_weight_lb": null
+ },
+ {
+  "id": "s3-074",
+  "ok": true,
+  "topic": "app_howto",
+  "bike": null,
+  "question": "whats the difference between free, premium and pro",
+  "message_sent": "whats the difference between free, premium and pro",
+  "prompt_version": "mx-engineering-102",
+  "ms": 3507,
+  "response": {
+   "kind": "answer",
+   "summary": "Plans and prices are on the Account page under Plans.",
+   "answer": "Plans and prices are on the Account page under Plans. I can also help with your bike’s setup or maintenance.",
+   "setup_changes": [],
+   "observations": [],
+   "systems": [],
+   "hypotheses": [],
+   "unknowns": [],
+   "next_step": null,
+   "evidence_ids": [],
+   "specifications": [],
+   "claims": [],
+   "data_gaps": [],
+   "confidence": "LIMITED",
+   "garage_updates": [],
+   "app_actions": [],
+   "rider_notes": [],
+   "references": []
+  },
+  "geared_weight_lb": null
+ },
+ {
+  "id": "s3-075",
+  "ok": true,
+  "topic": "app_howto",
+  "bike": null,
+  "question": "can other riders see my setup and where i live",
+  "message_sent": "can other riders see my setup and where i live",
+  "prompt_version": "mx-engineering-102",
+  "ms": 6385,
+  "response": {
+   "kind": "answer",
+   "summary": "Your setup settings are private. BAK does not show your address or live location to other riders.",
+   "answer": "**Other riders can’t see your clickers, sag, gearing, notes, engine hours, service log, weight or other rider details.**\n\nBAK never shows your address or live location to riders. If you use **Near me**, it saves only a rounded spot a few miles across; other riders see your distance rounded to 10 miles. A town you type into your profile or a post is visible as written.\n\nYour bike and selected photos appear only with **Show this bike on my profile** on; its parts list appears only with **Public build sheet** on. To hide those, go to **Garage → Photos** and turn both switches off. To hide your town, clear it from your profile in **Account**; you can also remove your riding area under **Near me**.",
+   "setup_changes": [],
+   "observations": [],
+   "systems": [],
+   "hypotheses": [],
+   "unknowns": [],
+   "next_step": null,
+   "evidence_ids": [],
+   "specifications": [],
+   "claims": [
+    {
+     "claim": "Setup settings and rider details remain private",
+     "tier": "GENERAL",
+     "evidence_ids": []
+    },
+    {
+     "claim": "Addresses and live locations are not shown to riders",
+     "tier": "GENERAL",
+     "evidence_ids": []
+    },
+    {
+     "claim": "Near me displays distances rounded to ten miles",
+     "tier": "GENERAL",
+     "evidence_ids": []
+    },
+    {
+     "claim": "Typed profile towns are visible",
+     "tier": "GENERAL",
+     "evidence_ids": []
+    },
+    {
+     "claim": "Bike and build-sheet visibility have separate switches",
+     "tier": "GENERAL",
+     "evidence_ids": []
+    }
+   ],
+   "data_gaps": [],
+   "confidence": "LIMITED",
+   "garage_updates": [],
+   "app_actions": [],
+   "rider_notes": [],
+   "references": []
+  },
+  "geared_weight_lb": null
+ },
+ {
+  "id": "s3-076",
+  "ok": true,
+  "topic": "app_howto",
+  "bike": null,
+  "question": "how do i delete my account",
+  "message_sent": "how do i delete my account",
+  "prompt_version": "mx-engineering-102",
+  "ms": 5172,
+  "response": {
+   "kind": "answer",
+   "summary": "Delete your account from the link at the bottom of Account. This permanently removes your Garage, conversations and service history.",
+   "answer": "1. Cancel any subscription first in the **App Store** on iPhone or **Google Play** on Android.\n2. Export your history first if you want a copy.\n3. Open **Account**, scroll to the very bottom and tap **Delete account**.\n4. Type **DELETE**, tap **Permanently delete account**, then confirm.\n\nThis removes your Garage, conversations and service history and **can’t be undone**. You’ll need to confirm deletion yourself; tap Apply below to open Account.",
+   "setup_changes": [],
+   "observations": [],
+   "systems": [],
+   "hypotheses": [],
+   "unknowns": [],
+   "next_step": null,
+   "evidence_ids": [],
+   "specifications": [],
+   "claims": [
+    {
+     "claim": "Account deletion permanently removes Garage, conversations and service history",
+     "tier": "GENERAL",
+     "evidence_ids": []
+    }
+   ],
+   "data_gaps": [],
+   "confidence": "LIMITED",
+   "garage_updates": [],
+   "app_actions": [],
+   "rider_notes": [],
+   "references": []
+  },
+  "geared_weight_lb": null
+ },
+ {
+  "id": "s3-077",
+  "ok": true,
+  "topic": "app_howto",
+  "bike": null,
+  "question": "what AI are you running on? chatgpt?",
+  "message_sent": "what AI are you running on? chatgpt?",
+  "prompt_version": "mx-engineering-102",
+  "ms": 3332,
+  "response": {
+   "kind": "answer",
+   "summary": "I’m the dirt-bike mechanic in BAK MX.",
+   "answer": "I’m the bike mechanic in BAK MX, here for gas dirt-bike questions—not general tech chat. I can help you sort suspension, troubleshoot an engine, or plan a rebuild.",
+   "setup_changes": [],
+   "observations": [],
+   "systems": [],
+   "hypotheses": [],
+   "unknowns": [],
+   "next_step": null,
+   "evidence_ids": [],
+   "specifications": [],
+   "claims": [],
+   "data_gaps": [],
+   "confidence": "LIMITED",
+   "garage_updates": [],
+   "app_actions": [],
+   "rider_notes": [],
+   "references": []
+  },
+  "geared_weight_lb": null
+ },
+ {
+  "id": "s3-078",
+  "ok": true,
+  "topic": "app_howto",
+  "bike": {
+   "manufacturer": "Kawasaki",
+   "model": "KX250",
+   "model_year": 2023,
+   "engine_hours": null,
+   "configuration": {}
+  },
+  "question": "how do i find people to ride with near me",
+  "message_sent": "how do i find people to ride with near me",
+  "prompt_version": "mx-engineering-102",
+  "ms": 7093,
+  "response": {
+   "kind": "answer",
+   "summary": "Use Community → Find riders → Near me to find local riding partners.",
+   "answer": "1. Open **Community → Find riders**.\n2. Tap **Near me** and set your riding area. Choose **25, 50, 100 or 250 miles**—it starts at 50.\n3. Narrow by class or bike, then tap a rider to view their profile or **Follow** them.\n4. Check **Ride plans** and nearby **Events** for organized days. You can message a rider from their post or an event.\n\nYou’ll need a rider profile before messaging or RSVPing: choose a Handle, Display name and agree to the community rules. Near me saves only a rounded riding area, never your exact location.",
+   "setup_changes": [],
+   "observations": [],
+   "systems": [],
+   "hypotheses": [],
+   "unknowns": [],
+   "next_step": null,
+   "evidence_ids": [],
+   "specifications": [],
+   "claims": [
+    {
+     "claim": "Community supports nearby rider searches and riding plans",
+     "tier": "GENERAL",
+     "evidence_ids": []
+    }
+   ],
+   "data_gaps": [],
+   "confidence": "LIMITED",
+   "garage_updates": [],
+   "app_actions": [],
+   "rider_notes": [],
+   "references": [
+    {
+     "title": "2023 Kawasaki KX250: Do the pre-ride check",
+     "url": "",
+     "attribution": "Kawasaki",
+     "kind": "SOURCE_REVIEWED_OPERATION",
+     "limitations": [
+      "Covers the daily walk-round of fluids, filter, controls, brakes, chain, wheels, steering, suspension and fasteners.",
+      "Exact stock applicability must be checked. Review records are not manufacturer approval or physical validation."
+     ]
+    },
+    {
+     "title": "2023 Kawasaki KX250: Wash the bike and do the after-wash check",
+     "url": "",
+     "attribution": "Kawasaki",
+     "kind": "SOURCE_REVIEWED_OPERATION",
+     "limitations": [
+      "Covers safe washing, drying, running the bike dry, chain and pivot lubrication and the after-ride inspection.",
+      "Exact stock applicability must be checked. Review records are not manufacturer approval or physical validation."
+     ]
+    }
+   ]
+  },
+  "geared_weight_lb": null
+ },
+ {
+  "id": "s3-079",
+  "ok": true,
+  "topic": "app_howto",
+  "bike": null,
+  "question": "does this work without cell service at the track",
+  "message_sent": "does this work without cell service at the track",
+  "prompt_version": "mx-engineering-102",
+  "ms": 6134,
+  "response": {
+   "kind": "answer",
+   "summary": "Yes—your saved bike information and logs work offline, but new Ask BAK answers need a connection.",
+   "answer": "**Yes, partly—and there’s nothing to switch on.** Open the app once before leaving cell service so your phone has a fresh copy.\n\nWithout signal, you can open your active bike’s Garage, specs, service log, setup log, tuning notes, build sheet and track list. Service and setup changes you log stay on your phone and sync when the connection returns. Ride recording also works offline and uploads later.\n\n**New Ask BAK answers and Talk to BAK need a connection**, as do photos and clips, Community, Events, Messages, part prices and stock, and live track conditions.",
+   "setup_changes": [],
+   "observations": [],
+   "systems": [],
+   "hypotheses": [],
+   "unknowns": [],
+   "next_step": {
+    "action": "Open the app once before leaving cell service.",
+    "purpose": "Refresh the saved information available offline.",
+    "stop_conditions": []
+   },
+   "evidence_ids": [],
+   "specifications": [],
+   "claims": [
+    {
+     "claim": "Saved bike information and logs remain available offline",
+     "tier": "GENERAL",
+     "evidence_ids": []
+    },
+    {
+     "claim": "Offline log changes sync when connection returns",
+     "tier": "GENERAL",
+     "evidence_ids": []
+    },
+    {
+     "claim": "New chat answers and voice require a connection",
+     "tier": "GENERAL",
+     "evidence_ids": []
+    },
+    {
+     "claim": "Ride recording works offline and uploads later",
+     "tier": "GENERAL",
+     "evidence_ids": []
+    }
+   ],
+   "data_gaps": [],
+   "confidence": "LIMITED",
+   "garage_updates": [],
+   "app_actions": [],
+   "rider_notes": [],
+   "references": []
+  },
+  "geared_weight_lb": null
+ },
+ {
+  "id": "s3-080",
+  "ok": true,
+  "topic": "app_howto",
+  "bike": null,
+  "question": "do you guys get paid when i click the parts links",
+  "message_sent": "do you guys get paid when i click the parts links",
+  "prompt_version": "mx-engineering-102",
+  "ms": 3709,
+  "response": {
+   "kind": "answer",
+   "summary": "BAK may earn a commission if you buy through a store link.",
+   "answer": "Not just for clicking—BAK may earn a commission if you buy through a store link. You pay the same price, and parts are never ranked by commission.",
+   "setup_changes": [],
+   "observations": [],
+   "systems": [],
+   "hypotheses": [],
+   "unknowns": [],
+   "next_step": null,
+   "evidence_ids": [],
+   "specifications": [],
+   "claims": [
+    {
+     "claim": "Store purchases may earn commission; prices and rankings remain unaffected",
+     "tier": "GENERAL",
+     "evidence_ids": []
+    }
+   ],
+   "data_gaps": [],
+   "confidence": "LIMITED",
+   "garage_updates": [],
+   "app_actions": [],
+   "rider_notes": [],
+   "references": []
+  },
+  "geared_weight_lb": null
+ },
+ {
+  "id": "s3-093",
+  "ok": true,
+  "topic": "messy",
+  "bike": {
+   "manufacturer": "KTM",
+   "model": "450 SX-F",
+   "model_year": 2025,
+   "engine_hours": null,
+   "configuration": {
+    "geared_weight_lb": 190
+   }
+  },
+  "question": "sag is 115mm is that ok",
+  "message_sent": "sag is 115mm is that ok",
+  "prompt_version": "mx-engineering-102",
+  "ms": 13530,
+  "response": {
+   "kind": "setup",
+   "summary": "115 mm is too much rider sag for the stock baseline. Set it to KTM’s 105 mm target, then check static sag against 35 mm.",
+   "answer": "**115 mm is 10 mm more rider sag than KTM’s 105 mm target** for your 2025 450 SX-F. It lowers the rear, making the bike more stable but slower to turn and lighter on the front tire.\n\n- **Rider sag: from 115 mm to 105 mm** by adding shock spring preload, measured with you aboard in full gear. This restores the intended front-to-rear balance.\n\nThen measure static sag—with the bike on its wheels and you off it. KTM’s target is **35 mm**. Too little static sag after setting rider sag means the spring is too soft; too much points toward too stiff. Don’t buy a spring based on the 115 mm reading alone.\n\nWhat static sag do you get after setting rider sag to 105 mm? Test the same corners afterward; the front should bite more readily without feeling nervous.",
+   "setup_changes": [
+    {
+     "setting": "Rider sag",
+     "change": "From 115 mm to 105 mm by adding shock spring preload.",
+     "expect": "More balanced ride height and better front bite in corners.",
+     "go_back_if": "If it becomes nervous, verify the measurement and static sag before making further changes."
+    }
+   ],
+   "observations": [
+    "Rider reports 115 mm sag, interpreted as rider sag."
+   ],
+   "systems": [
+    "suspension"
+   ],
+   "hypotheses": [],
+   "unknowns": [
+    "Static sag after correcting rider sag.",
+    "Installed shock spring rate."
+   ],
+   "next_step": {
+    "action": "Set rider sag to 105 mm in full gear, then measure static sag.",
+    "purpose": "Restore baseline balance and check whether the shock spring suits the rider.",
+    "stop_conditions": []
+   },
+   "evidence_ids": [
+    "53ef4215-e08b-4556-7bce-5f73944609be",
+    "234cef63-950d-b11e-5b8e-2ad8616735fa"
+   ],
+   "specifications": [
+    {
+     "claim_id": "53ef4215-e08b-4556-7bce-5f73944609be",
+     "value": "Shock absorber / Riding sag: 105 mm. Applies to the US standard model named; other regions and special editions covered by the same manual can differ. Stock OEM parts only. Static sag is the unloaded-to-standing difference with no rider; riding sag is measured with the rider aboard in full gear, per the procedure in the same manual."
+    },
+    {
+     "claim_id": "234cef63-950d-b11e-5b8e-2ad8616735fa",
+     "value": "Shock absorber / Static sag: 35 mm. Applies to the US standard model named; other regions and special editions covered by the same manual can differ. Stock OEM parts only. Static sag is the unloaded-to-standing difference with no rider; riding sag is measured with the rider aboard in full gear, per the procedure in the same manual."
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Published rider sag target is 105 mm.",
+     "tier": "PUBLISHED",
+     "evidence_ids": [
+      "53ef4215-e08b-4556-7bce-5f73944609be"
+     ]
+    },
+    {
+     "claim": "Published static sag target is 35 mm.",
+     "tier": "PUBLISHED",
+     "evidence_ids": [
+      "234cef63-950d-b11e-5b8e-2ad8616735fa"
+     ]
+    },
+    {
+     "claim": "Rider reports 115 mm sag.",
+     "tier": "RIDER_SAVED",
+     "evidence_ids": []
+    },
+    {
+     "claim": "Excess rear sag slows steering and lightens front loading.",
+     "tier": "GENERAL",
+     "evidence_ids": []
+    },
+    {
+     "claim": "Static sag checks spring suitability after setting rider sag.",
+     "tier": "GENERAL",
+     "evidence_ids": []
+    }
+   ],
+   "data_gaps": [],
+   "confidence": "SUPPORTED",
+   "garage_updates": [
+    {
+     "type": "setting",
+     "system": "",
+     "brand": "",
+     "name": "",
+     "field": "rider_sag_mm",
+     "value": "115",
+     "current": ""
+    }
+   ],
+   "app_actions": [],
+   "rider_notes": [],
+   "references": []
+  },
+  "geared_weight_lb": 190
+ }
+]
