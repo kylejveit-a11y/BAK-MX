@@ -3,6 +3,7 @@
 export type SocialLink={label:string;url:string;detail:string};
 const ALL:SocialLink[]=[
  {label:'Instagram',url:'https://www.instagram.com/mx.bak/',detail:'@mx.bak'},
- {label:'Facebook',url:'',detail:'BAK MX'},
+ // Kyle's share link for the page (2026-12-03), without its tracking parameter. Swap for the page's own address when known.
+ {label:'Facebook',url:'https://www.facebook.com/share/1HbCErGKFp/',detail:'BAK MX'},
 ];
 export const SOCIAL_LINKS:SocialLink[]=ALL.filter(s=>/^https:\/\//.test(s.url));
