@@ -130,7 +130,8 @@ export async function handleRiderSurfaces(req:Request,url:URL,path:string,method
   return json(await withAvatars(((data??[]) as Row[]).map(r=>({...r,followers:Number(r.followers)||0,following:r.following===true,miles:typeof r.miles==='number'?r.miles:null}))));
  }
  // ---- Riding area, for Near me. The phone's position is rounded here and only the rounded spot is kept.
- if(path==='/api/riding-area'){
+ // GET with ?id= is a Where to Ride place page (server/where-to-ride.ts), an older address that shares this path: leave it alone.
+ if(path==='/api/riding-area'&&!(method==='GET'&&url.searchParams.get('id'))){
   if(method==='GET')return json({set:await hasArea(db,owner),radii:NEAR_RADII,default_miles:NEAR_DEFAULT});
   if(method==='PUT'){
    const at=z.object({lat:z.number().min(-90).max(90),lng:z.number().min(-180).max(180)}).strict().parse(await readJson(req));

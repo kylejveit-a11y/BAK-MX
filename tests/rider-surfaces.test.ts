@@ -81,3 +81,13 @@ test('event host line: zero counts are left out, past events show no counts',()=
  assert.equal(eventHostLine('Kyle',{going_count:0,interested_count:2}),'Hosted by Kyle · 2 interested');
  assert.equal(eventHostLine('Kyle',{going_count:3,interested_count:2},true),'Hosted by Kyle');
 });
+test('a Where to Ride place page request is left for its own handler, not answered as the Near me setting',async()=>{
+ // Both features use /api/riding-area. With ?id= it is a place page; without, the rider's Near me area. Answering the
+ // first as the second sent place pages a reply with no place in it, and every track page failed to draw (Dec 2-4, 2026).
+ const {db}=fakeDb({});
+ const place=request('GET','/api/riding-area?id=74mx-at-the-rkc');
+ assert.equal(await handleRiderSurfaces(place.req,place.url,'/api/riding-area','GET',db,owner),null);
+ const near=request('GET','/api/riding-area');
+ const r=await handleRiderSurfaces(near.req,near.url,'/api/riding-area','GET',db,owner);
+ assert.ok(r);assert.equal(typeof (await r!.json()).set,'boolean');
+});
