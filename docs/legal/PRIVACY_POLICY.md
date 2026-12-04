@@ -1,6 +1,6 @@
 # BAK MX Privacy Policy
 
-Effective date: December 1, 2026
+Effective date: December 3, 2026
 
 BAK MX is operated by Kyle Veit, Tarpon Springs, Florida, USA ("BAK MX", "we", "us"). This policy explains what we collect
 when you use the BAK MX app for iPhone and Android and the website at bakmx.com, how we use it, and the choices you have.
@@ -57,8 +57,15 @@ deleted with your account.
 and your question and credit balance. App Store and Google Play purchases are processed by Apple or Google and managed through RevenueCat; web purchases
 are processed by Stripe. We never receive or store your card number.
 
-We do not use advertising SDKs, do not track you across other companies' apps or websites, and do not sell or rent personal
-information. The app does not access your contacts, and uses your location only as described above. It opens your camera or photo library only when you choose
+**Ad measurement.** BAK MX advertises on Meta (Facebook and Instagram), Apple and Google. So we can tell which of our ads
+worked, the iPhone and Android app includes Meta's measurement software, which tells Meta when the app is installed and
+opened, when a new account is created, and when a subscription starts, together with your phone's advertising identifier
+where you allow it and basic device details (model, system version, app version). On iPhone the app asks first with Apple's
+"Allow tracking" prompt; if you choose not to allow it, Meta receives only Apple's anonymous install counts. On Android you
+can reset or delete the advertising ID in your phone's settings. Nothing about your bikes, rides, location, questions,
+messages or photos is sent, and the price you paid is not sent.
+
+We do not show ads inside BAK MX and do not sell or rent personal information. The app does not access your contacts, and uses your location only as described above. It opens your camera or photo library only when you choose
 to add a photo, and uses the microphone only while a voice conversation or workshop mode you started is running.
 
 ## How we use it
@@ -80,7 +87,7 @@ for you to tap Post. That data is not used to train the provider's models.
 ## Who we share it with
 
 Service providers that run BAK MX for us, only as needed: Supabase (database, file storage and sign-in), Vercel (hosting),
-OpenAI (writing Ask BAK answers, voice conversations you start and photo edits you ask for), RevenueCat, Apple and Google (App Store and Google Play purchases) and Stripe (web purchases). Other riders see what
+OpenAI (writing Ask BAK answers, voice conversations you start and photo edits you ask for), RevenueCat, Apple and Google (App Store and Google Play purchases), Stripe (web purchases) and Meta (ad measurement in the app, as described above). Other riders see what
 you post in the community (profile, posts, comments, events) and the messages you send them. We may disclose information when
 the law requires it or to protect riders and the service.
 
