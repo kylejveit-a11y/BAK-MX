@@ -14,3 +14,13 @@ export function detailCount(r:{hypotheses?:unknown[];unknowns?:unknown[];specifi
  if(!r)return 0;
  return [r.hypotheses,r.unknowns,r.specifications,r.references,r.claims].filter(x=>!!x?.length).length;
 }
+/** Saved chats in the groups the Chats sheet shows, newest first: Today, Yesterday, This week, Earlier. Empty groups are left out. */
+export function groupChats<T extends {updated_at:string}>(chats:T[],now=new Date()):{label:string;chats:T[]}[]{
+ const day=(d:Date)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime(),today=day(now),DAY=86400000;
+ const groups:[string,T[]][]=[['Today',[]],['Yesterday',[]],['This week',[]],['Earlier',[]]];
+ for(const c of [...chats].sort((a,b)=>b.updated_at.localeCompare(a.updated_at))){
+  const t=new Date(c.updated_at),age=Number.isNaN(t.getTime())?Infinity:Math.round((today-day(t))/DAY);
+  groups[age<=0?0:age===1?1:age<7?2:3][1].push(c);
+ }
+ return groups.filter(g=>g[1].length).map(([label,list])=>({label,chats:list}));
+}
