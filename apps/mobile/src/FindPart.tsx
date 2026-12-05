@@ -77,7 +77,7 @@ function ProductCard({p,saved,onSave,busy}:{p:FoundPart;saved:boolean;onSave:()=
  return <View style={[{borderRadius:16},raisedLift]}><RaisedFace radius={16}/>
   <Pressable haptic="tap" accessibilityRole="button" accessibilityState={{expanded:open}} accessibilityLabel={`${p.brand}. ${p.name}${p.price_from!==undefined?`, ${priced>1?'from ':''}${money(p.price_from)}`:''}. ${open?'Hides':'Shows'} the stores and details`} onPress={()=>setOpen(!open)}
    style={({pressed})=>({flexDirection:'row',alignItems:'center',gap:12,padding:12,opacity:pressed?0.8:1})}>
-   {p.image?<StorePhoto uri={p.image} size={60}/>:<View style={{width:60,height:60,borderRadius:10,backgroundColor:'#12151b',alignItems:'center',justifyContent:'center'}}><Icon name="wrench" size={22} color="#4b5260"/></View>}
+   {p.image?<StorePhoto uri={p.image} size={60}/>:<View style={{width:60,height:60,borderRadius:10,backgroundColor:'#12151b',alignItems:'center',justifyContent:'center'}}><Icon name="thandle" size={22} color="#4b5260"/></View>}
    <View style={{flex:1,gap:2}}>
     <Text numberOfLines={1} style={{color:'#a9c6f7',fontSize:12.5,fontWeight:'800',letterSpacing:0.2}}>{p.brand}</Text>
     <Text numberOfLines={open?4:2} style={{color:colors.text,fontSize:15,lineHeight:20,fontWeight:'700'}}>{p.name}</Text>

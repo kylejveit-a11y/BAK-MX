@@ -694,7 +694,7 @@ function ChatForBike({route,navigation}:BottomTabScreenProps<Tabs,'Ask BAK'>){
   {!!bike&&<ChatMenuSheet visible={menuOpen} onClose={()=>setMenuOpen(false)} race={fast} onRace={on=>setFastPick({day:new Date().toDateString(),on})} items={[
    {key:'photo',icon:'camera',title:'Photo or riding clip',detail:'BAK reads the bike, the part or your riding',disabled:busy||attached.length>=4||!!clip||!!uploading,onPress:()=>void attach()},
    {key:'triage',icon:'pulse',title:'Handling problem?',detail:'Answer a few taps and BAK writes it up',disabled:busy||!!job.run,onPress:()=>setTriage(true)},
-   {key:'job',icon:'wrench',title:'Guided job',detail:'One step at a time in the Workshop',onPress:()=>navigation.navigate('Workshop')},
+   {key:'job',icon:'thandle',title:'Guided job',detail:'One step at a time in the Workshop',onPress:()=>navigation.navigate('Workshop')},
    {key:'notes',icon:'notes',title:'Tuning notes',detail:'What you saved for this bike',onPress:()=>navigation.navigate('Garage',{open:'notes',token:randomUUID()})},
    {key:'new',icon:'compose',title:'New chat',detail:'Earlier chats stay under Chats',disabled:busy||blank,onPress:newChat}]}/>}
   {!!bike&&<ChatsSheet visible={chatsOpen} onClose={()=>setChatsOpen(false)} chats={threads} current={id} bikeLabel={`${bike.model_year} ${bike.manufacturer} ${bike.model}`} onOpen={openThread} onNew={newChat}

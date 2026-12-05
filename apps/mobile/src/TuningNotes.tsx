@@ -61,8 +61,8 @@ export async function shareNote(note:Parameters<typeof shareText>[0]&{bike_label
 }
 
 const a=StyleSheet.create({row:{flexDirection:'row',flexWrap:'wrap',alignItems:'center',gap:8,paddingTop:4},action:{flexDirection:'row',alignItems:'center',gap:6,height:34,paddingHorizontal:12,borderRadius:17,borderWidth:1,borderColor:'#2a2f39',backgroundColor:'rgba(255,255,255,0.03)'},text:{color:'#c9cfd9',fontSize:13.5,fontWeight:'600'}});
-function Action({icon,title,onPress,disabled,done,accessibilityLabel}:{icon:Parameters<typeof Icon>[0]['name'];title:string;onPress?:()=>void;disabled?:boolean;done?:boolean;accessibilityLabel?:string}){
- return <Pressable haptic="tap" accessibilityRole="button" accessibilityLabel={accessibilityLabel??title} accessibilityState={{disabled:!!disabled||done}} disabled={disabled||done||!onPress} onPress={onPress} style={({pressed})=>[a.action,done&&{borderColor:'transparent'},{opacity:disabled?0.45:pressed?0.6:1}]}><Icon name={icon} size={15} color={done?'#bfe3c8':'#b2b9c4'}/><Text style={[a.text,done&&{color:'#bfe3c8'}]}>{title}</Text></Pressable>;
+function Action({icon,title,onPress,disabled,done,accessibilityLabel,iconOnly}:{icon:Parameters<typeof Icon>[0]['name'];title:string;onPress?:()=>void;disabled?:boolean;done?:boolean;accessibilityLabel?:string;/** a round key with no words, so the answer's actions stay on one line */iconOnly?:boolean}){
+ return <Pressable haptic="tap" accessibilityRole="button" accessibilityLabel={accessibilityLabel??title} accessibilityState={{disabled:!!disabled||done}} disabled={disabled||done||!onPress} onPress={onPress} style={({pressed})=>[a.action,iconOnly&&{width:34,paddingHorizontal:0,justifyContent:'center'},done&&{borderColor:'transparent'},{opacity:disabled?0.45:pressed?0.6:1}]}><Icon name={icon} size={iconOnly?16:15} color={done?'#bfe3c8':'#b2b9c4'}/>{!iconOnly&&<Text style={[a.text,done&&{color:'#bfe3c8'}]}>{title}</Text>}</Pressable>;
 }
 
 // ------------------------------------------------------------------ under a BAK answer
@@ -76,8 +76,8 @@ export function AnswerNoteBar({bike,message,question,notes,extra}:{bike?:Bike;me
  return <View style={{gap:6}}>
   <View style={a.row}>
    {bike&&notes&&(saved?<Action icon="check" title="Saved" accessibilityLabel="Saved to bike" done/>:<Action icon="notes" title={busy?'Saving…':'Save to bike'} disabled={busy} onPress={()=>void save()}/>)}
-   <Action icon="notes" title="Copy" accessibilityLabel="Copy this answer" onPress={()=>copyText([message.response?.summary,message.response?.answer].filter(Boolean).join('\n\n').replace(/[*_`#]/g,''),'Answer copied')}/>
-   <Action icon="share" title="Share" onPress={()=>void shareNote(saved??draft).catch(e=>setError(errorText(e)))}/>
+   <Action iconOnly icon="document" title="Copy" accessibilityLabel="Copy this answer" onPress={()=>copyText([message.response?.summary,message.response?.answer].filter(Boolean).join('\n\n').replace(/[*_`#]/g,''),'Answer copied')}/>
+   <Action iconOnly icon="share" title="Share" accessibilityLabel="Share this answer" onPress={()=>void shareNote(saved??draft).catch(e=>setError(errorText(e)))}/>
    {extra}
   </View>
   {!!error&&<Text style={{color:'#ffb4ae',fontSize:13}}>{error}</Text>}

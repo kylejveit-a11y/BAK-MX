@@ -32,7 +32,7 @@ export function ChatMenuSheet({visible,onClose,items,race,onRace}:{visible:boole
     </Pressable>)}
     <View style={{minHeight:58,flexDirection:'row',alignItems:'center',gap:14,paddingHorizontal:10,borderTopWidth:StyleSheet.hairlineWidth,borderTopColor:'rgba(255,255,255,0.07)'}}>
      <View style={{width:38,height:38,borderRadius:12,alignItems:'center',justifyContent:'center',backgroundColor:race?tint(0.2):'#1a1f29'}}><Icon name="bolt" size={20} color={race?colors.accent:'#d5dbe6'}/></View>
-     <View style={{flex:1,gap:1}}><Text style={{color:colors.text,fontSize:16,fontWeight:'700'}}>Race mode</Text><Text numberOfLines={1} style={{color:SOFT,fontSize:13}}>Short answers: the one change to make</Text></View>
+     <View style={{flex:1,gap:1}}><Text style={{color:colors.text,fontSize:16,fontWeight:'700'}}>Race mode</Text><Text numberOfLines={1} style={{color:SOFT,fontSize:13}}>Short, fast answers</Text></View>
      <Switch value={race} onValueChange={onRace} accessibilityLabel="Race mode: short, fast answers"/>
     </View>
    </View>
@@ -67,7 +67,7 @@ export function ChatsSheet({visible,onClose,chats,current,bikeLabel,onOpen,onNew
      <Text accessibilityRole="header" style={{color:'#8b93a0',fontSize:12.5,fontWeight:'700',letterSpacing:0.4,paddingBottom:4}}>{g.label}</Text>
      {g.chats.map((c,i)=>{const on=c.id===current;return <View key={c.id} style={{flexDirection:'row',alignItems:'center',borderTopWidth:i?StyleSheet.hairlineWidth:0,borderTopColor:'rgba(255,255,255,0.08)'}}>
       <Pressable haptic="select" accessibilityRole="button" accessibilityState={{selected:on}} accessibilityLabel={`${chatTopic(c.title,c.mode)}. ${c.title}${on?'. Open now':''}`} onPress={()=>{close();if(!on)onOpen(c.id);}} style={({pressed})=>({flex:1,minHeight:58,justifyContent:'center',gap:2,paddingVertical:8,opacity:pressed?0.65:1})}>
-       <Text numberOfLines={1} style={{color:on?colors.accent:'#a9c6f7',fontSize:12.5,fontWeight:'800'}}>{chatTopic(c.title,c.mode)}{on?' · open now':''}</Text>
+       <Text numberOfLines={1} style={{color:on?colors.accent:SOFT,fontSize:12.5,fontWeight:'700'}}>{chatTopic(c.title,c.mode)}{on?' · open now':''}</Text>
        <Text numberOfLines={1} style={{color:colors.text,fontSize:16,fontWeight:on?'700':'500'}}>{c.title}</Text>
       </Pressable>
       <Pressable accessibilityRole="button" accessibilityLabel={`More for ${c.title}`} hitSlop={10} onPress={()=>confirmDelete(c)} style={({pressed})=>({width:40,height:44,alignItems:'center',justifyContent:'center',opacity:pressed?0.5:1})}><Icon name="more" size={20} color="#7f8794"/></Pressable>

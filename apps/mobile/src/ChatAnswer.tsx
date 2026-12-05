@@ -48,7 +48,7 @@ export function FollowUps({items,onPick}:{items:string[];onPick:(text:string)=>v
  if(!items.length)return null;
  return <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:8,paddingRight:8}}>
   {items.map(t=><Pressable key={t} haptic="select" accessibilityRole="button" accessibilityLabel={`Ask: ${t}`} accessibilityHint="Puts this in the message box" onPress={()=>onPick(t)}
-   style={({pressed})=>({height:36,paddingHorizontal:14,borderRadius:18,justifyContent:'center',backgroundColor:pressed?'#1a2233':'#121722',borderWidth:1,borderColor:'#26304a'})}>
-   <Text style={{color:'#cfdaf2',fontSize:14,fontWeight:'600'}}>{t}</Text></Pressable>)}
+   style={({pressed})=>({height:36,paddingHorizontal:14,borderRadius:18,justifyContent:'center',backgroundColor:pressed?'#20242c':'#15181e',borderWidth:1,borderColor:'#2a2f39'})}>
+   <Text style={{color:'#dfe3ea',fontSize:14,fontWeight:'600'}}>{t}</Text></Pressable>)}
  </ScrollView>;
 }
