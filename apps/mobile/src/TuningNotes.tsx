@@ -66,7 +66,7 @@ function Action({icon,title,onPress,disabled,done,accessibilityLabel}:{icon:Para
 }
 
 // ------------------------------------------------------------------ under a BAK answer
-export function AnswerNoteBar({bike,message,question,notes}:{bike?:Bike;message:Message;question:string;notes?:BikeNotes}){
+export function AnswerNoteBar({bike,message,question,notes,extra}:{bike?:Bike;message:Message;question:string;notes?:BikeNotes;/** one more key at the end of the row (the answer's Details) */extra?:React.ReactNode}){
  const [busy,setBusy]=useState(false),[error,setError]=useState(''),[justSaved,setJustSaved]=useState<TuningNote|null>(null);const id=useRef(randomUUID());
  if(!message.response)return null;
  // The button turns to "Saved" the moment the save lands, whether or not the bike's note list has loaded yet.
@@ -78,6 +78,7 @@ export function AnswerNoteBar({bike,message,question,notes}:{bike?:Bike;message:
    {bike&&notes&&(saved?<Action icon="check" title="Saved" accessibilityLabel="Saved to bike" done/>:<Action icon="notes" title={busy?'Saving…':'Save to bike'} disabled={busy} onPress={()=>void save()}/>)}
    <Action icon="notes" title="Copy" accessibilityLabel="Copy this answer" onPress={()=>copyText([message.response?.summary,message.response?.answer].filter(Boolean).join('\n\n').replace(/[*_`#]/g,''),'Answer copied')}/>
    <Action icon="share" title="Share" onPress={()=>void shareNote(saved??draft).catch(e=>setError(errorText(e)))}/>
+   {extra}
   </View>
   {!!error&&<Text style={{color:'#ffb4ae',fontSize:13}}>{error}</Text>}
  </View>;
