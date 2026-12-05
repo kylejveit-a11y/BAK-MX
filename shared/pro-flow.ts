@@ -44,7 +44,7 @@ export function planComparison(env:Record<string,string|undefined>={}):Compariso
 }
 
 /** The Premium line under its (secondary) button. */
-export const PREMIUM_LINE=`${DEFAULT_DAILY.premium} Ask BAK questions a day for riders who tune every weekend. Clip coaching stays with Pro.`;
+export const PREMIUM_LINE=`${DEFAULT_DAILY.premium} Ask BAK questions a day, ${VOICE_MINUTES.premium} minutes of Talk to BAK and ${CLIPS_MONTHLY.premium} riding clips a month, for riders who tune every weekend.`;
 
 /** The subscription disclosure near the buttons (Apple 3.1.2). The price and period come from the store product, never from here. */
 export const RENEWAL_DISCLOSURE='Payment is charged to your App Store account when you confirm the purchase. The subscription renews automatically at the price and period shown unless you cancel at least 24 hours before the current period ends. Manage or cancel any time in your App Store subscriptions.';
@@ -111,3 +111,14 @@ export function composerNudge(u:UsageView|null):{key:string;text:string;action:'
  if(u.trial.remaining_sets===0&&u.credits>0)return {key:'last-set',text:'Last free set. Pro is unlimited.',action:'pro'};
  return null;
 }
+
+/** The upgrade shown at a moment of value, not at a wall (2026-12-05): right after a free rider's 3rd, 10th and 25th answer,
+ *  one quiet dismissible line under the composer. `answered` is how many answers this account has had on this phone.
+ *  Nothing for paying riders, nothing while a limit card or the set nudges have something to say (the caller draws those first). */
+export const VALUE_MILESTONES=[3,10,25];
+export function valueNudge(u:UsageView|null,answered:number):{key:string;text:string;action:'pro'}|null{
+ if(!u||u.tier!=='free'||!VALUE_MILESTONES.includes(answered))return null;
+ return {key:`value-${answered}`,text:`${answered} answers for your bike so far. Premium gives you ${DEFAULT_DAILY.premium} a day.`,action:'pro'};
+}
+/** The trial sentence that sits with the renewal disclosure when the store offers a free trial. The length and price are the store's. */
+export const trialDisclosure=(length:string)=>`New subscribers get ${length} free. If you do not cancel at least 24 hours before the trial ends, the subscription starts at the price shown.`;

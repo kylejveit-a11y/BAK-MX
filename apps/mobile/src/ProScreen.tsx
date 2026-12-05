@@ -8,12 +8,12 @@ import {ActivityIndicator,Linking,Platform,StyleSheet,Text,View} from 'react-nat
 import {useFocusEffect} from '@react-navigation/native';
 import type {PurchasesPackage} from 'react-native-purchases';
 import {TIER_LABEL,type Tier} from '../../../shared/plans';
-import {LAUNCH_OFFER,PREMIUM_LINE,priceInStore,PRIVACY_URL,PRO_EYEBROW,PRO_HEADLINE,PRO_SUBHEAD,renewalDisclosure,TERMS_URL,planComparison,proValueRows,type UsageView} from '../../../shared/pro-flow';
+import {LAUNCH_OFFER,PREMIUM_LINE,priceInStore,PRIVACY_URL,PRO_EYEBROW,PRO_HEADLINE,PRO_SUBHEAD,renewalDisclosure,TERMS_URL,planComparison,proValueRows,trialDisclosure,type UsageView} from '../../../shared/pro-flow';
 const STORE=Platform.OS==='android'?'google' as const:'apple' as const;
 import {userErrorText} from '../../../shared/user-error';
 import {api} from './api';
-import {offerings,purchase,restore} from './billing';
-import {priceLine,sortPackages} from './storePackages';
+import {offerings,purchase,restore,trialEligible} from './billing';
+import {freeTrialLength,priceLine,sortPackages,trialLine} from './storePackages';
 import {MetalPanel} from './MetalPanel';
 import {Pressable} from './Touch';
 import {BlueFace,Button,Icon,LinkAction,MetalMark,Notice,Page,blueLift,colors,onBlueText,type IconName} from './ui';
@@ -59,6 +59,10 @@ function Comparison({current}:{current:Tier}){
 
 export function ProScreen(){
  const [usage,setUsage]=useState<UsageView|null>(null),[packages,setPackages]=useState<PurchasesPackage[]|null>(null),[storeError,setStoreError]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false);
+ // Free trials: only what the store product carries, and only for a rider the store says can still have one.
+ const [trialOk,setTrialOk]=useState<Set<string>>(new Set());
+ useEffect(()=>{let live=true;const ids=(packages??[]).filter(p=>freeTrialLength(p)).map(p=>p.product.identifier);if(!ids.length){setTrialOk(new Set());return;}trialEligible(ids).then(s=>{if(live)setTrialOk(s);});return()=>{live=false;};},[packages]);
+ const trialOf=(p:PurchasesPackage)=>trialOk.has(p.product.identifier)?freeTrialLength(p):null;
  const loadUsage=useCallback(()=>{api<UsageView>('/api/usage').then(setUsage).catch(()=>{});},[]);
  const loadStore=useCallback(()=>{setStoreError('');offerings().then(p=>{setPackages(p);if(!p.length)setStoreError('Plans are not available from the store yet.');}).catch(e=>{setPackages([]);setStoreError(userErrorText(e,'The store could not be reached.'));});},[]);
  useFocusEffect(loadUsage);useEffect(loadStore,[loadStore]);
@@ -82,12 +86,12 @@ export function ProScreen(){
    {onPro&&<Notice text={beta?'You are on Pro for the launch offer. Thanks for riding with us.':'You are on Pro. Thanks for riding with us.'}/>}
    {loading&&<View style={{flexDirection:'row',alignItems:'center',gap:10,paddingVertical:8}}><ActivityIndicator color={colors.accent}/><Text style={{color:colors.muted,fontSize:14}}>Checking store prices…</Text></View>}
    {!loading&&!storeDown&&<>
-    {groups.pro.map(p=><View key={p.identifier} style={{gap:6}}><BuyButton title={p.product.title||'BAK Pro'} price={priceLine(p)} disabled={busy||onPro} onPress={()=>void task(()=>purchase(p),'Purchase received. You are on Pro.')}/>{!!p.product.description&&<Text style={{color:'#8f97a4',fontSize:12.5,lineHeight:17,paddingHorizontal:6}}>{p.product.description}</Text>}</View>)}
+    {groups.pro.map(p=>{const t=onPro?null:trialOf(p);return <View key={p.identifier} style={{gap:6}}><BuyButton title={t?`Try ${p.product.title||'BAK Pro'} free`:p.product.title||'BAK Pro'} price={t?`${t} free`:priceLine(p)} disabled={busy||onPro} onPress={()=>void task(()=>purchase(p),t?'Your free trial has started. You are on Pro.':'Purchase received. You are on Pro.')}/>{!!t&&<Text style={{color:'#c9cfd9',fontSize:13,lineHeight:18,paddingHorizontal:6}}>{trialLine(p,t)}. Cancel before the trial ends and you pay nothing.</Text>}{!!p.product.description&&<Text style={{color:'#8f97a4',fontSize:12.5,lineHeight:17,paddingHorizontal:6}}>{p.product.description}</Text>}</View>;})}
     {groups.other.map(p=><BuyButton key={p.identifier} title={p.product.title} price={priceLine(p)} disabled={busy} onPress={()=>void task(()=>purchase(p),'Purchase received and your plan is updated.')}/>)}
     {groups.premium.length>0&&<View style={{gap:8,paddingTop:8}}>
      <Text style={{color:'#9aa2ae',fontSize:13.5,fontWeight:'700',letterSpacing:0}}>Or {TIER_LABEL.premium}</Text>
      <Text style={{color:colors.muted,fontSize:13.5,lineHeight:19}}>{PREMIUM_LINE}</Text>
-     {groups.premium.map(p=><Button key={p.identifier} secondary disabled={busy||tier!=='free'} title={`${p.product.title||TIER_LABEL.premium} · ${priceLine(p)}`} onPress={()=>void task(()=>purchase(p),'Purchase received. You are on Premium.')}/>)}
+     {groups.premium.map(p=>{const t=tier==='free'?trialOf(p):null;return <View key={p.identifier} style={{gap:6}}><Button secondary disabled={busy||tier!=='free'} title={t?`Try ${p.product.title||TIER_LABEL.premium} free · ${t}`:`${p.product.title||TIER_LABEL.premium} · ${priceLine(p)}`} onPress={()=>void task(()=>purchase(p),t?'Your free trial has started. You are on Premium.':'Purchase received. You are on Premium.')}/>{!!t&&<Text style={{color:'#c9cfd9',fontSize:13,lineHeight:18,paddingHorizontal:6}}>{trialLine(p,t)}. Cancel before the trial ends and you pay nothing.</Text>}</View>;})}
     </View>}
     {groups.packs.length>0&&<View style={{gap:4,paddingTop:10}}>
      <Text style={{color:'#9aa2ae',fontSize:13.5,fontWeight:'700',letterSpacing:0}}>Question packs</Text>
@@ -105,6 +109,7 @@ export function ProScreen(){
 
   {/* Apple 3.1.2: price and period are on each button; renewal and cancellation terms, Terms of Use (EULA) and Privacy Policy sit with them. */}
   <View style={{gap:8}}>
+   {(()=>{const t=[...groups.pro,...groups.premium].map(trialOf).find(Boolean);return t?<Text style={{color:'#9aa2ae',fontSize:12,lineHeight:17}}>{trialDisclosure(t)}</Text>:null;})()}
    <Text style={{color:'#9aa2ae',fontSize:12,lineHeight:17}}>{renewalDisclosure(STORE)}</Text>
    <View style={{flexDirection:'row',gap:22,flexWrap:'wrap'}}><LinkAction muted arrow={false} title="Terms of Use (EULA)" onPress={()=>open(TERMS_URL,setNotice)}/><LinkAction muted arrow={false} title="Privacy Policy" onPress={()=>open(PRIVACY_URL,setNotice)}/></View>
    <View style={{flexDirection:'row',gap:22,flexWrap:'wrap'}}><LinkAction muted arrow={false} disabled={busy} title="Restore purchases" onPress={()=>void task(restore,'Purchases restored.')}/><LinkAction muted arrow={false} title="Manage subscription" onPress={manage}/></View>

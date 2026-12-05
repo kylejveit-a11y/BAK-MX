@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {TRIAL_BLOCKS,TRIAL_BLOCK_SIZE,DEFAULT_DAILY,canCoachClips} from '../shared/plans.ts';
 import {editAllowance} from '../shared/photo-edit.ts';
-import {composerNudge,isLimitMessage,isLimitStatus,limitCard,nextResetLabel,planComparison,proValueRows,usageSummary,withoutPacks,type UsageView} from '../shared/pro-flow.ts';
+import {valueNudge,PREMIUM_LINE,trialDisclosure,composerNudge,isLimitMessage,isLimitStatus,limitCard,nextResetLabel,planComparison,proValueRows,usageSummary,withoutPacks,type UsageView} from '../shared/pro-flow.ts';
 
 const free=(over:Partial<UsageView>={},trial:Partial<NonNullable<UsageView['trial']>>={}):UsageView=>({tier:'free',daily_limit:0,unlimited:false,used_today:0,remaining_today:0,credits:0,access_mode:'subscription',trial:{blocks:TRIAL_BLOCKS,size:TRIAL_BLOCK_SIZE,started:1,remaining_sets:TRIAL_BLOCKS-1,...trial},...over});
 const premium=(over:Partial<UsageView>={}):UsageView=>({tier:'premium',daily_limit:DEFAULT_DAILY.premium,unlimited:false,used_today:40,remaining_today:60,credits:0,trial:null,access_mode:'subscription',...over});
@@ -93,4 +93,20 @@ test('limit card drops the pack sentence when the store has no packs',()=>{
  assert.doesNotMatch(withoutPacks(out.body),/question pack/);
  assert.match(withoutPacks(out.body),/clip coaching\.$/);
  assert.equal(withoutPacks('Plain.'),'Plain.');
+});
+
+test('the upgrade line shows at a moment of value, to free riders only',()=>{
+ const u=(tier:'free'|'premium'|'pro'):UsageView=>({tier,daily_limit:tier==='free'?0:100,unlimited:tier==='pro',used_today:0,remaining_today:0,credits:12,trial:null,access_mode:'subscription'});
+ assert.equal(valueNudge(null,3),null);
+ assert.equal(valueNudge(u('premium'),3),null);
+ assert.equal(valueNudge(u('pro'),10),null);
+ for(const n of [0,1,2,4,9,11,26])assert.equal(valueNudge(u('free'),n),null);
+ const v=valueNudge(u('free'),3)!;
+ assert.equal(v.key,'value-3');assert.equal(v.action,'pro');assert.match(v.text,/^3 answers for your bike so far\. Premium gives you 100 a day\.$/);
+ assert.equal(valueNudge(u('free'),25)!.key,'value-25');
+});
+test('the Premium line says what Premium has, and the trial sentence carries the store length',()=>{
+ assert.doesNotMatch(PREMIUM_LINE,/stays with Pro/);
+ assert.match(PREMIUM_LINE,/100 Ask BAK questions a day, 15 minutes of Talk to BAK and 3 riding clips a month/);
+ assert.match(trialDisclosure('7 days'),/^New subscribers get 7 days free\./);
 });

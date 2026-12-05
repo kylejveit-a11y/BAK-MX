@@ -9,7 +9,7 @@ test('first-login setup: only new accounts with no bike, once',()=>{
  assert.equal(shouldShowWelcome({done:true,bikesLoaded:true,bikeCount:0,started:true}),false);
 });
 test('first-login setup: the rider questions need a bike; still shopping skips them',()=>{
- assert.deepEqual(welcomeSteps({hasBike:true}),['hello','bike','you','profile','answers','look','home','alerts','done']);
+ assert.deepEqual(welcomeSteps({hasBike:true}),['hello','bike','you','first','profile','answers','look','home','alerts','done']);
  assert.deepEqual(welcomeSteps({hasBike:false}),['hello','bike','profile','answers','look','home','alerts','done']);
 });
 test('first-login setup: the Home questions switch on only the blocks they ask about',()=>{

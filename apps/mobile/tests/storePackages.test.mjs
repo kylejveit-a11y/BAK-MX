@@ -18,3 +18,17 @@ test('the price line is the store string and the period in words',()=>{
  assert.equal(priceLine(pkg('a','p',null,'Pack','$4.99')),'$4.99');
  assert.equal(priceLine(pkg('a','p','P2W','Pro','$1')),'$1 / P2W');
 });
+test('a free trial is only ever what the store product carries',async()=>{
+ const {freeTrialLength,trialLine}=await import('../src/storePackages.ts');
+ const withIntro=(intro,period='P1M')=>({identifier:'a',product:{identifier:'bakmx_premium_monthly',title:'BAK Premium',description:'',priceString:'$7.99',subscriptionPeriod:period,introPrice:intro}});
+ assert.equal(freeTrialLength(withIntro(null)),null);
+ assert.equal(freeTrialLength(withIntro(undefined)),null);
+ assert.equal(freeTrialLength(withIntro({price:0,periodUnit:'DAY',periodNumberOfUnits:7,cycles:1})),'7 days');
+ assert.equal(freeTrialLength(withIntro({price:0,periodUnit:'WEEK',periodNumberOfUnits:2,cycles:1})),'14 days');
+ assert.equal(freeTrialLength(withIntro({price:0,periodUnit:'MONTH',periodNumberOfUnits:1})),'1 month');
+ // A paid intro price is not a free trial, and a pack never has one.
+ assert.equal(freeTrialLength(withIntro({price:0.99,periodUnit:'MONTH',periodNumberOfUnits:1,cycles:1})),null);
+ assert.equal(freeTrialLength(withIntro({price:0,periodUnit:'DAY',periodNumberOfUnits:7},null)),null);
+ assert.equal(freeTrialLength(withIntro({price:0,periodUnit:'FORTNIGHT',periodNumberOfUnits:1})),null);
+ assert.equal(trialLine(withIntro({price:0,periodUnit:'DAY',periodNumberOfUnits:7}),'7 days'),'7 days free, then $7.99 / month');
+});

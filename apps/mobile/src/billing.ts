@@ -15,3 +15,13 @@ export async function planRenewal():Promise<string|null>{
  try{await identifyPurchaser();const info=await Purchases.getCustomerInfo();const active=Object.values(info.entitlements.active);const dates=active.map(e=>e.expirationDate).filter((d):d is string=>!!d).sort();return dates[0]??null;}
  catch{return null;}
 }
+/** Which of these products this rider can still start a free trial on. Apple says so per account (a rider who has already had
+ *  the trial is not offered it again); Google only ever returns offers the account is eligible for, so every product passes.
+ *  Any failure means "none", so a trial is never promised on a guess. */
+export async function trialEligible(productIds:string[]):Promise<Set<string>>{
+ if(!productIds.length)return new Set();
+ if(Platform.OS!=='ios')return new Set(productIds);
+ try{await identifyPurchaser();const r=await Purchases.checkTrialOrIntroductoryPriceEligibility(productIds);
+  return new Set(productIds.filter(id=>r[id]?.status===Purchases.INTRO_ELIGIBILITY_STATUS.INTRO_ELIGIBILITY_STATUS_ELIGIBLE));}
+ catch{return new Set();}
+}

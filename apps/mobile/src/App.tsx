@@ -106,7 +106,7 @@ import type {PostCategory,ThreadSummary} from '../../../shared/rider-types';
 import {PlansCard} from './PlansCard';
 import {ProScreen} from './ProScreen';
 import {LimitCard,ComposerNudge,ChatProLine,usePlanSummary} from './ProMoments';
-import {limitCard,composerNudge,isLimitStatus,type LimitCard as LimitState,type UsageView} from '../../../shared/pro-flow';
+import {limitCard,composerNudge,valueNudge,isLimitStatus,type LimitCard as LimitState,type UsageView} from '../../../shared/pro-flow';
 import {useGuidedJobNative,useNativeVoice,GuidedJobCardNative} from './GuidedJobNative';
 import {parseGuidedInput,toSpeech} from '../../../shared/guided-job';
 import {mergeGarageDraft} from '../../../shared/garage-updates';
@@ -268,7 +268,7 @@ function WorkshopJob({navigation}:BottomTabScreenProps<Tabs,'Workshop'>){const{b
 const isStaff=(session:{user:{app_metadata?:Record<string,unknown>}})=>session.user.app_metadata?.staff===true;
 /** First-login setup, shown once to an account with no bike (see Welcome.tsx). Lives on Home because Home is where a new
  *  rider lands; it covers the whole screen until they finish or skip. */
-function WelcomeGate({toGarage}:{toGarage:()=>void}){
+function WelcomeGate({toGarage,toAsk}:{toGarage:()=>void;toAsk:(question:string)=>void}){
  const{bikes,session,bikesLoaded,select,reload,colorMode,setColorMode}=useContext(Ctx),account=session.user.id;
  const [done,setDone]=useProgress(account,'welcome-v1',false),[name,setNameState]=useProgress(account,'rider-name',readProgress<string>(DEVICE,'apple-name','').trim().split(/\s+/)[0]??''),[started,setStarted]=useState(false);
  // The name also pre-fills the rider profile form later (it reads the same key Sign in with Apple fills).
@@ -281,7 +281,9 @@ function WelcomeGate({toGarage}:{toGarage:()=>void}){
  return <FirstLoginSetup visible name={name} onName={setName} colorMode={colorMode} setColorMode={setColorMode}
   onBike={async b=>{await reload().catch(()=>{});select(b.id);}} onShopping={()=>{try{writeProgress(account,'still-shopping',true);}catch{}}}
   onHome={a=>saveHomeLayout(account,homeLayoutFromAnswers(readHomeLayout(account),a))}
-  onUnlisted={()=>{setDone(true);toGarage();}} onFinish={finish}/>;
+  onUnlisted={()=>{setDone(true);toGarage();}} onFinish={finish}
+  // First question straight from setup: setup closes (the rest is on Home's finish-setup card) and the question is sent.
+  onAsk={q=>{finish('app');toAsk(q);}}/>;
 }
 function Home({navigation}:BottomTabScreenProps<Tabs,'Home'>){const{bike,bikes,session,bikesLoaded,bikesError,select,reload}=useContext(Ctx);
  const homeVoice=useVoiceStatus(),talkReady=!!homeVoice&&homeVoice.why!=='not_in_test';
@@ -355,7 +357,7 @@ function Home({navigation}:BottomTabScreenProps<Tabs,'Home'>){const{bike,bikes,s
  </View>
  {bike&&<RacePrepSheet visible={prepOpen} onClose={()=>setPrepOpen(false)} account={session.user.id} bike={bike} startPhase={upcoming?phaseForDaysOut(daysToGo(race.day)):'week'}/>}
  <HomeEditor visible={editing} layout={layout} onChange={save} onReset={reset} onClose={()=>setEditing(false)}/>
- <WelcomeGate toGarage={()=>navigation.navigate('Garage')}/>
+ <WelcomeGate toGarage={()=>navigation.navigate('Garage')} toAsk={q=>navigation.navigate('Ask BAK',{mode:'ask',prompt:q,promptToken:randomUUID()})}/>
  {bike&&<FirstSetupSheet visible={firstOpen} bike={bike} onClose={()=>setFirstOpen(false)} onSaved={()=>{void reload().catch(()=>{});}} onAsk={q=>navigation.navigate('Ask BAK',{mode:'setup',prompt:q,promptToken:randomUUID()})}/>}
  {bike&&<RaceDayStart visible={!!starting} initialKind={starting||'race'} bike={bike} bikes={bikes} onSwitch={select} onClose={()=>setStarting(false)} onStart={(t,d,w,k)=>{start(t,d,w,k);setStarting(false);}}/>}
  </Page>}
@@ -536,6 +538,8 @@ function ChatForBike({route,navigation}:BottomTabScreenProps<Tabs,'Ask BAK'>){
  const{bike,session,reload,bikes,select,setColorMode}=useContext(Ctx),[aiOk,setAiOk]=useState(()=>isStaff(session)||readProgress<boolean>(session.user.id,'ai-consent-'+AI_CONSENT_VERSION,false)===true),[triage,setTriage]=useState(false),[rideLogs,setRideLogs]=useState<SetupLog[]>([]),[threads,setThreads]=useState<Conversation[]>([]),[id,setId]=useProgress(session.user.id,`chat-thread-${bike?.id??'none'}`,''),[messages,setMessages]=useState<Message[]>([]),[draft,setDraft,draftError]=useProgress(session.user.id,`chat-draft-${bike?.id??'none'}`,''),[mode,setModeState]=useState<Conversation['mode']>('ask'),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false);
  // The used-up moment and the quiet nudge (shared/pro-flow.ts): the card sits where the answer would be; the nudge is one line under the composer, dismissed for the session by its key.
  const[limit,setLimit]=useState<LimitState|null>(null),[usage,setUsage]=useState<UsageView|null>(null),[nudgeHidden,setNudgeHidden]=useState('');
+ // Answers this account has had on this phone: the upgrade line shows right after the 3rd, 10th and 25th (shared/pro-flow.ts).
+ const [answered,setAnswered]=useProgress(session.user.id,'answers-count',0);
  const openPro=()=>navigation.navigate('Pro');const refreshUsage=()=>api<UsageView>('/api/usage').then(u=>{if(alive.current)setUsage(u);return u;});
  async function nextSet(){await api('/api/usage/next-set','POST',{});if(!alive.current)return;setLimit(null);setNotice('Your next free set is ready. Send your question again.');void refreshUsage().catch(()=>{});}
  // The mode a new conversation is created with is read from this ref at send time, so a screen opened with a mode and a
@@ -604,6 +608,7 @@ function ChatForBike({route,navigation}:BottomTabScreenProps<Tabs,'Ask BAK'>){
    const r=await api<Message[]>(`/api/messages?conversation_id=${conversation}`);
    if(!alive.current)return;
    setMessages(r);success();void api('/api/receipts','POST',{request_id:sent.request_id}).catch(()=>{});
+   try{setAnswered(readProgress<number>(session.user.id,'answers-count',0)+1);}catch{}
    // The answer is in; now (never during it) the nudge can learn whether that set just finished.
    void refreshUsage().catch(()=>{});
   }catch(e){if(alive.current){
@@ -668,7 +673,7 @@ function ChatForBike({route,navigation}:BottomTabScreenProps<Tabs,'Ask BAK'>){
     <Pressable haptic="press" accessibilityRole="button" accessibilityLabel="Send to BAK" accessibilityState={{disabled:!canSend}} disabled={!canSend} onPress={submit} style={({pressed})=>[{width:38,height:38,borderRadius:19,marginLeft:2,backgroundColor:canSend?'transparent':'#23272f',alignItems:'center',justifyContent:'center'},canSend&&blueLift,pressed&&{transform:[{translateY:1}]}]}>{({pressed})=><>{canSend&&<BlueFace radius={19} pressed={pressed}/>}{busy?<ActivityIndicator size="small" color={colors.text}/>:<Icon name="arrowUp" size={20} color={canSend?'#ffffff':'#7d8593'} weight={2.2}/>}</>}</Pressable>}
    </View>
   </View>
-  {(()=>{const n=composerNudge(usage);return n&&n.key!==nudgeHidden&&!limit?<ComposerNudge text={n.text} action={n.action} onPress={()=>{if(n.action==='pro')openPro();else void nextSet().catch(e=>setNotice(errorText(e)));}} onDismiss={()=>setNudgeHidden(n.key)}/>:null;})()}
+  {(()=>{const n=composerNudge(usage)??valueNudge(usage,answered);return n&&n.key!==nudgeHidden&&!limit?<ComposerNudge text={n.text} action={n.action} onPress={()=>{if(n.action==='pro')openPro();else void nextSet().catch(e=>setNotice(errorText(e)));}} onDismiss={()=>setNudgeHidden(n.key)}/>:null;})()}
  </View>:null;
  // The empty chat: the phrase, the cue and starters, shown until there is a message or a live answer.
  const empty=messages.length===0&&!live,hero=empty&&aiOk&&!!bike&&!triage&&!job.run;

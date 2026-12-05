@@ -1,5 +1,5 @@
 // First-login setup: one short pass that gets a new rider's basics in, then hands over to the 30-second tour.
-// name -> bike -> about you -> rider profile -> how BAK answers -> color -> what goes on Home -> reminders -> look around.
+// name -> bike -> about you -> first question (optional) -> rider profile -> how BAK answers -> color -> what goes on Home -> reminders -> look around.
 // Shown once, only to an account with no bike yet. The bike step asks for a real answer (pick the bike, or say you are
 // still shopping); everything else has "Skip this", and "Skip setup" at the top leaves at any point. Nothing here is a new
 // setting: each answer is saved through the same place the Garage and Account screens use, so it can be changed there.
@@ -24,17 +24,19 @@ import {Avatar,Button,CheckRow,Copy,Notice,colors,PickChip,Switch} from './ui';
 import {DISPLAY} from './theme';
 import {BikeWheel} from './Wheel';
 import {randomUUID} from 'expo-crypto';
+import {chatStarters} from './chatStarters';
 
 const LEVELS=['Beginner','Novice','Intermediate','Expert','Pro','Vet'];
 const DIRT=['Sand','Loam','Hard-pack','Clay','Mixed','Mud / wet'];
 type Prefs={units:'us'|'metric';answer_length:'quick'|'full';tone:'straight'|'encouraging'};
 const errorText=(e:unknown)=>e instanceof Error?e.message:'Something went wrong. Please try again.';
 
-export function FirstLoginSetup({visible,name,onName,colorMode,setColorMode,onBike,onUnlisted,onShopping,onHome,onFinish}:{
+export function FirstLoginSetup({visible,name,onName,colorMode,setColorMode,onBike,onUnlisted,onShopping,onHome,onFinish,onAsk}:{
  visible:boolean;name:string;onName:(n:string)=>void;colorMode:ThemeMode;setColorMode:(m:ThemeMode)=>void;
  /** The bike was created: reload the Garage and select it. */ onBike:(b:Bike)=>Promise<void>;
  /** "My bike isn't listed": leave setup and open the Garage's own form for a bike typed by hand. */ onUnlisted:()=>void;
  onShopping:()=>void;
+ /** The first-question step: leave setup and send this question to Ask BAK for the bike just added. */ onAsk:(question:string)=>void;
  /** The Home step's answers (null = not answered): the caller switches the matching Home blocks. */ onHome:(a:{races:boolean|null;coaching:boolean|null})=>void;onFinish:(how:'tour'|'app'|'skipped')=>void}){
  const insets=useSafeAreaInsets();
  const [step,setStep]=useState<WelcomeStep>('hello'),[bike,setBike]=useState<Bike|null>(null),[shopping,setShopping]=useState(false);
@@ -112,6 +114,11 @@ export function FirstLoginSetup({visible,name,onName,colorMode,setColorMode,onBi
    <View style={{gap:10}}>{label('Riding level')}{chips(LEVELS,level,setLevel)}</View>
    <View style={{gap:10}}>{label('Main kind of riding')}{chips(RIDING_TYPES,discipline,setDiscipline)}</View>
    <View style={{gap:10}}>{label('Usual dirt','Optional. Tap again to clear.')}{chips(DIRT,dirt,setDirt,true)}</View></>,
+  first:<>{title(bike?`Your ${bike.model_year} ${bike.manufacturer} ${bike.model} is in`:'Your bike is in','BAK has its stock setup, specs and service schedule. Ask your first question now, or keep setting up and ask later.')}
+   <View style={{gap:10}}>{label('What’s the bike doing?','Tap one and BAK answers for your bike. You can finish setup from Home afterwards.')}
+    {bike&&chatStarters(bike).map(s=><Pressable key={s.label} haptic="select" accessibilityRole="button" accessibilityLabel={`Ask BAK: ${s.label}`} disabled={busy} onPress={()=>onAsk(s.draft.trim())} style={({pressed})=>({flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:12,borderWidth:1,borderColor:'#2a2f39',backgroundColor:pressed?'#111a2b':'#0e1015',borderRadius:14,paddingVertical:15,paddingHorizontal:16})}>
+     <Text style={{flex:1,color:colors.text,fontSize:16,fontWeight:'700'}}>{s.label}</Text><Text style={{color:colors.accent,fontSize:14,fontWeight:'800'}}>Ask</Text></Pressable>)}</View>
+   <Text style={{color:'#7d8593',fontSize:12.5,lineHeight:18}}>Your own question works too, from the Ask BAK tab.</Text></>,
   profile:<>{title('Your rider profile','How other riders see you. Change any of it later in Account.')}
    <View style={{flexDirection:'row',alignItems:'center',gap:16}}>
     <Pressable accessibilityRole="button" accessibilityLabel={avatar?'Change profile photo':'Add a profile photo'} disabled={busy} onPress={()=>void pickAvatar()} style={({pressed})=>({opacity:pressed||busy?0.7:1})}><Avatar name={draftName.trim()||shownHandle||'?'} uri={avatar?.url} size={84}/></Pressable>
@@ -144,6 +151,7 @@ export function FirstLoginSetup({visible,name,onName,colorMode,setColorMode,onBi
   hello:{title:'Continue',disabled:busy,onPress:()=>{Keyboard.dismiss();onName(draftName.trim());if(!friendCode.trim()){next();return;}void run(async()=>{await api('/api/invite/redeem','POST',{code:friendCode.trim()});setFriendCode('');next();});}},
   bike:{title:busy?'Adding…':'Add this bike',onPress:()=>void saveBike(),disabled:!pick||busy},
   you:{title:busy?'Saving…':'Save and continue',onPress:()=>void saveYou(),disabled:!youReady||busy},
+  first:{title:'Keep setting up',onPress:next},
   profile:{title:busy?'Saving…':profiled?'Save and continue':'Create my profile',onPress:()=>void saveProfile(),disabled:!profileReady||busy},
   answers:{title:busy?'Saving…':'Save and continue',onPress:()=>void savePrefs(),disabled:busy},
   look:{title:'Continue',onPress:next},
