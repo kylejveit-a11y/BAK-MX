@@ -67,17 +67,31 @@ function StorePhoto({uri,size,height}:{uri?:string;size?:number;height?:number})
  if(!uri||bad)return null;
  return <View style={size?{width:size,height:size,borderRadius:10,backgroundColor:'#fff',overflow:'hidden'}:{height,borderRadius:12,backgroundColor:'#fff',overflow:'hidden'}}><Image source={{uri}} accessibilityIgnoresInvertColors resizeMode="contain" onError={()=>setBad(true)} style={{flex:1,margin:size?4:10}}/></View>;
 }
+/** One aftermarket product, as a compact row (2026-12-05): small photo, brand, name and price, so several fit on a screen.
+ *  Tapping it opens the rest in place: the large photo, what it is, the stores, the part number and Save. */
 function ProductCard({p,saved,onSave,busy}:{p:FoundPart;saved:boolean;onSave:()=>void;busy:boolean}){
+ const [open,setOpen]=useState(false);
  const n=firstNumber(p),more=(p.numbers?.length??0)>1||p.part_number.includes(' '),priced=p.stores.filter(s=>s.price).length;
- return <View style={[{borderRadius:16,padding:15,gap:10},raisedLift]}><RaisedFace radius={16}/>
-  <StorePhoto uri={p.image} height={170}/>
-  <View style={{flexDirection:'row',alignItems:'baseline',justifyContent:'space-between',gap:12}}><Text numberOfLines={1} style={{flex:1,color:'#a9c6f7',fontSize:13,fontWeight:'800',letterSpacing:0.2}}>{p.brand}</Text>{p.price_from!==undefined&&<Text style={{color:'#fff',fontSize:18,fontWeight:'800'}}>{priced>1?'From ':''}{money(p.price_from)}</Text>}</View>
-  <Text accessibilityRole="header" style={{color:colors.text,fontSize:16.5,lineHeight:22,fontWeight:'700'}}>{p.name}</Text>
-  {(!!p.position||(!!p.type&&p.type!=='Small parts and accessories'))&&<View style={{flexDirection:'row',flexWrap:'wrap',gap:6}}>{!!p.type&&p.type!=='Small parts and accessories'&&<Tag text={p.type}/>}{!!p.position&&<Tag text={p.position==='front'?'Front':'Rear'}/>}</View>}
-  {p.variant?<Text style={{color:'#c3cad6',fontSize:14,lineHeight:20}}><Text style={{color:colors.text,fontWeight:'800'}}>{p.variant.name}. </Text>{p.variant.plain}</Text>:!!p.note&&<Text numberOfLines={3} style={{color:'#b4bac6',fontSize:14,lineHeight:20}}>{p.note}</Text>}
-  {!!p.options&&<Text style={{color:SOFT,fontSize:12.5,lineHeight:18}}>Comes in: {p.options.slice(0,4).join(', ')}{p.options.length>4?` and ${p.options.length-4} more`:''}</Text>}
-  <Buy stores={p.stores} part={p}/>
-  <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:12,borderTopWidth:StyleSheet.hairlineWidth,borderTopColor:'rgba(255,255,255,0.1)',paddingTop:10}}>{n?<CopyNumber n={n} more={more}/>:<View/>}<SaveLink saved={saved} busy={busy} onSave={onSave}/></View>
+ const inStock=p.stores.some(s=>s.in_stock===true),stockKnown=p.stores.some(s=>s.in_stock!==undefined);
+ const sub=[p.type&&p.type!=='Small parts and accessories'?p.type:'',p.position?(p.position==='front'?'Front':'Rear'):'',stockKnown&&!inStock?'Out of stock':''].filter(Boolean).join(' · ');
+ return <View style={[{borderRadius:16},raisedLift]}><RaisedFace radius={16}/>
+  <Pressable haptic="tap" accessibilityRole="button" accessibilityState={{expanded:open}} accessibilityLabel={`${p.brand}. ${p.name}${p.price_from!==undefined?`, ${priced>1?'from ':''}${money(p.price_from)}`:''}. ${open?'Hides':'Shows'} the stores and details`} onPress={()=>setOpen(!open)}
+   style={({pressed})=>({flexDirection:'row',alignItems:'center',gap:12,padding:12,opacity:pressed?0.8:1})}>
+   {p.image?<StorePhoto uri={p.image} size={60}/>:<View style={{width:60,height:60,borderRadius:10,backgroundColor:'#12151b',alignItems:'center',justifyContent:'center'}}><Icon name="wrench" size={22} color="#4b5260"/></View>}
+   <View style={{flex:1,gap:2}}>
+    <Text numberOfLines={1} style={{color:'#a9c6f7',fontSize:12.5,fontWeight:'800',letterSpacing:0.2}}>{p.brand}</Text>
+    <Text numberOfLines={open?4:2} style={{color:colors.text,fontSize:15,lineHeight:20,fontWeight:'700'}}>{p.name}</Text>
+    {!!sub&&<Text numberOfLines={1} style={{color:stockKnown&&!inStock?'#ffb4a8':SOFT,fontSize:12.5}}>{sub}</Text>}
+   </View>
+   <View style={{alignItems:'flex-end',gap:4}}>{p.price_from!==undefined&&<Text style={{color:'#fff',fontSize:15.5,fontWeight:'800'}}>{priced>1?'From ':''}{money(p.price_from)}</Text>}<Icon name={open?'chevronUp':'chevronDown'} size={15} color="#6f7784" weight={2}/></View>
+  </Pressable>
+  {open&&<View style={{gap:10,paddingHorizontal:14,paddingBottom:14}}>
+   <StorePhoto uri={p.image} height={170}/>
+   {p.variant?<Text style={{color:'#c3cad6',fontSize:14,lineHeight:20}}><Text style={{color:colors.text,fontWeight:'800'}}>{p.variant.name}. </Text>{p.variant.plain}</Text>:!!p.note&&<Text style={{color:'#b4bac6',fontSize:14,lineHeight:20}}>{p.note}</Text>}
+   {!!p.options&&<Text style={{color:SOFT,fontSize:12.5,lineHeight:18}}>Comes in: {p.options.slice(0,4).join(', ')}{p.options.length>4?` and ${p.options.length-4} more`:''}</Text>}
+   <Buy stores={p.stores} part={p}/>
+   <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:12,borderTopWidth:StyleSheet.hairlineWidth,borderTopColor:'rgba(255,255,255,0.1)',paddingTop:10}}>{n?<CopyNumber n={n} more={more}/>:<View/>}<SaveLink saved={saved} busy={busy} onSave={onSave}/></View>
+  </View>}
  </View>;
 }
 /** One factory part: the maker's shorthand tidied up, where it sits, its number, and the stores that can look it up. */

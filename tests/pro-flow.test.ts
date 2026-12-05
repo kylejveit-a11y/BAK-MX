@@ -110,3 +110,9 @@ test('the Premium line says what Premium has, and the trial sentence carries the
  assert.match(PREMIUM_LINE,/100 Ask BAK questions a day, 15 minutes of Talk to BAK and 3 riding clips a month/);
  assert.match(trialDisclosure('7 days'),/^New subscribers get 7 days free\./);
 });
+test('one bike on the free plan; paid plans and existing bikes are never limited',async()=>{
+ const {canAddBike,FREE_BIKES}=await import('../shared/plans.ts');
+ assert.equal(FREE_BIKES,1);
+ assert.equal(canAddBike('free',0),true);assert.equal(canAddBike('free',1),false);assert.equal(canAddBike('free',4),false);
+ assert.equal(canAddBike('premium',1),true);assert.equal(canAddBike('pro',9),true);
+});

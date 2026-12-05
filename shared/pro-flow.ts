@@ -38,6 +38,7 @@ export function planComparison(env:Record<string,string|undefined>={}):Compariso
   {feature:'Coaching from riding clips',free:clipsText('free'),premium:clipsText('premium'),pro:clipsText('pro')},
   {feature:'Coaching from photos',free:yes,premium:yes,pro:yes},
   {feature:'Action photo edits',free:editsText('free',env),premium:editsText('premium',env),pro:editsText('pro',env)},
+  {feature:'Bikes in your Garage',free:'1 bike',premium:'Every bike',pro:'Every bike'},
   {feature:'Garage, specs, setup and service logs',free:yes,premium:yes,pro:yes},
   {feature:'Tuning notes and saved chats',free:yes,premium:yes,pro:yes},
   {feature:'Community, events, messages',free:yes,premium:yes,pro:yes}];

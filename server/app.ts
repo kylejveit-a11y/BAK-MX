@@ -27,7 +27,7 @@ import {handleBilling,hasPaidAccess,prepareAccountDeletion} from './billing.ts';
 import {resolveTier,unlimitedAccess,usageFor,reserveQuestion,ensureTrial,startNextTrialSet} from './plans.ts';
 import {smallTalkKind,smallTalkReply} from '../shared/small-talk.ts';
 import {gapIsForBike} from '../shared/bike-identity.ts';
-import {limitMessage,canCoachClips,CLIP_PRO_NOTE,CLIP_USED_NOTE,CLIPS_MONTHLY} from '../shared/plans.ts';
+import {limitMessage,canCoachClips,CLIP_PRO_NOTE,CLIP_USED_NOTE,CLIPS_MONTHLY,FREE_BIKES,canAddBike,SECOND_BIKE_STATUS,SECOND_BIKE_MESSAGE} from '../shared/plans.ts';
 import {monthStart} from '../shared/voice.ts';
 import {handleMobileBilling} from './mobile-billing.ts';
 import {handleRiderSurfaces} from './rider-surfaces.ts';
@@ -112,7 +112,11 @@ async function route(req:Request):Promise<Response>{const url=new URL(req.url),o
  {const coaching=await handleCoaching(req,path,method,url,owner,db);if(coaching)return json(coaching);}
  if(path==='/api/bikes'){
   if(method==='GET')return json(checked(await db.from('bikes').select('*').eq('user_id',owner).order('created_at',{ascending:false})));
-  if(method==='POST'){const input=createInput(await readJson(req)),data=bikeSchema.parse(input.data),saved=await createRecord(db,'bikes',owner,data,input.id);if(!saved.replayed)inBackground(()=>rewardJoin(owner));return json(saved.record,saved.replayed?200:201);}
+  if(method==='POST'){const input=createInput(await readJson(req)),data=bikeSchema.parse(input.data);
+   // One bike on the free plan (shared/plans.ts). A retry of a bike already saved is not a second bike.
+   {const mine=(checked(await db.from('bikes').select('id').eq('user_id',owner).limit(50))??[]) as {id:string}[],others=mine.filter(b=>b.id!==input.id).length;
+    if(others>=FREE_BIKES&&!mine.some(b=>b.id===input.id)){const tier=await hasPaidAccess(owner)?await resolveTier(owner):'free';if(!canAddBike(tier,others)&&!await unlimitedAccess(owner))throw new HttpError(SECOND_BIKE_STATUS,SECOND_BIKE_MESSAGE);}}
+   const saved=await createRecord(db,'bikes',owner,data,input.id);if(!saved.replayed)inBackground(()=>rewardJoin(owner));return json(saved.record,saved.replayed?200:201);}
  }
  const bikeMatch=path.match(/^\/api\/bikes\/([^/]+)$/);
  if(bikeMatch){const id=uuid.parse(bikeMatch[1]);if(method==='PUT'||method==='PATCH'){const data=bikeSchema.parse(await readJson(req));/* the day each part first appears on the build sheet is kept server-side (shared/part-follow-up.ts) */const before=checked(await db.from('bikes').select('configuration').eq('id',id).eq('user_id',owner).maybeSingle()) as {configuration?:Record<string,unknown>}|null;if(before&&data.configuration)data.configuration=stampPartsAdded(before.configuration,data.configuration as Record<string,unknown>,new Date().toISOString().slice(0,10));const bike=checked(await db.from('bikes').update({...data,updated_at:new Date().toISOString()}).eq('id',id).eq('user_id',owner).select().maybeSingle());if(!bike)throw new HttpError(404,'Bike not found');return json(bike);}if(method==='DELETE'){const rows=checked(await db.from('bikes').delete().eq('id',id).eq('user_id',owner).select('id'));if(!rows?.length)throw new HttpError(404,'Bike not found');return json({deleted:true});}}

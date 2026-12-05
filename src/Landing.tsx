@@ -82,7 +82,7 @@ export function Landing({onSignIn,onSignUp,onBikes}:Props){
    </div>
   </section>
 
-  <section id="cost" className="lp-cost"><h2>What it costs.</h2><p>Most of the app is free. Paying raises how much you can ask BAK.</p>
+  <section id="cost" className="lp-cost"><h2>What it costs.</h2><p>Most of the app is free for one bike. Paying adds the rest of your bikes and raises how much you can ask BAK.</p>
    <div className="lp-table"><table>
     <thead><tr><th scope="col"><span className="sr-only">Feature</span></th><th scope="col">Free<small>$0</small></th><th scope="col">Premium<small>$7.99 a month<br/>$59.99 a year</small></th><th scope="col">Pro<small>$14.99 a month<br/>$119.99 a year</small></th></tr></thead>
     <tbody>{plans.map(r=><tr key={r.feature}><th scope="row">{r.feature}</th>{(['free','premium','pro'] as const).map(t=>{const v=r[t];return <td key={t}>{v==='Included'?<Check size={16} aria-label="Included"/>:v==='—'?<span aria-label="Not included">—</span>:v}</td>;})}</tr>)}</tbody>

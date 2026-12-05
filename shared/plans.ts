@@ -55,3 +55,12 @@ export function limitMessage(u:Pick<Usage,'tier'|'unlimited'>&{trial?:Trial|null
  const up=u.tier==='premium'?'Upgrade to Pro or add a credit pack':'Add a credit pack';
  return `You've used today's Ask BAK questions. ${up} to keep going, or come back after midnight UTC.`;
 }
+
+/** Bikes on the free plan (Kyle, 2026-12-05): one bike is fully free; the second bike and up is part of Premium and Pro.
+ *  Only adding is limited. A rider who already has several bikes, or whose plan lapses, keeps every bike and everything on them. */
+export const FREE_BIKES=1;
+export const canAddBike=(tier:Tier,owned:number)=>tier!=='free'||owned<FREE_BIKES;
+export const SECOND_BIKE_TITLE='More than one bike is part of Premium';
+export const SECOND_BIKE_MESSAGE='The free plan covers one bike. Premium and Pro cover every bike in the family, each with its own setup, service log and parts.';
+/** The status the server answers with when a free rider adds a second bike; the app turns it into the plans prompt. */
+export const SECOND_BIKE_STATUS=402;
