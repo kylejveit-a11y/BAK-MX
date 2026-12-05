@@ -3,7 +3,8 @@
 // Rules (Kyle): never push sales, nothing shown that is not on file for the bike. Prices are shown as what the store
 // listed when BAK last checked, and say so.
 import React,{useCallback,useEffect,useState} from 'react';
-import {ActivityIndicator,Image,Linking,Platform,ScrollView,StyleSheet,Text,TextInput,View} from 'react-native';
+import {ActivityIndicator,Image,Linking,Modal,Platform,ScrollView,StyleSheet,Text,TextInput,View} from 'react-native';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {api} from './api';
 import {Button,Card,colors,Copy,Field,LinkAction,Notice,Switch} from './ui';
 import {tint,DISPLAY} from './theme';
@@ -91,6 +92,34 @@ function FactoryCard({p,saved,onSave,busy}:{p:FoundPart;saved:boolean;onSave:()=
 function Chip({title,count,on,onPress}:{title:string;count?:number;on:boolean;onPress:()=>void}){
  return <Pressable accessibilityRole="button" accessibilityState={{selected:on}} onPress={onPress} style={{paddingHorizontal:13,paddingVertical:8,borderRadius:16,borderWidth:1,borderColor:on?colors.accent:EDGE,backgroundColor:on?tint(0.16):'transparent'}}><Text style={{color:colors.text,fontSize:13.5,fontWeight:'700'}}>{title}{count!==undefined&&<Text style={{color:on?'#bcd0f5':SOFT,fontWeight:'600'}}>  {count}</Text>}</Text></Pressable>;
 }
+/** A filter as a drop-down (2026-12-05): one small key showing the current choice, opening a sheet of the options with their
+ *  counts. Four of these sit in two rows where four full-width chip rows used to push the parts off the first screen. */
+type DropOption={value:string;label:string;count?:number};
+function Drop({label,value,options,onChange,wide}:{label:string;value:string;options:DropOption[];onChange:(value:string)=>void;wide?:boolean}){
+ const [open,setOpen]=useState(false);const insets=useSafeAreaInsets();
+ const current=options.find(o=>o.value===value)??options[0],active=!wide&&current!==options[0];
+ return <>
+  <Pressable haptic="tap" accessibilityRole="button" accessibilityLabel={`${label}: ${current?.label??''}. Opens the choices`} onPress={()=>setOpen(true)}
+   style={({pressed})=>({flexGrow:1,flexBasis:wide?'100%':'46%',minHeight:50,borderRadius:12,borderWidth:1,borderColor:active?colors.accent:EDGE,backgroundColor:active?tint(0.14):'#0e1015',paddingHorizontal:13,paddingVertical:7,flexDirection:'row',alignItems:'center',gap:8,opacity:pressed?0.75:1})}>
+   <View style={{flex:1,gap:1}}><Text style={{color:SOFT,fontSize:11.5,fontWeight:'700'}}>{label}</Text><Text numberOfLines={1} style={{color:colors.text,fontSize:wide?16.5:14.5,fontWeight:'700'}}>{current?.label??''}</Text></View>
+   <Icon name="chevronDown" size={15} color={active?'#bcd0f5':SOFT} weight={2}/>
+  </Pressable>
+  <Modal visible={open} transparent animationType="slide" onRequestClose={()=>setOpen(false)}>
+   <View style={{flex:1,justifyContent:'flex-end'}}>
+    <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={()=>setOpen(false)} style={{flex:1,backgroundColor:'rgba(0,0,0,0.6)'}}/>
+    <View style={{maxHeight:'72%',backgroundColor:'#14171d',borderTopLeftRadius:20,borderTopRightRadius:20,borderTopWidth:1,borderColor:'#262b35',paddingBottom:Math.max(insets.bottom,12)}}>
+     <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',paddingHorizontal:18,paddingTop:16,paddingBottom:10}}><Text accessibilityRole="header" style={{color:colors.text,fontSize:17,fontWeight:'800'}}>{label}</Text><Pressable accessibilityRole="button" hitSlop={12} onPress={()=>setOpen(false)}><Text style={{color:'#a9c6f7',fontSize:15,fontWeight:'800'}}>Done</Text></Pressable></View>
+     <ScrollView keyboardShouldPersistTaps="handled">{options.map((o,i)=>{const on=o===current;return <Pressable key={o.value||'all'} haptic="select" accessibilityRole="button" accessibilityState={{selected:on}} onPress={()=>{setOpen(false);if(!on)onChange(o.value);}}
+      style={({pressed})=>({minHeight:50,paddingHorizontal:18,flexDirection:'row',alignItems:'center',gap:12,borderTopWidth:i?StyleSheet.hairlineWidth:0,borderTopColor:'rgba(255,255,255,0.08)',backgroundColor:pressed?'#1b2029':on?tint(0.12):'transparent'})}>
+      <Text numberOfLines={1} style={{flex:1,color:colors.text,fontSize:16,fontWeight:on?'800':'500'}}>{o.label}</Text>
+      {o.count!==undefined&&<Text style={{color:SOFT,fontSize:13.5,fontWeight:'600'}}>{o.count}</Text>}
+      {on&&<Icon name="check" size={17} color="#a9c6f7" weight={2.4}/>}
+     </Pressable>;})}</ScrollView>
+    </View>
+   </View>
+  </Modal>
+ </>;
+}
 function Row({label,children}:{label:string;children:React.ReactNode}){return <View style={{gap:7}}><Text style={{color:SOFT,fontSize:12.5,fontWeight:'700'}}>{label}</Text><ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:8,paddingRight:8}}>{children}</ScrollView></View>;}
 
 type Overview={systems:{key:string;label:string;hint:string;count:number;types:string[]}[];has_aftermarket_list:boolean};
@@ -137,10 +166,11 @@ export function FindPartCard({bike,offerOn,setOfferOn}:{bike?:Bike;offerOn:boole
    <TextInput value={q} onChangeText={setQ} placeholder="Search by part or brand" placeholderTextColor="#7d8593" returnKeyType="search" autoCorrect={false} onSubmitEditing={()=>void search(q)} accessibilityLabel="Search parts" style={{flex:1,color:colors.text,fontSize:16,paddingVertical:13}}/>
    {(!!q||!!found)&&<Pressable accessibilityRole="button" accessibilityLabel="Clear search" onPress={reset} hitSlop={10}><Text style={{color:SOFT,fontSize:14,fontWeight:'700'}}>Clear</Text></Pressable>}
   </View>}
-  {!!system&&<View style={{gap:6}}>
+  {!!system&&<View style={{gap:10}}>
    <Pressable accessibilityRole="button" onPress={reset} hitSlop={10}><Text style={{color:'#a9c6f7',fontSize:14.5,fontWeight:'700'}}>‹ All parts</Text></Pressable>
-   <Text accessibilityRole="header" style={{color:colors.text,fontSize:22,...DISPLAY,letterSpacing:0}}>{sys?.label??'Parts'}</Text>
-   <Text style={{color:SOFT,fontSize:13.5}}>For your {bike.model_year} {bike.manufacturer} {bike.model}</Text>
+   {/* The area is a drop-down too, so a rider moves from brakes to suspension without going back a screen. */}
+   {(overview?.systems.length??0)>1?<Drop wide label={`Parts for your ${bike.model_year} ${bike.manufacturer} ${bike.model}`} value={system} options={overview!.systems.map(x=>({value:x.key,label:x.label,count:x.count}))} onChange={open}/>
+    :<View style={{gap:4}}><Text accessibilityRole="header" style={{color:colors.text,fontSize:22,...DISPLAY,letterSpacing:0}}>{sys?.label??'Parts'}</Text><Text style={{color:SOFT,fontSize:13.5}}>For your {bike.model_year} {bike.manufacturer} {bike.model}</Text></View>}
   </View>}
   <Notice text={notice} tone={notice?'warn':undefined}/>
 
@@ -149,21 +179,25 @@ export function FindPartCard({bike,offerOn,setOfferOn}:{bike?:Bike;offerOn:boole
    {overview===null&&<ActivityIndicator color={colors.accent}/>}
    {!!overview&&!overview.systems.length&&<Copy>BAK has no aftermarket list for this exact bike yet. You can still search the factory parts list above.</Copy>}
    {!!overview?.systems.length&&<><SectionLabel text="Shop by area of the bike"/>
-    <View style={{gap:10}}>{overview.systems.map(x=><Pressable key={x.key} haptic="tap" accessibilityRole="button" accessibilityLabel={`${x.label}. ${x.count} parts. ${x.types.join(', ')||x.hint}`} onPress={()=>open(x.key)} style={({pressed})=>[{borderRadius:16,paddingVertical:14,paddingHorizontal:16,flexDirection:'row',alignItems:'center',gap:12},raisedLift,pressed&&{transform:[{translateY:1}]}]}>
-     {({pressed})=><><RaisedFace radius={16} pressed={pressed}/><View style={{flex:1,gap:4}}><Text style={{color:colors.text,fontSize:16.5,fontWeight:'700'}}>{x.label}</Text><Text numberOfLines={2} style={{color:'#aab1bd',fontSize:13,lineHeight:18}}>{x.types.length?x.types.join(', '):x.hint}</Text></View><Text style={{color:'#a9c6f7',fontSize:13,fontWeight:'800'}}>{x.count}</Text><Icon name="chevronRight" size={16} color="#6f7480" weight={2}/></>}</Pressable>)}</View></>}
+    <View style={[{borderRadius:16,overflow:'hidden'},raisedLift]}><RaisedFace radius={16}/>{overview.systems.map((x,i)=><Pressable key={x.key} haptic="tap" accessibilityRole="button" accessibilityLabel={`${x.label}. ${x.count} parts. ${x.types.join(', ')||x.hint}`} onPress={()=>open(x.key)}
+     style={({pressed})=>({minHeight:50,paddingHorizontal:16,flexDirection:'row',alignItems:'center',gap:12,borderTopWidth:i?StyleSheet.hairlineWidth:0,borderTopColor:'rgba(255,255,255,0.09)',backgroundColor:pressed?'rgba(255,255,255,0.05)':'transparent'})}>
+     <Text numberOfLines={1} style={{flex:1,color:colors.text,fontSize:16,fontWeight:'700'}}>{x.label}</Text><Text style={{color:'#a9c6f7',fontSize:13,fontWeight:'800'}}>{x.count}</Text><Icon name="chevronRight" size={15} color="#6f7480" weight={2}/></Pressable>)}</View></>}
   </View>}
 
   {!!system&&!!found&&<View style={{gap:14}}>
-   {(found.types?.length??0)>1&&<Row label="Kind of part"><Chip title="All" count={found.types!.reduce((n,t)=>n+t.count,0)} on={!type} onPress={()=>refine({type:''})}/>{found.types!.map(t=><Chip key={t.label} title={t.label} count={t.count} on={type===t.label} onPress={()=>refine({type:t.label})}/>)}</Row>}
+   <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
+    {(found.types?.length??0)>1&&<Drop label="Kind of part" value={type} options={[{value:'',label:'All kinds',count:found.types!.reduce((n,t)=>n+t.count,0)},...found.types!.map(t=>({value:t.label,label:t.label,count:t.count}))]} onChange={v=>refine({type:v})}/>}
+    {brands.length>1&&<Drop label="Brand" value={brand} options={[{value:'',label:'All brands'},...brands.map(b=>({value:b.name,label:b.name,count:b.count}))]} onChange={v=>refine({brand:v})}/>}
+    <Drop label="Front or rear" value={position} options={[{value:'',label:'Either'},{value:'front',label:'Front'},{value:'rear',label:'Rear'}]} onChange={v=>refine({position:v})}/>
+    <Drop label="Sort by" value={sort} options={SORTS.map(([v,l])=>({value:v,label:l}))} onChange={v=>refine({sort:v})}/>
+   </View>
+   {(!!type||!!brand||!!position)&&<Pressable accessibilityRole="button" hitSlop={8} onPress={()=>refine({type:'',brand:'',position:''})} style={{alignSelf:'flex-start'}}><Text style={{color:'#a9c6f7',fontSize:13.5,fontWeight:'700'}}>Clear filters</Text></Pressable>}
    {!!found.guide&&!guideOpen&&<Pressable accessibilityRole="button" accessibilityLabel={`${type||'These parts'} in plain words. Opens a short explanation.`} onPress={()=>setGuideOpen(true)} style={({pressed})=>({flexDirection:'row',alignItems:'center',justifyContent:'space-between',borderRadius:14,borderWidth:1,borderColor:'#263250',backgroundColor:'#0f1626',paddingVertical:12,paddingHorizontal:15,opacity:pressed?0.75:1})}><Text style={{color:colors.text,fontSize:15,fontWeight:'700'}}>{type||'These parts'}, in plain words</Text><Text style={{color:'#9db8ff',fontSize:14,fontWeight:'700'}}>Show</Text></Pressable>}
    {!!found.guide&&guideOpen&&<View accessible accessibilityLabel={`${type||'These parts'} in plain words. ${found.guide.what}`} style={{borderRadius:16,borderWidth:1,borderColor:'#263250',backgroundColor:'#0f1626',padding:15,gap:10}}>
     <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}><Text style={{color:colors.text,fontSize:15.5,fontWeight:'800',flex:1}}>{type||'These parts'}, in plain words</Text><Pressable accessibilityRole="button" hitSlop={10} onPress={()=>setGuideOpen(false)}><Text style={{color:'#9db8ff',fontSize:14,fontWeight:'700'}}>Hide</Text></Pressable></View>
     <Text style={{color:'#cfd6e3',fontSize:14.5,lineHeight:21}}>{found.guide.what}</Text>
     {found.guide.kinds.map(k=><View key={k.name} style={{gap:2}}><Text style={{color:'#a9c6f7',fontSize:14,fontWeight:'800'}}>{k.name}</Text><Text style={{color:'#b9c1cf',fontSize:13.5,lineHeight:19}}>{k.plain}</Text></View>)}
    </View>}
-   {brands.length>1&&<Row label="Brand"><Chip title="All brands" on={!brand} onPress={()=>refine({brand:''})}/>{brands.map(b=><Chip key={b.name} title={b.name} count={b.count} on={brand===b.name} onPress={()=>refine({brand:b.name})}/>)}</Row>}
-   <Row label="Front or rear"><Chip title="Either" on={!position} onPress={()=>refine({position:''})}/><Chip title="Front" on={position==='front'} onPress={()=>refine({position:'front'})}/><Chip title="Rear" on={position==='rear'} onPress={()=>refine({position:'rear'})}/></Row>
-   <Row label="Sort by">{SORTS.map(([v,l])=><Chip key={v} title={l} on={sort===v} onPress={()=>refine({sort:v})}/>)}</Row>
    <Text accessibilityLiveRegion="polite" style={{color:SOFT,fontSize:13.5}}>{busy?'Loading…':`${total} ${total===1?'part':'parts'}`}</Text>
   </View>}
   {busy&&!found&&<ActivityIndicator color={colors.accent}/>}
