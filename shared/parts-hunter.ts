@@ -15,6 +15,13 @@ export function termPatterns(query:string):string[]{
  const words=(query.toLowerCase().normalize('NFKD').match(/[a-z0-9]+/g)??[]).map(esc).filter(w=>w.length>=2&&!STOP.has(w)).slice(0,6);
  return [...new Set(words.map(w=>ALIASES[w]??(w.length>3&&w.endsWith('s')&&!w.endsWith('ss')?`${w.slice(0,-1)}s?`:w.length>3?`${w}s?`:w)))];
 }
+/** A rider's search read as a part number: letters and digits only, upper case ("13271-0041" -> "132710041"). Empty unless it
+ *  looks like one: 5 to 40 characters, at least four digits, and no ordinary word in it ("2022 kx250 radiator" is words). */
+export function partNumberKey(query:string):string{
+ const t=query.trim();if(!/^[A-Za-z0-9][A-Za-z0-9 .\-\/]*$/.test(t)||/[A-Za-z]{4,}/.test(t))return '';
+ const key=t.toUpperCase().replace(/[^A-Z0-9]/g,'');
+ return key.length>=5&&key.length<=40&&(key.match(/\d/g)??[]).length>=4?key:'';
+}
 const hits=(text:string,patterns:string[])=>patterns.every(p=>new RegExp(`(^|[^a-z0-9])${p}($|[^a-z0-9])`,'i').test(text));
 
 export type FoundPart={kind:'factory'|'aftermarket';brand:string;name:string;part_number:string;where:string;stores:StoreLink[];

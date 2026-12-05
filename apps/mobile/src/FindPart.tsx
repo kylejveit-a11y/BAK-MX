@@ -49,7 +49,7 @@ const firstNumber=(p:{part_number:string})=>p.part_number.split(/\s+/)[0]??'';
 type TapPart={kind?:string;brand?:string;part_number?:string};
 /** Count the tap (no rider identity is kept). Never holds up opening the store. */
 function countTap(s:StoreLink,part?:TapPart){const url=partnerUrl(s.url,SOURCE);void api('/api/store-taps','POST',{store:s.store,source:SOURCE,paying:isPartnerUrl(url),kind:part?.kind==='factory'||part?.kind==='aftermarket'?part.kind:'',brand:(part?.brand??'').slice(0,80),part_number:(part?.part_number??'').slice(0,80)}).catch(()=>{});}
-function Buy({stores,part}:{stores:StoreLink[];part?:TapPart}){
+export function Buy({stores,part}:{stores:StoreLink[];part?:TapPart}){
  useEffect(loadPartners,[]);
  if(!stores.length)return <View style={[{borderRadius:12,padding:13},well]}><Text style={{color:SOFT,fontSize:13.5,lineHeight:19}}>No store on file can look this one up yet. Copy the part number for your dealer.</Text></View>;
  const sorted=[...stores].sort((x,y)=>Number(x.in_stock===false)-Number(y.in_stock===false)||(x.price??1e9)-(y.price??1e9));

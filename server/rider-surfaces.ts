@@ -12,7 +12,7 @@ import {readInstalled,systemLabel,partLabel} from '../shared/installed-parts.ts'
 import {canonBrand,cleanName} from '../shared/parts-picker.ts';
 import {collectPages} from './pagination.ts';
 import {HttpError,readJson,uuid} from './validation.ts';
-import {termPatterns,storeLinks,findAftermarket,positionOf,isPartSystem,factorySystemPatterns,browseSystem,shopSystem,partsOverview,type FoundPart,type ShopSort} from '../shared/parts-hunter.ts';
+import {termPatterns,partNumberKey,storeLinks,findAftermarket,positionOf,isPartSystem,factorySystemPatterns,browseSystem,shopSystem,partsOverview,type FoundPart,type ShopSort} from '../shared/parts-hunter.ts';
 import {decodeFamily,familyOf,type CatalogPart} from '../shared/parts-picker.ts';
 import {withCatalog,partnerSource} from './store-catalog.ts';
 import {NEAR_RADII,NEAR_DEFAULT,roundArea} from '../shared/rider-types.ts';
@@ -519,7 +519,10 @@ export async function handleRiderSurfaces(req:Request,url:URL,path:string,method
   if(!patterns.length)return json({query,factory:[],aftermarket:[],has_factory_list:false,has_aftermarket_list:false});
   const catalogs=(checked(await db.from('part_catalogs').select('id').match(exactBikeScope(bike as Pick<Bike,'manufacturer'|'model'|'model_year'|'variant'|'region'>)).order('complete',{ascending:false}).order('part_count',{ascending:false}).limit(1))??[]) as Row[];
   const make=String(bike.manufacturer),family=familyOf(make);
-  const [rows,list]=await Promise.all([catalogs.length?db.rpc('part_search',{p_catalog:catalogs[0].id,p_patterns:patterns}).then(r=>(checked(r)??[]) as Row[]):Promise.resolve([] as Row[]),family?loadFamily(family).then(f=>decodeFamily(f,make,String(bike.model),Number(bike.model_year))):Promise.resolve(null)]);
+  // A part number typed or pasted in (2026-12-05): matched on the number itself, dashes and spaces ignored, ahead of the word matches.
+  const numberKey=browsing?'':partNumberKey(query);
+  const [byNumber,byWords,list]=await Promise.all([catalogs.length&&numberKey?db.rpc('part_number_search',{p_catalog:catalogs[0].id,p_key:numberKey}).then(r=>r.error?[] as Row[]:(r.data??[]) as Row[]):Promise.resolve([] as Row[]),catalogs.length?db.rpc('part_search',{p_catalog:catalogs[0].id,p_patterns:patterns}).then(r=>(checked(r)??[]) as Row[]):Promise.resolve([] as Row[]),family?loadFamily(family).then(f=>decodeFamily(f,make,String(bike.model),Number(bike.model_year))):Promise.resolve(null)]);
+  const rows=[...byNumber,...byWords];
   const src=partnerSource(req);const seen=new Set<string>();const factory:FoundPart[]=[];
   for(const r of rows){const pn=String(r.part_number);if(seen.has(pn))continue;seen.add(pn);{const name=String(r.description),where=String(r.assembly),position=positionOf(name)??positionOf(where);factory.push({kind:'factory',brand:make,name,part_number:pn,numbers:[pn],where,stores:storeLinks({kind:'factory',brand:make,name,part_number:pn}),...(position?{position}:{})});}if(factory.length>=20)break;}
   // The shop view (website, and app builds from 1.0.15) asks with shop=1 and gets filters, sorting and paging; older app builds get the plain list.
@@ -560,7 +563,21 @@ export async function handleRiderSurfaces(req:Request,url:URL,path:string,method
  if(path==='/api/parts'&&method==='GET'){
   const assemblyId=id('assembly_id');
   const rows=await collectPages<Row>((from,to)=>db.from('parts').select('id,position,callout,part_number,description,quantity_raw,remarks',{count:'exact'}).eq('assembly_id',assemblyId).order('position',{ascending:true}).order('id',{ascending:true}).range(from,to),{label:'Parts assembly',maxRows:10000,maxBytes:10_000_000,key:row=>String(row.id)});
-  return json(rows);
+  // Diagram rows a rider can buy (2026-12-05): a row carries the partner store's price, stock and product page only when the
+  // store's catalogue lists this exact part number as a factory part for this make. Never by name, never a generic bike page.
+  // Any failure leaves the list exactly as it was.
+  const src=partnerSource(req);
+  if(!src||!rows.length)return json(rows);
+  try{
+   const asm=checked(await db.from('part_assemblies').select('name,catalog_id').eq('id',assemblyId).maybeSingle()) as Row|null;
+   const cat=asm?checked(await db.from('part_catalogs').select('manufacturer').eq('id',String(asm.catalog_id)).maybeSingle()) as Row|null:null;
+   if(!asm||!cat)return json(rows);
+   const make=String(cat.manufacturer),seen=new Set<string>(),cards:FoundPart[]=[];
+   for(const r of rows){const pn=String(r.part_number??'').trim();if(!pn||seen.has(pn))continue;seen.add(pn);cards.push({kind:'factory',brand:make,name:String(r.description),part_number:pn,numbers:[pn],where:String(asm.name),stores:[]});}
+   const byNumber=new Map<string,unknown>();
+   for(const c of await withCatalog(cards,src)){const s=c.stores.find(x=>x.how==='listing'&&typeof x.price==='number');if(s)byNumber.set(c.part_number,s);}
+   return json(rows.map(r=>{const s=byNumber.get(String(r.part_number??'').trim());return s?{...r,store:s}:r;}));
+  }catch(e){console.error('[parts] diagram store match',String((e as Error)?.message??e));return json(rows);}
  }
  return null;
 }

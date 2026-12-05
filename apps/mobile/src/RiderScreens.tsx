@@ -9,6 +9,10 @@ import {RacePlate} from './RacePlate';
 import {motion,DISPLAY,LABEL} from './theme';
 import {usedLinkTokens} from './appLinks';
 import {PART_AREAS,partArea,niceName} from '../../../shared/specs-view';
+import {diagramRef,diagramRefs,rowsForRef,rowName,rowDetail,type DiagramRow} from '../../../shared/parts-diagram';
+import {PARTNER_NOTE} from '../../../shared/store-partner';
+import {Buy} from './FindPart';
+import {copyText} from './copy';
 import React,{useCallback,useContext,useEffect,useRef,useState} from 'react';
 import {useKeyboardHeight} from './Glass';
 import {ActivityIndicator,Alert,Animated,Image,KeyboardAvoidingView,Linking,Modal,Platform,ScrollView,Share,StyleSheet,Text,TextInput,View} from 'react-native';
@@ -522,8 +526,19 @@ export function SetupLogCard({bike,onAsk,prefill}:{bike?:Bike;onAsk:(text:string
 /** Catalog section names arrive in capitals ("FRONT FORK, TRIPLE CLAMP"); show them in normal case, keeping known abbreviations. */
 const sectionName=niceName;
 const hasDiagram=(u:string)=>/^https:\/\//.test(u)&&!/NoImage/i.test(u);
-/** The exploded diagram for a parts section, right above its numbered list. Tap to open it full screen and pinch to zoom. */
-function Diagram({uri,title}:{uri:string;title:string}){
+/** The numbers printed on the diagram, as a strip to tap: the picture has no tap positions on file, so this is how a rider
+ *  goes from a number on the drawing to its part. Tapping the picked number again shows the whole list. */
+function RefStrip({refs,picked,onPick,light}:{refs:string[];picked:string;onPick:(ref:string)=>void;light?:boolean}){
+ if(refs.length<2)return null;
+ return <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:7,paddingRight:8}}>
+  {refs.map(r=>{const on=r===picked;return <Pressable key={r} haptic="select" accessibilityRole="button" accessibilityState={{selected:on}} accessibilityLabel={`Part ${r} on the diagram`} hitSlop={4} onPress={()=>onPick(on?'':r)}
+   style={{minWidth:40,height:36,paddingHorizontal:10,borderRadius:10,alignItems:'center',justifyContent:'center',borderWidth:1,borderColor:on?colors.accent:light?'#c9ced6':'#2a2f39',backgroundColor:on?colors.accent:light?'#f1f3f6':'#0e1015'}}>
+   <Text style={{color:on?'#fff':light?'#1f2937':colors.text,fontSize:13.5,fontWeight:'800'}}>{r}</Text></Pressable>;})}
+ </ScrollView>;
+}
+/** The exploded diagram for a parts section. Tap to open it full screen and pinch to zoom; the number strip rides along at the
+ *  bottom of the full-screen view, with the picked part's name and price, so a rider never loses the drawing to find a part. */
+function Diagram({uri,title,refs,picked,onPick,pickedLine}:{uri:string;title:string;refs:string[];picked:string;onPick:(ref:string)=>void;pickedLine:string}){
  const [open,setOpen]=useState(false),[failed,setFailed]=useState(false),[ratio,setRatio]=useState(1.3);const insets=useSafeAreaInsets();
  useEffect(()=>{Image.getSize(uri,(w,h)=>{if(w&&h)setRatio(w/h);},()=>{});},[uri]);
  if(failed)return <Link title="Open exploded diagram" onPress={()=>void Linking.openURL(uri).catch(()=>{})}/>;
@@ -537,17 +552,52 @@ function Diagram({uri,title}:{uri:string;title:string}){
     <ScrollView maximumZoomScale={5} minimumZoomScale={1} centerContent bouncesZoom contentContainerStyle={{flexGrow:1,justifyContent:'center'}}>
      <Image source={{uri}} resizeMode="contain" style={{width:'100%',aspectRatio:ratio}}/>
     </ScrollView>
+    {refs.length>1&&<View style={{paddingHorizontal:14,paddingTop:10,paddingBottom:Math.max(insets.bottom,10)+4,gap:8,borderTopWidth:StyleSheet.hairlineWidth,borderTopColor:'#d5d9e0',backgroundColor:'#fff'}}>
+     <Text numberOfLines={1} style={{color:'#374151',fontSize:13.5,fontWeight:picked?'700':'500'}}>{picked?pickedLine:'Tap the number you see on the diagram'}</Text>
+     <RefStrip light refs={refs} picked={picked} onPick={onPick}/>
+     {!!picked&&<Pressable accessibilityRole="button" onPress={()=>setOpen(false)} style={{alignSelf:'flex-start',paddingVertical:4}}><Text style={{color:'#1d4ed8',fontSize:14,fontWeight:'800'}}>Show this part</Text></Pressable>}
+    </View>}
     <Pressable accessibilityRole="button" accessibilityLabel="Close diagram" onPress={()=>setOpen(false)} style={{position:'absolute',top:insets.top+10,right:14,backgroundColor:'#111',borderRadius:18,paddingHorizontal:14,paddingVertical:8}}><Text style={{color:'#fff',fontWeight:'700'}}>Done</Text></Pressable>
    </View>
   </Modal>
  </>;
 }
+const usd=(n:number)=>'$'+n.toFixed(2);
+/** One section of the factory parts book: the diagram, its numbers to tap, and one line per part (number on the drawing, name,
+ *  then the store price when the partner store lists that exact part number, otherwise the part number). A row opens for the
+ *  full name, quantity, the part number to copy and the buy button. */
+function SectionParts({title,diagramUrl,parts,make}:{title:string;diagramUrl:string;parts:DiagramRow[];make:string}){
+ const [picked,setPicked]=useState(''),[openRow,setOpenRow]=useState<number|null>(null);
+ const refs=diagramRefs(parts),shown=rowsForRef(parts,picked),first=shown[0];
+ const pick=(ref:string)=>{setPicked(ref);const hit=rowsForRef(parts,ref);setOpenRow(ref&&hit.length===1?hit[0].id:null);};
+ const pickedLine=first?`${picked}: ${rowName(first.description)}${shown.length>1?` and ${shown.length-1} more`:''}${first.store?.price?` · ${usd(first.store.price)}`:''}`:'';
+ const anyPrice=parts.some(p=>p.store?.price);
+ return <View style={{gap:10,paddingBottom:14}}>
+  {hasDiagram(diagramUrl)&&<Diagram uri={diagramUrl} title={title} refs={refs} picked={picked} onPick={pick} pickedLine={pickedLine}/>}
+  {refs.length>1&&<View style={{gap:7}}><Text style={{color:'#8f97a4',fontSize:12.5}}>{picked?`Showing part ${picked}. Tap it again for the whole list.`:'Tap the number you see on the diagram.'}</Text><RefStrip refs={refs} picked={picked} onPick={pick}/></View>}
+  <View>{shown.map((p,i)=>{const open=openRow===p.id,ref=diagramRef(p.callout),price=p.store?.price;
+   return <View key={p.id} style={{borderTopWidth:i?StyleSheet.hairlineWidth:0,borderTopColor:'rgba(255,255,255,0.08)'}}>
+    <Pressable accessibilityRole="button" accessibilityState={{expanded:open}} accessibilityLabel={`${ref?`Part ${ref}. `:''}${rowName(p.description)}${price?`, ${usd(price)}`:''}`} onPress={()=>setOpenRow(open?null:p.id)} style={({pressed})=>({flexDirection:'row',alignItems:'center',gap:10,minHeight:46,opacity:pressed?0.7:1})}>
+     <Text numberOfLines={1} style={{width:ref.length>3?58:30,color:open?colors.accent:colors.text,fontSize:ref.length>3?12.5:14.5,fontWeight:'800'}}>{ref}</Text>
+     <Text numberOfLines={1} style={{flex:1,color:colors.text,fontSize:15}}>{rowName(p.description)}</Text>
+     {price?<Text numberOfLines={1} style={{color:'#fff',fontSize:14.5,fontWeight:'800'}}>{usd(price)}</Text>:<Text numberOfLines={1} style={{maxWidth:118,color:'#8f97a4',fontSize:12.5}}>{p.part_number||''}</Text>}
+     <Icon name={open?'chevronDown':'chevronRight'} size={13} color="#6f7784"/>
+    </Pressable>
+    {open&&<View style={{gap:10,paddingBottom:12,paddingLeft:ref.length>3?68:40}}>
+     <CopyText style={{color:'#c9cfd9',fontSize:14,lineHeight:20}}>{[rowName(p.description),rowDetail(p)].filter(Boolean).join(' · ')}</CopyText>
+     {p.store?<Buy stores={[p.store]} part={{kind:'factory',brand:make,part_number:p.part_number??''}}/>:<Text style={{color:'#8f97a4',fontSize:13,lineHeight:18}}>{p.part_number?'Not listed at our partner store by this part number. Copy the number for your dealer.':'No part number on file for this one.'}</Text>}
+     {!!p.part_number&&<Pressable accessibilityRole="button" accessibilityLabel={`Part number ${p.part_number}. Tap to copy`} hitSlop={8} onPress={()=>copyText(p.part_number!,'Part number copied')} style={{flexDirection:'row',alignItems:'center',gap:8}}><Text style={{color:'#8f97a4',fontSize:12.5}}>Part no. {p.part_number}</Text><Text style={{color:'#a9c6f7',fontSize:12.5,fontWeight:'800'}}>Copy</Text></Pressable>}
+    </View>}
+   </View>;})}</View>
+  <Text style={{color:'#7d8593',fontSize:12,lineHeight:17}}>Quantities are per assembly, not whole-bike totals.{anyPrice?' Prices are what the store showed when BAK last checked; its page has today’s price and stock. '+PARTNER_NOTE:''}</Text>
+ </View>;
+}
 export function PartsCatalogCard({bike}:{bike?:Bike}){
- const [catalog,setCatalog]=useState<PartCatalog|null|undefined>(undefined),[assemblies,setAssemblies]=useState<PartAssembly[]>([]),[open,setOpen]=useState(''),[parts,setParts]=useState<Part[]|null>(null),[find,setFind]=useState(''),[notice,setNotice]=useState('');
+ const [catalog,setCatalog]=useState<PartCatalog|null|undefined>(undefined),[assemblies,setAssemblies]=useState<PartAssembly[]>([]),[open,setOpen]=useState(''),[parts,setParts]=useState<DiagramRow[]|null>(null),[find,setFind]=useState(''),[notice,setNotice]=useState('');
  useEffect(()=>{let live=true;setCatalog(undefined);setAssemblies([]);setOpen('');setParts(null);setNotice('');if(bike)api<{catalog:PartCatalog|null;assemblies:PartAssembly[]}>('/api/parts/catalog?bike_id='+bike.id).then(d=>{if(live){setCatalog(d.catalog);setAssemblies(d.assemblies);}}).catch(e=>{if(live){setNotice(errorText(e));setCatalog(null);}});return()=>{live=false;};},[bike?.id]);
  // parts: null while the section's list loads, the list (maybe empty) once it has. A failed request shows the error and an
  // empty list with a retry line, so "Loading parts" never stays on screen for ever.
- async function show(a:PartAssembly){const failed=open===a.id&&!!notice&&parts!==null&&!parts.length;if(open===a.id&&!failed){setOpen('');return;}setOpen(a.id);setParts(null);setNotice('');try{setParts(await api<Part[]>('/api/parts?assembly_id='+a.id));}catch(e){setNotice(errorText(e));setParts([]);}}
+ async function show(a:PartAssembly){const failed=open===a.id&&!!notice&&parts!==null&&!parts.length;if(open===a.id&&!failed){setOpen('');return;}setOpen(a.id);setParts(null);setNotice('');try{setParts(await api<DiagramRow[]>('/api/parts?assembly_id='+a.id));}catch(e){setNotice(errorText(e));setParts([]);}}
  if(!bike||catalog===undefined)return null;
  const shown=assemblies.filter(a=>a.name.toLowerCase().includes(find.trim().toLowerCase()));
  return <Card><Copy strong>Parts catalog</Copy><Notice text={notice}/>
@@ -556,11 +606,7 @@ export function PartsCatalogCard({bike}:{bike?:Bike}){
    <Field label="Find an assembly" value={find} onChangeText={setFind}/>
    {PART_AREAS.flatMap(area=>{const list=shown.filter(a=>partArea(a.name)===area);return list.length?[<Text key={'h-'+area} accessibilityRole="header" style={{color:'#8b93a0',fontSize:12.5,...LABEL,letterSpacing:0.6,marginTop:12,paddingLeft:4}}>{area.charAt(0).toUpperCase()+area.slice(1)}</Text>,<Raised key={'p-'+area} radius={18}><View style={{paddingHorizontal:16}}>{list.map((a,i)=><View key={a.id} style={{borderTopWidth:i?StyleSheet.hairlineWidth:0,borderTopColor:'rgba(255,255,255,0.09)'}}>
     <Pressable accessibilityRole="button" accessibilityState={{expanded:open===a.id}} onPress={()=>void show(a)} style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center',minHeight:54,gap:12}}><Text style={{color:colors.text,fontSize:16.5,fontWeight:'600',flex:1}}>{sectionName(a.name)}</Text><Icon name={open===a.id?'chevronDown':'chevronRight'} size={16} color="#8f97a4"/></Pressable>
-    {open===a.id&&<View style={{gap:8,paddingBottom:14}}>
-     {hasDiagram(a.diagram_url)&&<Diagram uri={a.diagram_url} title={sectionName(a.name)}/>}
-     {parts===null?<Copy>Loading parts…</Copy>:!parts.length?<Copy>{notice?'The parts list didn’t load. Tap the section to try again.':'No parts listed for this section.'}</Copy>:parts.map(p=><View key={p.id} style={{flexDirection:'row',gap:10}}><Text style={{color:colors.text,width:30,fontWeight:'700'}}>{p.callout}</Text><View style={{flex:1}}><CopyText style={{color:colors.text,fontSize:15}}>{p.description}</CopyText><CopyText style={{color:colors.muted,fontSize:13}}>{[p.part_number||'No part number',p.quantity_raw&&p.quantity_raw!=='0'?`Qty ${p.quantity_raw}`:'',p.remarks].filter(Boolean).join(' · ')}</CopyText></View></View>)}
-     <Copy>Quantities are per assembly, not whole-bike totals.</Copy>
-    </View>}
+    {open===a.id&&(parts===null?<View style={{paddingBottom:14}}><Copy>Loading parts…</Copy></View>:!parts.length?<View style={{paddingBottom:14}}><Copy>{notice?'The parts list didn’t load. Tap the section to try again.':'No parts listed for this section.'}</Copy></View>:<SectionParts title={sectionName(a.name)} diagramUrl={a.diagram_url} parts={parts} make={bike.manufacturer}/>)}
    </View>)}</View></Raised>]:[];})}
   </>}
  </Card>;
